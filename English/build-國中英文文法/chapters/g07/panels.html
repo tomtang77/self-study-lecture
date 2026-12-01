@@ -1,0 +1,80 @@
+<style>
+#jqOpts .opt { font-size: 18px; }
+#jqOpts { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { #cvFlip, #cvJudge, #cvTF { aspect-ratio: 1 / 1; } }
+</style>
+<div class="panel" id="tab-flip">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">例句</span><select class="sel en" id="flSel" onchange="G07.flPick(this.value)"></select></div>
+    <canvas id="cvFlip" class="cv"></canvas>
+    <div class="rule-note" id="flNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="G07.flReplay()">🔁 從頭播</button>
+      <button class="btn green" id="flStepBtn" onclick="G07.flStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 三個步驟：① 受詞搬到句首當主詞 → ② 動詞改成 be + 過去分詞（時態跟原句一樣） → ③ 原來的主詞放到 by 後面（要改成受格；誰做的不重要就省略）。</div>
+  </div>
+  <div class="card" id="fqCard">
+    <h3><span id="fqTitle">✍️ 改寫：把主動句改成被動句</span><span class="score" id="fqScore"></span></h3>
+    <div class="q" id="fqQ"></div>
+    <div class="fill-row">
+      <input class="fill" id="fqInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="填 be + 過去分詞，按 Enter 核對">
+      <button class="btn green" id="fqCheckBtn" onclick="G07.fqCheck()">✓ 核對</button>
+      <button class="btn blue" id="fqNextBtn" onclick="G07.fqNext()">下一題 ➡</button>
+    </div>
+    <div class="feedback" id="fqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📋 常考的過去分詞（點 🔊 聽三態）</h3>
+    <div class="tbl-wrap"><table class="sum" id="ppTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 主動變被動</b>
+    <div>① <span class="hl">受詞變主詞：me → I、them → they；原來的主詞變 by + 受格：she → by her</span>。</div>
+    <div>② <span class="hlt">時態不變：wrote → was written；will hold → will be held；must take → must be taken</span>。</div>
+    <div>③ <span class="hlg">誰做的不重要、或是一般人（people、they、we），by 那一段可以省略</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-judge">
+  <div class="card" id="jqCard">
+    <h3><span id="jqTitle">⚖️ 挑戰：先定語態，再定時態</span><span class="score" id="jqScore"></span></h3>
+    <canvas id="cvJudge" class="cv"></canvas>
+    <div class="q" id="jqQ"></div>
+    <div class="opt-grid" id="jqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="jqNextBtn" onclick="G07.jqNext()">下一題 ➡</button></div>
+    <div class="feedback" id="jqFb"></div>
+    <div class="hint">💡 答完之後，畫面會依序說明：① 語態（去做還是被做） ② 時態（找時間線索） ③ 單複數（be 跟主詞一致）。</div>
+  </div>
+  <div class="card">
+    <h3>⚠️ 被動語態易錯點（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="trapTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 先定語態，再定時態</b>
+    <div>① <span class="hl">把主詞和動詞連起來說：「照片拍」說不通、「照片被拍」說得通 → 被動</span>。</div>
+    <div>② <span class="hlt">時態看線索：yesterday、last → was／were；every、nowadays → am／is／are；next、tomorrow → will be</span>。</div>
+    <div>③ <span class="hlg">happen、take place、fall、appear、arrive 是不及物動詞，沒有被動</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-forms">
+  <div class="card">
+    <h3>📋 選時態和單複數，看 be 怎麼變</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">時態</span><div class="chips" id="tfTense"></div></div>
+    <div class="chip-row"><span class="ctrl-label">主詞</span><div class="chips en" id="tfNum"></div></div>
+    <canvas id="cvTF" class="cv"></canvas>
+    <div class="rule-note" id="tfOut"></div>
+    <div class="hint">💡 不管哪一種時態，過去分詞 cleaned 都不變，改變的只有 be 的部分。</div>
+  </div>
+  <div class="card">
+    <h3>📝 被動的否定句、疑問句與助動詞（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="negTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 各種時態的被動</b>
+    <div>① <span class="hl">現在 am／is／are + p.p.；過去 was／were + p.p.；未來 will be + p.p.</span>。</div>
+    <div>② <span class="hlt">進行式 is being + p.p.；完成式 has been + p.p.；助動詞 must／can be + p.p.</span>。</div>
+    <div>③ <span class="hlg">否定在 be 後面加 not；疑問句把 be（或助動詞）搬到主詞前面</span>。</div>
+  </div>
+</div>

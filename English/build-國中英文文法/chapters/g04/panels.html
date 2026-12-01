@@ -1,0 +1,94 @@
+<style>
+#pqOpts .opt { font-size: 20px; }
+#pqOpts { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { #cvPos, #cvFreq, #cvCmp { aspect-ratio: 1 / 1; } }
+</style>
+<div class="panel" id="tab-form">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">單字</span><select class="sel en" id="fmSel" onchange="G04.fmPick(this.value)"></select></div>
+    <div class="chip-row"><span class="ctrl-label">變成</span><div class="chips" id="fmMode"></div></div>
+    <canvas id="cvForm" class="cv"></canvas>
+    <div class="rule-note" id="fmNote"></div>
+    <div class="controls">
+      <button class="btn ghost" onclick="G04.fmStep(-1)">⬅ 上一個</button>
+      <button class="btn blue" onclick="G04.fmReplay()">🔁 再播一次</button>
+      <button class="btn green" onclick="G04.fmStep(1)">下一個 ➡</button>
+    </div>
+    <div class="hint">💡 操作：選一個單字，再選比較級或最高級，看字母怎麼變。紅色的字母會掉下去，彩色的字母是新加上去的。</div>
+  </div>
+  <div class="card" id="fqCard">
+    <h3><span id="fqTitle">✍️ 自測：寫出比較級或最高級</span><span class="score" id="fqScore"></span></h3>
+    <div class="q" id="fqQ"></div>
+    <div class="fill-row">
+      <input class="fill" id="fqInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在這裡輸入，按 Enter 核對">
+      <button class="btn green" id="fqCheckBtn" onclick="G04.fqCheck()">✓ 核對</button>
+      <button class="btn blue" id="fqNextBtn" onclick="G04.fqNext()">下一題 ➡</button>
+    </div>
+    <div class="feedback" id="fqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📋 比較級與最高級的變化規則</h3>
+    <div class="tbl-wrap"><table class="sum" id="formTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 變化規則重點</b>
+    <div>① <span class="hl">短的字加 er／est；e 結尾加 r／st；big、hot、thin 重複字尾；easy、happy 把 y 改 i</span>。</div>
+    <div>② <span class="hlt">兩個音節以上、-ly 副詞前面加 more／most：more beautiful、more carefully（early → earlier 例外）</span>。</div>
+    <div>③ <span class="hlg">不規則要背：good／well → better → best；bad → worse → worst；many／much → more → most；little → less → least</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-pos">
+  <div class="card" id="pqCard">
+    <h3><span id="pqTitle">🎯 挑戰：形容詞還是副詞？</span><span class="score" id="pqScore"></span></h3>
+    <canvas id="cvPos" class="cv"></canvas>
+    <div class="q" id="pqQ"></div>
+    <div class="opt-grid" id="pqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="pqNextBtn" onclick="G04.pqNext()">下一題 ➡</button></div>
+    <div class="feedback" id="pqFb"></div>
+    <div class="hint">💡 答完之後，箭頭會從空格指到它修飾的字。修飾名詞、主詞用形容詞；修飾動詞、整個句子用副詞。</div>
+  </div>
+  <div class="card">
+    <h3>⏰ 頻率副詞：選一個看它放在哪裡</h3>
+    <div class="chip-row" style="margin-top:0"><div class="chips en" id="frChips"></div></div>
+    <canvas id="cvFreq" class="cv"></canvas>
+    <div class="rule-note" id="frNote"></div>
+    <div class="controls"><button class="btn blue" onclick="G04.frReplay()">🔁 再播一次</button></div>
+  </div>
+  <div class="card">
+    <h3>📝 形容詞和副詞的位置（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="posTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 形容詞還是副詞</b>
+    <div>① <span class="hl">形容詞說明人、事、物：放在名詞前面，或 be、look、feel、taste、sound、stay、get 後面</span>。</div>
+    <div>② <span class="hlt">副詞說明動作和程度：修飾動詞、形容詞、副詞或整個句子</span>；hard 努力地，hardly 幾乎不。</div>
+    <div>③ <span class="hlg">人「感到」用 -ed（interested、excited），事物「令人」用 -ing（interesting、exciting）</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-cmp">
+  <div class="card">
+    <h3>🏆 比較句型產生器：選兩個人，句子自動造好</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">誰</span><div class="chips en" id="bdA"></div></div>
+    <div class="chip-row"><span class="ctrl-label">和誰比</span><div class="chips en" id="bdB"></div></div>
+    <div class="chip-row"><span class="ctrl-label">比什麼</span><div class="chips en" id="bdAdj"></div></div>
+    <canvas id="cvCmp" class="cv"></canvas>
+    <div class="rule-note" id="bdOut"></div>
+    <div class="controls">
+      <button class="btn ghost" id="bdSupBtn" onclick="G04.bdSup()">🏆 換成最高級</button>
+      <button class="btn blue" onclick="G04.bdReplay()">🔁 再播一次</button>
+    </div>
+    <div class="hint">💡 試試看：選 Amy 和 Lisa（一樣高）、Ken 和 Amy（差很多），句型會跟著改變。差 20 公分以上會用 much taller。</div>
+  </div>
+  <div class="card">
+    <h3>📝 比較句型總表（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="structTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 三看定比較</b>
+    <div>① <span class="hl">看到 than → 比較級；看到 as … as → 中間用原級；看到 the … of／in → 最高級</span>。</div>
+    <div>② <span class="hlt">much、even、a little 可以修飾比較級；very 不行（very taller ✗）</span>。</div>
+    <div>③ <span class="hlg">越來越…：比較級 and 比較級；越…越…：the 比較級, the 比較級</span>。</div>
+  </div>
+</div>

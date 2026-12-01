@@ -1,0 +1,84 @@
+<style>
+#qtqOpts { grid-template-columns: 1fr 1fr; }
+#qtqOpts .opt, #mnqOpts .opt { font-size: 17px; }
+#evqOpts { grid-template-columns: 1fr; }
+#evqOpts .opt { font-size: 16px; text-align: left; }
+#mnqOpts { grid-template-columns: 1fr 1fr; }
+#qtSel .chip { font-size: 13px; }
+@media (max-width: 640px) { #cvQType, #cvEvid, #cvMain { aspect-ratio: 1 / 1; } #qtqOpts, #mnqOpts { grid-template-columns: 1fr; } }
+</style>
+
+<div class="panel" id="tab-qtype">
+  <div class="card">
+    <h3>🏷️ 先看題目：這題要你找什麼？</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><div class="chips en" id="qtSel"></div></div>
+    <canvas id="cvQType" class="cv"></canvas>
+    <div class="rule-note" id="qtOut"></div>
+    <div class="hint">💡 mostly about、best title、lesson → 主旨題；Why、How、What happened ＋ 特定的人事物 → 細節題；Which is true、What do we know、NOT → 是非題；Why does the writer … → 作者目的。</div>
+  </div>
+  <div class="card" id="qtqCard">
+    <h3><span id="qtqTitle">🏷️ 挑戰</span><span class="score" id="qtqScore"></span></h3>
+    <div class="q" id="qtqQ"></div>
+    <div class="opt-grid" id="qtqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="qtqNextBtn" onclick="QZ.qtq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="qtqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 為什麼先看題目？</b>
+    <div>① <span class="hl">知道題型，才知道要「看全篇」還是「找一句」</span>。</div>
+    <div>② <span class="hlt">細節題的關鍵字（人名、地名、數字）最好找</span>，先圈起來。</div>
+    <div>③ <span class="hlg">看到 NOT 要特別小心</span>：要選的是「文章沒說」或「說錯」的那一個。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-evid">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel en" id="evSel" onchange="T03.evPick(this.value)"></select></div>
+    <canvas id="cvEvid" class="cv"></canvas>
+    <div class="rule-note" id="evNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T03.evReplay()">🔁 從頭播</button>
+      <button class="btn green" id="evStepBtn" onclick="T03.evStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 答案一定有證據：找到題目關鍵字在文章裡出現的那一句，再比對選項。正確選項通常是證據句的「換句話說」。</div>
+  </div>
+  <div class="card" id="evqCard">
+    <h3><span id="evqTitle">🔎 挑戰</span><span class="score" id="evqScore"></span></h3>
+    <div class="q" id="evqQ"></div>
+    <div class="opt-grid" id="evqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="evqNextBtn" onclick="QZ.evq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="evqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 換句話說的常見方式</b>
+    <div>① <span class="hl">換同義字：hit by a car → got hurt；take him for a walk → making him exercise</span>。</div>
+    <div>② <span class="hlt">換句型：never stopped her → did not change her way</span>。</div>
+    <div>③ <span class="hlg">一字不差照抄文章的選項，反而要小心</span>：常常是陷阱。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-main">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel en" id="mnSel" onchange="T03.mnPick(this.value)"></select></div>
+    <canvas id="cvMain" class="cv"></canvas>
+    <div class="rule-note" id="mnNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T03.mnReplay()">🔁 從頭播</button>
+      <button class="btn green" id="mnStepBtn" onclick="T03.mnStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 主旨題的刪去法：只講到一段的（太窄）、講到文章以外的（太廣）、和文章意思相反的、文章根本沒提到的，通通刪掉。</div>
+  </div>
+  <div class="card" id="mnqCard">
+    <h3><span id="mnqTitle">🎯 挑戰</span><span class="score" id="mnqScore"></span></h3>
+    <div class="q" id="mnqQ"></div>
+    <div class="opt-grid" id="mnqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="mnqNextBtn" onclick="QZ.mnq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="mnqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 主旨在哪裡？</b>
+    <div>① <span class="hl">說明文：主旨常在第一段或最後一段</span>。</div>
+    <div>② <span class="hlt">故事：看結局，想作者想告訴你什麼道理</span>。</div>
+    <div>③ <span class="hlg">一直重複出現的字，通常就是文章的主題</span>。</div>
+  </div>
+</div>

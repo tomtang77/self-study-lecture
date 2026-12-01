@@ -1,0 +1,90 @@
+<style>
+#vqOpts .opt { font-size: 17px; }
+#oqOpts .opt, #mqOpts .opt { font-size: 18px; }
+#vqOpts, #oqOpts, #mqOpts { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { #cvSort, #cvObj, #cvModal { aspect-ratio: 1 / 1; } }
+</style>
+<div class="panel" id="tab-verb">
+  <div class="card" id="vqCard">
+    <h3><span id="vqTitle">🔀 分類挑戰</span><span class="score" id="vqScore"></span></h3>
+    <canvas id="cvSort" class="cv"></canvas>
+    <div class="q" id="vqQ"></div>
+    <div class="opt-grid" id="vqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="vqNextBtn" onclick="QZ.vq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="vqFb"></div>
+    <div class="hint">💡 to V 有「要去做」的感覺（want、hope、decide 都是還沒做的事）；V-ing 有「正在做、做過」的感覺（enjoy、finish、practice）。</div>
+  </div>
+  <div class="card">
+    <h3>⚖️ 意思不同的四個動詞：看時間軸</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">動詞</span><div class="chips en" id="dfVerb"></div></div>
+    <div class="chip-row"><span class="ctrl-label">後面接</span><div class="chips en" id="dfForm"></div></div>
+    <canvas id="cvDiff" class="cv"></canvas>
+    <div class="rule-note" id="dfOut"></div>
+    <div class="hint">💡 to V 是之後「要去做」的事（還沒做）；V-ing 是「正在做、已經做過」的事。stop to V 是停下來去做另一件事，stop V-ing 是不再做這件事。</div>
+  </div>
+  <div class="card">
+    <h3>📋 動詞後面接 to V 還是 V-ing（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="vbTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 to V 還是 V-ing</b>
+    <div>① <span class="hl">只接 to V：want、hope、decide、plan、agree、learn、would like</span>。</div>
+    <div>② <span class="hlt">只接 V-ing：enjoy、finish、mind、practice、keep、avoid、give up；介系詞後面也接 V-ing</span>。</div>
+    <div>③ <span class="hlg">意思不同：stop、remember、forget、try；like、start 兩種都可以、意思一樣</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-obj">
+  <div class="card">
+    <h3>👀 選動詞，看受詞後面接什麼</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">動詞</span><div class="chips en" id="obVerb"></div></div>
+    <div class="chip-row" id="obIngRow"><span class="ctrl-label">看到</span><div class="chips" id="obIng"></div></div>
+    <canvas id="cvObj" class="cv"></canvas>
+    <div class="rule-note" id="obOut"></div>
+    <div class="hint">💡 「叫、讓」的 make、let、have 後面直接接原形；「要求、告訴」的 ask、tell、want 後面接 to V；看、聽的感官動詞可以接原形或 V-ing。</div>
+  </div>
+  <div class="card" id="oqCard">
+    <h3><span id="oqTitle">👀 挑戰</span><span class="score" id="oqScore"></span></h3>
+    <div class="q" id="oqQ"></div>
+    <div class="opt-grid" id="oqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="oqNextBtn" onclick="QZ.oq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="oqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📋 動詞 + 人 + 什麼（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="obTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 受詞後面接什麼</b>
+    <div>① <span class="hl">make／let／have + 人 + 原形：Don’t let kids ride bicycles here.</span></div>
+    <div>② <span class="hlt">ask／tell／want／encourage + 人 + to V：Please ask Sarah to put on a jacket.</span></div>
+    <div>③ <span class="hlg">see／hear／watch + 人 + 原形（全程）或 V-ing（正在進行）</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-modal">
+  <div class="card">
+    <h3>🔧 選助動詞，看它有多強</h3>
+    <div class="chips en" id="mdSel"></div>
+    <canvas id="cvModal" class="cv"></canvas>
+    <div class="rule-note" id="mdOut"></div>
+    <div class="hint">💡 「義務」看要不要做：mustn’t 禁止、needn’t 不必、should 應該、must 必須。「推測」看有多確定：can’t be 不可能、may be 可能、must be 一定是。</div>
+  </div>
+  <div class="card" id="mqCard">
+    <h3><span id="mqTitle">🔧 挑戰</span><span class="score" id="mqScore"></span></h3>
+    <div class="q" id="mqQ"></div>
+    <div class="opt-grid" id="mqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="mqNextBtn" onclick="QZ.mq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="mqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📋 助動詞問句怎麼回答（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="mdTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 助動詞</b>
+    <div>① <span class="hl">助動詞後面一律接原形：He can swim.（不寫 cans、can to swim、can swimming）</span>。</div>
+    <div>② <span class="hlt">「不必」用 needn’t 或 don’t have to；mustn’t 是「禁止」</span>。</div>
+    <div>③ <span class="hlg">否定的推測用 can’t be（不可能），不用 mustn’t be</span>。</div>
+  </div>
+</div>

@@ -1,0 +1,962 @@
+{
+ "finish": [
+  [
+   "zh",
+   "恭喜你學完短文寫作，三章寫作課全部完成！到「導圖構思」的「換你寫」動手寫一段，或到「寫作練習」做題目。"
+  ]
+ ],
+ "lesson": [
+  {
+   "title": "開場：短文寫作三步驟",
+   "scene": {
+    "type": "panel",
+    "p": "map"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "歡迎來到寫作課最後一章：短文寫作。拿到題目不知道寫什麼？這一章教你三個步驟。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "第一步，用思維導圖構思；第二步，用漢堡結構搭骨架；第三步，寫完再檢查。"
+      ]
+     ],
+     "board": [
+      "F",
+      "構思 → 搭骨架 → 寫完檢查"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "照這三步，就算只有十分鐘，也能寫出一段有條理的短文。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "短文寫作的第一步是什麼？",
+    "opts": [
+     "用導圖構思",
+     "直接寫結尾",
+     "先背範文"
+    ],
+    "ans": 0,
+    "t": "plan",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：短文寫作的第一步是什麼？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "第一步是用思維導圖構思。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "6W 導圖：中間寫題目",
+   "scene": {
+    "type": "plan",
+    "k": "friend",
+    "from": 0
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "題目是 My Best Friend，我最好的朋友。先把題目寫在導圖的中間。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "從題目長出六個問題：Who 是誰、What 她怎麼樣、When 什麼時候認識、Where 在哪裡相處、Why 為什麼喜歡她、How 我的感覺。"
+      ]
+     ],
+     "board": [
+      "F",
+      "Who／What／When／Where／Why／How"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "每個問題先用幾個字回答就好，像 Amy, my classmate；kind and funny。不用急著寫完整的句子。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "6W 裡，問「為什麼」的是哪一個？",
+    "opts": [
+     "Why",
+     "When",
+     "Where"
+    ],
+    "ans": 0,
+    "t": "plan",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：6W 裡，問為什麼的是哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "Why 問原因；When 問時間，Where 問地點。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "答案長成句子",
+   "scene": {
+    "type": "plan",
+    "k": "friend",
+    "from": 2
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "接著，把每個短答案長成一個完整的句子。Amy, my classmate，長成 My best friend is Amy, my classmate."
+      ],
+      [
+       "en",
+       "My best friend is Amy, my classmate."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "kind and funny，長成 She is kind and funny. 記得句子要有主詞和動詞。"
+      ],
+      [
+       "en",
+       "She is kind and funny."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "六個答案，就長成六個句子。這些句子就是段落的材料。"
+      ]
+     ],
+     "board": [
+      "F",
+      "短答案 → 完整句子（主詞 ＋ 動詞）"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "把 kind and funny 長成句子，哪一句正確？",
+    "opts": [
+     "She is kind and funny.",
+     "She kind and funny.",
+     "Kind and funny she."
+    ],
+    "ans": 0,
+    "t": "plan",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：把 kind and funny 長成句子，哪一句正確？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "句子要有動詞，形容詞前面要加 is。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "句子組成段落",
+   "scene": {
+    "type": "plan",
+    "k": "summer",
+    "from": 2
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "再看一個題目：My Summer Vacation。六個問題都回答了，句子也長出來了。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "最後排好順序，加上連接詞：because 說原因，First、Then 說順序，When 說時間。"
+      ]
+     ],
+     "board": [
+      "F",
+      "because、First、Then、When"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "六個短句就變成一段通順的段落。"
+      ],
+      [
+       "en",
+       "First, we rode bikes along the beach. Then, we ate fresh seafood at a night market."
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "說明「先做什麼、再做什麼」，要用哪一組連接詞？",
+    "opts": [
+     "First、Then",
+     "However、But",
+     "Because、So"
+    ],
+    "ans": 0,
+    "t": "conn",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：說明先做什麼、再做什麼，要用哪一組連接詞？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "順序用 First、Then。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "漢堡結構：主題句",
+   "scene": {
+    "type": "burger",
+    "k": "school"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "有了材料，接著搭骨架。一段好的短文像漢堡：上面的麵包是主題句，說出整段要講什麼。"
+      ],
+      [
+       "en",
+       "I love my school for three reasons."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "中間的餡料是支持句：理由、步驟或例子；下面的麵包是結尾句，做總結。"
+      ]
+     ],
+     "board": [
+      "F",
+      "主題句 → 支持句 → 結尾句"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "這個例子用 First、Second、Finally 說三個理由，最後用 That is why 收尾。"
+      ],
+      [
+       "en",
+       "That is why I enjoy going to school every day."
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "段落的第一句通常是什麼？",
+    "opts": [
+     "主題句",
+     "結尾句",
+     "例子"
+    ],
+    "ans": 0,
+    "t": "topic",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：段落的第一句通常是什麼？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "第一句是主題句，說出整段要講什麼。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "支持句：用連接詞串起來",
+   "scene": {
+    "type": "burger",
+    "k": "sandwich"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "寫步驟的時候，支持句用 First、Next、Then 串起來，讀的人就知道先後順序。"
+      ],
+      [
+       "en",
+       "First, put some ham on a piece of bread."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "連接詞後面通常加逗號：First 逗號、Then 逗號。"
+      ]
+     ],
+     "board": [
+      "F",
+      "First, … Next, … Then, … Finally, …"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "最後一句 Now your sandwich is ready to eat，就是結尾。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "First, wash the rice. ___, put it in the rice cooker.",
+    "opts": [
+     "Then",
+     "However",
+     "For example"
+    ],
+    "ans": 0,
+    "t": "conn",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "First, wash the rice. Blank, put it in the rice cooker."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "下一個步驟，用 Then。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "轉折與舉例",
+   "scene": {
+    "type": "burger",
+    "k": "phone"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "講正反兩面時，用 However 表示轉折：手機很方便，然而有些學生整晚打電動。"
+      ],
+      [
+       "en",
+       "However, some students play games on their phones all night."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "要舉例子，用 For example；要再補充，用 In addition。"
+      ],
+      [
+       "en",
+       "For example, running makes our hearts stronger."
+      ]
+     ],
+     "cue": {
+      "type": "burger",
+      "k": "exercise"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "結論可以用 In short，或是 So。"
+      ]
+     ],
+     "board": [
+      "F",
+      "轉折 However；舉例 For example；補充 In addition；結論 In short"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "I like summer. ___, I don’t like the hot weather.",
+    "opts": [
+     "However",
+     "For example",
+     "So"
+    ],
+    "ans": 0,
+    "t": "conn",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "I like summer. Blank, I don’t like the hot weather."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "喜歡夏天卻不喜歡熱，是轉折，用 However。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "段落一致：不要離題",
+   "scene": {
+    "type": "panel",
+    "p": "unity"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "一段裡的每一句，都要和主題有關。題目是 My Weekend，寫星期六打掃、星期日爬山，都對。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "可是 My brother likes math，哥哥喜歡數學，和週末無關，就是離題，要刪掉。"
+      ]
+     ],
+     "board": [
+      "F",
+      "每一句都要回到主題"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "寫完之後，一句一句問自己：這句和題目有關嗎？"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "題目是 My School Library，哪一句離題？",
+    "opts": [
+     "My dog is very cute.",
+     "The library has many books.",
+     "I often read there after lunch."
+    ],
+    "ans": 0,
+    "t": "unity",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：題目是 My School Library，哪一句離題？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "狗和圖書館無關，是離題的句子。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "時態一致",
+   "scene": {
+    "type": "plan",
+    "k": "dog",
+    "from": 3
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "寫經驗、寫故事，像難忘的一天，整段都用過去式：ran away、found、hugged。"
+      ],
+      [
+       "en",
+       "My dog Lucky ran away because someone left the door open."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "寫習慣、寫喜好，像我最好的朋友，用現在式：She is kind and funny."
+      ]
+     ],
+     "board": [
+      "F",
+      "經驗、故事 → 過去式；習慣、介紹 → 現在式"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "最常見的錯誤，是寫到一半忘了，又換回現在式。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Last Sunday, I ___ to the zoo.",
+    "opts": [
+     "went",
+     "go",
+     "goes"
+    ],
+    "ans": 0,
+    "t": "tense",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "Last Sunday, I, blank, to the zoo."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "Last Sunday 是過去，用 went。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "看圖寫作：一格一句",
+   "scene": {
+    "type": "pic",
+    "k": "late"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "看圖寫作很常考。第一步，看懂每一格：誰、在做什麼。第一格，鬧鐘響了，Tom 還在睡：Tom got up late."
+      ],
+      [
+       "en",
+       "Tom got up late this morning."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "第二格他在雨中跑向公車站，第三格公車開走了，第四格爸爸開車送他上學。一格寫一句。"
+      ]
+     ],
+     "board": [
+      "F",
+      "一格一句，故事用過去式"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "最後加上 One rainy morning、However、Luckily，串成一段。"
+      ],
+      [
+       "en",
+       "However, the bus left before he got there."
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "看圖寫故事，動詞通常用什麼時態？",
+    "opts": [
+     "過去式",
+     "未來式",
+     "現在進行式"
+    ],
+    "ans": 0,
+    "t": "pic",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：看圖寫故事，動詞通常用什麼時態？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "故事是已經發生的事，用過去式。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "看圖寫作：串成故事",
+   "scene": {
+    "type": "pic",
+    "k": "help"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "再看一組：一位老奶奶提著兩袋很重的東西，一個男孩問能不能幫忙。"
+      ],
+      [
+       "en",
+       "A boy asked if he could help her."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "他把袋子提到奶奶家，奶奶謝謝他，還送他餅乾。"
+      ],
+      [
+       "en",
+       "She thanked him and gave him some cookies."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "開頭用 One afternoon 交代時間，中間用 Then，結尾用 In the end，再加一句感想。"
+      ]
+     ],
+     "board": [
+      "F",
+      "One afternoon → Then → In the end"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "看圖寫作的結尾，最好寫什麼？",
+    "opts": [
+     "結果或感想",
+     "新的人物",
+     "和圖無關的事"
+    ],
+    "ans": 0,
+    "t": "pic",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：看圖寫作的結尾，最好寫什麼？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "結尾寫結果或感想，像 The boy felt very happy."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "總整理：寫完檢查",
+   "scene": {
+    "type": "panel",
+    "p": "check"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "最後，寫完一定要檢查。內容：有沒有主題句和結尾句，每一句都和主題有關嗎？"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "文法：時態一致、單複數正確。格式：句首大寫、I 大寫、句尾有標點。"
+      ]
+     ],
+     "board": [
+      "F",
+      "內容 → 文法 → 格式"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "恭喜你學完三章寫作課！到「導圖構思」的「換你寫」動手寫一段，再跟範文比一比。"
+      ]
+     ],
+     "cue": {
+      "type": "panel",
+      "p": "sum"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "下面哪一項不是寫完要檢查的？",
+    "opts": [
+     "字寫得夠不夠漂亮",
+     "時態一致",
+     "有沒有離題"
+    ],
+    "ans": 0,
+    "t": "topic",
+    "sayQ": [
+     [
+      "zh",
+      "最後一題：下面哪一項不是寫完要檢查的？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "要檢查的是時態、離題、大寫和標點。"
+     ]
+    ]
+   }
+  }
+ ],
+ "demos": [
+  {
+   "src": "自編",
+   "q": "題目：My Best Friend → 主題句：___",
+   "ans": "My best friend is Amy, my classmate.",
+   "steps": [
+    {
+     "t": "先看題目：要寫「我最好的朋友」。",
+     "hl": [
+      "Friend"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，看題目，要寫我最好的朋友。"
+      ]
+     ]
+    },
+    {
+     "t": "主題句要直接說出整段要講什麼：最好的朋友是誰。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第二步，主題句要直接說出整段要講什麼。"
+      ]
+     ]
+    },
+    {
+     "t": "主題句：My best friend is Amy, my classmate.",
+     "hl": [],
+     "say": [
+      [
+       "en",
+       "My best friend is Amy, my classmate."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "自編",
+   "q": "My Weekend：On Saturday, I cleaned my room. My brother likes math. On Sunday, I went hiking. → 離題句：___",
+   "ans": "My brother likes math.",
+   "steps": [
+    {
+     "t": "主題是 <b>Weekend</b>：週末做了什麼。",
+     "hl": [
+      "Weekend"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，主題是週末做了什麼。"
+      ]
+     ]
+    },
+    {
+     "t": "星期六打掃、星期日爬山，都和週末有關。",
+     "hl": [
+      "Saturday",
+      "Sunday"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，星期六打掃、星期日爬山，都和週末有關。"
+      ]
+     ]
+    },
+    {
+     "t": "哥哥喜歡數學和週末無關 → 離題，刪掉。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第三步，哥哥喜歡數學和週末無關，是離題句。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "自編",
+   "q": "I wanted to go out. ___, it was raining.",
+   "ans": "However",
+   "steps": [
+    {
+     "t": "前一句：想出去 <b>go out</b>。",
+     "hl": [
+      "go out"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，前一句說想出去。"
+      ]
+     ]
+    },
+    {
+     "t": "後一句：卻在下雨 <b>raining</b> → 意思相反。",
+     "hl": [
+      "raining"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，後一句卻在下雨，意思相反。"
+      ]
+     ]
+    },
+    {
+     "t": "轉折用 <b>However</b>，後面加逗號。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "轉折用 However。"
+      ],
+      [
+       "en",
+       "I wanted to go out. However, it was raining."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "自編",
+   "q": "看圖：⏰😴（鬧鐘響了，Tom 還在睡）→ ___",
+   "ans": "Tom got up late this morning.",
+   "steps": [
+    {
+     "t": "看懂圖：鬧鐘響了，Tom 還在睡。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，看懂圖：鬧鐘響了，Tom 還在睡。"
+      ]
+     ]
+    },
+    {
+     "t": "誰？Tom。做什麼？起床晚了 got up late。故事 → 過去式。",
+     "hl": [
+      "Tom"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，誰？Tom；做什麼？起床晚了，故事用過去式。"
+      ]
+     ]
+    },
+    {
+     "t": "Tom got up late this morning.",
+     "hl": [],
+     "say": [
+      [
+       "en",
+       "Tom got up late this morning."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "extraEn": []
+}

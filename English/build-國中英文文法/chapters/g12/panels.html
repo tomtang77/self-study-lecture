@@ -1,0 +1,84 @@
+<style>
+#agqOpts .opt, #fsqOpts .opt, #lsqOpts .opt { font-size: 19px; }
+#agqOpts, #fsqOpts, #lsqOpts { grid-template-columns: repeat(4, 1fr); }
+#agSel .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvAgree, #cvSubj, #cvSplit { aspect-ratio: 1 / 1; } #agqOpts, #fsqOpts, #lsqOpts { grid-template-columns: 1fr 1fr; } }
+</style>
+<div class="panel" id="tab-agree">
+  <div class="card">
+    <h3>⚖️ 選一個主詞，放上天秤：單數還是複數？</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">主詞</span><div class="chips en" id="agSel"></div></div>
+    <canvas id="cvAgree" class="cv"></canvas>
+    <div class="rule-note" id="agOut"></div>
+    <div class="hint">💡 三原則：文法一致看形式（A and B 複數、each 單數）；意義一致看意思（十元是一筆錢 → 單數）；就近原則看最靠近動詞的主詞（either…or、neither…nor、There be）。</div>
+  </div>
+  <div class="card" id="agqCard">
+    <h3><span id="agqTitle">⚖️ 挑戰</span><span class="score" id="agqScore"></span></h3>
+    <div class="q" id="agqQ"></div>
+    <div class="opt-grid" id="agqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="agqNextBtn" onclick="QZ.agq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="agqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📋 主詞動詞一致三原則（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="agTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 主詞動詞一致</b>
+    <div>① <span class="hl">動名詞、不定詞片語當主詞 → 單數：Playing sports is good for you.</span></div>
+    <div>② <span class="hlt">a number of（很多）→ 複數；the number of（…的數目）→ 單數</span>。</div>
+    <div>③ <span class="hlg">There be 的 be 動詞看後面的名詞：There are more than twenty clubs.</span></div>
+  </div>
+</div>
+
+<div class="panel" id="tab-subj">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">例句</span><select class="sel en" id="fsSel" onchange="G12.fsPick(this.value)"></select></div>
+    <canvas id="cvSubj" class="cv"></canvas>
+    <div class="rule-note" id="fsNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="G12.fsReplay()">🔁 從頭播</button>
+      <button class="btn green" id="fsStepBtn" onclick="G12.fsStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 主詞後面的 in…、of…、with…（介系詞片語），who…、that…（關係子句），standing…（分詞片語）都只是修飾，先括起來，動詞跟著前面的主詞。</div>
+  </div>
+  <div class="card" id="fsqCard">
+    <h3><span id="fsqTitle">🔍 挑戰</span><span class="score" id="fsqScore"></span></h3>
+    <div class="q" id="fsqQ"></div>
+    <div class="opt-grid" id="fsqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="fsqNextBtn" onclick="QZ.fsq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="fsqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 找真正的主詞</b>
+    <div>① <span class="hl">The price of these shoes is…：主詞是 price，不是 shoes</span>。</div>
+    <div>② <span class="hlt">One of my friends lives…：主詞是 one</span>。</div>
+    <div>③ <span class="hlg">名詞後面直接接「主詞＋動詞」，是省略關係代名詞的子句：All the excuses (Nick made) say…</span></div>
+  </div>
+</div>
+
+<div class="panel" id="tab-split">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">長句</span><select class="sel en" id="lsSel" onchange="G12.lsPick(this.value)"></select></div>
+    <canvas id="cvSplit" class="cv"></canvas>
+    <div class="rule-note" id="lsNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="G12.lsReplay()">🔁 從頭播</button>
+      <button class="btn green" id="lsStepBtn" onclick="G12.lsStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 四步：① 找動詞 → ② 找連接詞，把子句分開 → ③ 括出修飾語 → ④ 留下主幹（主詞＋動詞＋受詞），再把修飾語一塊一塊加回去翻譯。</div>
+  </div>
+  <div class="card" id="lsqCard">
+    <h3><span id="lsqTitle">✂️ 挑戰</span><span class="score" id="lsqScore"></span></h3>
+    <div class="q" id="lsqQ"></div>
+    <div class="opt-grid" id="lsqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="lsqNextBtn" onclick="QZ.lsq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="lsqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 拆長句</b>
+    <div>① <span class="hl">一個子句只有一個主要動詞；有幾個動詞，通常就有幾個子句</span>。</div>
+    <div>② <span class="hlt">連接詞（because、when、although、who、that）是子句的開頭</span>。</div>
+    <div>③ <span class="hlg">逗號中間夾著的名詞片語常是同位語：Doraemon, a blue Japanese robot cat, …</span></div>
+  </div>
+</div>

@@ -1,0 +1,93 @@
+<style>
+.chunks { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.chunk { font-size: 19px; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--border); background: #fff; cursor: pointer; font-family: inherit; color: var(--text); transition: all .15s; }
+.chunk:hover:not(:disabled) { border-color: var(--secondary); }
+.chunk.x { text-decoration: line-through; text-decoration-color: var(--primary); text-decoration-thickness: 2px; opacity: .55; background: var(--soft); }
+.chunk.good { border-color: var(--success); }
+.chunk.bad { border-color: var(--primary); background: #fbeeea; opacity: 1; }
+.chunk:disabled { cursor: default; }
+.cq-hint { font-size: 15px; color: var(--text-muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; margin-top: 10px; color: var(--text-muted); }
+.legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+@media (max-width: 640px) { #cvParts, #cvPat, #cvKind { aspect-ratio: 1 / 1; } .chunk { font-size: 16px; padding: 6px 10px; } .say-line { font-size: 17px; } }
+</style>
+<div class="panel" id="tab-parts">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">句子</span><select class="sel en" id="ptSel" onchange="G01.ptPick(this.value)"></select></div>
+    <canvas id="cvParts" class="cv"></canvas>
+    <div class="say-line" id="ptSay"></div>
+    <div class="rule-note" id="ptNote"></div>
+    <div class="legend">
+      <span style="--c:var(--secondary)">主詞 S</span><span style="--c:var(--primary)">動詞 V</span><span style="--c:var(--success)">受詞 O</span>
+      <span style="--c:var(--purple)">補語 C</span><span style="--c:var(--warning)">修飾名詞</span><span style="--c:var(--pink)">修飾動詞／整句</span>
+    </div>
+    <div class="controls">
+      <button class="btn green" id="ptStepBtn" onclick="G01.ptStep()">① 開始拆解</button>
+      <button class="btn blue" id="ptPlayBtn" onclick="G01.ptPlay()">▶ 自動拆解</button>
+    </div>
+    <div class="hint">💡 操作：先選一個句子，按「開始拆解」一步一步看：先找動詞，再找主詞，再看動詞後面缺什麼，最後劃掉修飾語，剩下的就是主幹。</div>
+  </div>
+  <div class="card" id="cqCard">
+    <h3><span id="cqTitle">✂️ 自測：找主幹、判斷句型</span><span class="score" id="cqScore"></span></h3>
+    <div class="q" id="cqQ"></div>
+    <div class="chip-row"><span class="ctrl-label">句型</span><div class="chips" id="cqPat"></div></div>
+    <div class="controls">
+      <button class="btn green" id="cqCheckBtn" onclick="G01.cqCheck()">✓ 核對</button>
+      <button class="btn blue" id="cqNextBtn" onclick="G01.cqNext()">下一題 ➡</button>
+    </div>
+    <div class="feedback" id="cqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 找主幹三步驟</b>
+    <div>① <span class="hlt">先找動詞，再問「誰在做」找主詞</span>；一個簡單句只有一個主要動詞。</div>
+    <div>② <span class="hl">動詞後面看缺不缺：受詞（動作的對象）、補語（說明主詞或受詞的狀態）</span>。</div>
+    <div>③ <span class="hlg">形容詞、副詞、介系詞片語、子句都先劃掉</span>，剩下的就是主幹，句子再長也不怕。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-pat">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">句型</span><div class="chips" id="patSel"></div></div>
+    <div class="chip-row"><span class="ctrl-label">例句</span><div class="chips" id="patEx"></div></div>
+    <canvas id="cvPat" class="cv"></canvas>
+    <div class="say-line" id="patSay"></div>
+    <div class="rule-note" id="patNote"></div>
+    <div class="controls">
+      <button class="btn purple" id="patAltBtn" onclick="G01.patAlt()">🔄 換個說法</button>
+    </div>
+    <div class="hint">💡 操作：選句型和例句，上排是公式、下排是句子。有紫色按鈕的例句可以「變身」：連綴動詞換成 is 測試、授與動詞把物放前面、There is／are 把名詞換位置。</div>
+  </div>
+  <div class="card">
+    <h3>📝 五大句型整理（例句點 🔊 聽英式發音）</h3>
+    <div class="tbl-wrap"><table class="sum" id="patTable"></table></div>
+    <h3 style="margin-top:18px">⚠️ 句型避坑</h3>
+    <div class="tbl-wrap"><table class="sum" id="pitTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 句型重點</b>
+    <div>① <span class="hl">連綴動詞後面用形容詞</span>：把動詞換成 is，意思還通就是連綴動詞（The food tastes good → The food is good）。</div>
+    <div>② <span class="hlt">授與動詞：人在前直接接；物在前，give／show／send／pass／lend／teach／tell 用 to，buy／make／cook／get 用 for</span>。</div>
+    <div>③ <span class="hlg">There is／are 看最近的名詞</span>；不能說 There have…。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-kind">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">原句</span><select class="sel en" id="kdBase" onchange="G01.kdPick(this.value)"></select></div>
+    <div class="chip-row"><span class="ctrl-label">變成</span><div class="chips" id="kdTr"></div></div>
+    <canvas id="cvKind" class="cv"></canvas>
+    <div class="say-line" id="kdSay"></div>
+    <div class="rule-note" id="kdNote"></div>
+    <div class="hint">💡 操作：先選一個原句，再點「變成」裡的按鈕，看字卡怎麼移動：助動詞飛到句首、動詞變回原形、疑問詞取代被問的部分。</div>
+  </div>
+  <div class="card">
+    <h3>📝 句子的種類（例句點 🔊 聽英式發音）</h3>
+    <div class="tbl-wrap"><table class="sum" id="kindTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 句子變身重點</b>
+    <div>① <span class="hlt">一般動詞的否定和問句要請助動詞 do／does／did 幫忙，動詞變回原形</span>；be 動詞和 can、will 自己就能搬到句首。</div>
+    <div>② <span class="hl">疑問詞當主詞（Who broke…?）不加助動詞</span>；其他 Wh- 問句後面接 Yes/No 問句語序。</div>
+    <div>③ <span class="hlg">感嘆句：What + (a／an) + 形容詞 + 名詞！How + 形容詞／副詞！</span>主詞、動詞放最後，不倒裝。</div>
+  </div>
+</div>

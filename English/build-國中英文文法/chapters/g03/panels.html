@@ -1,0 +1,93 @@
+<style>
+#oqOpts .opt, #rfOpts .opt { font-size: 18px; }
+@media (max-width: 640px) { #cvCase, #cvRef { aspect-ratio: 1 / 1; } #cvOth { aspect-ratio: 1 / 1; } #oqOpts, #rfOpts { grid-template-columns: 1fr 1fr; } }
+</style>
+<div class="panel" id="tab-case">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">例句</span><select class="sel en" id="csSel" onchange="G03.csPick(this.value)"></select></div>
+    <canvas id="cvCase" class="cv"></canvas>
+    <div class="rule-note" id="csRule"></div>
+    <div class="controls">
+      <button class="btn ghost" onclick="G03.csStep(-1)">⬅ 上一句</button>
+      <button class="btn blue" onclick="G03.csReplay()">🔁 再播一次</button>
+      <button class="btn green" onclick="G03.csStep(1)">下一句 ➡</button>
+    </div>
+    <div class="hint">💡 操作：選一個例句，看箭頭從「線索」指到空格，括號裡的代名詞會變成正確的形式。線索通常就在空格前後一兩個字。</div>
+  </div>
+  <div class="card" id="cqCard">
+    <h3><span id="cqTitle">✍️ 自測：看位置寫出正確的代名詞</span><span class="score" id="cqScore"></span></h3>
+    <div class="q" id="cqQ"></div>
+    <div class="fill-row">
+      <input class="fill" id="cqInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在這裡輸入，按 Enter 核對">
+      <button class="btn green" id="cqCheckBtn" onclick="G03.cqCheck()">✓ 核對</button>
+      <button class="btn blue" id="cqNextBtn" onclick="G03.cqNext()">下一題 ➡</button>
+    </div>
+    <div class="feedback" id="cqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📋 人稱代名詞的五種形式（點 🔊 聽一整列）</h3>
+    <div class="tbl-wrap"><table class="sum" id="pronTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 看位置選格</b>
+    <div>① <span class="hl">主詞用主格（I、he）；動詞、介系詞後面用受格（me、him）：between you and me，不說 between you and I</span>。</div>
+    <div>② <span class="hlt">名詞前用所有格（my、his、its）；後面沒有名詞用所有格代名詞（mine、hers、ours）</span>；its 是「它的」，it’s 是 it is。</div>
+    <div>③ <span class="hlg">主詞和受詞是同一個人用反身代名詞：enjoy oneself、help oneself to、by oneself、take care of oneself</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-oth">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">情況</span><select class="sel en" id="otSel" onchange="G03.otPick(this.value)"></select></div>
+    <canvas id="cvOth" class="cv"></canvas>
+    <div class="rule-note" id="otNote"></div>
+    <div class="controls"><button class="btn blue" onclick="G03.otReplay()">🔁 再播一次</button></div>
+    <div class="hint">💡 實線框是「固定範圍」（兩支筆、全班），虛線框加「…」表示「沒有固定範圍」。剩下的是最後一個用 the other，剩下的全部用 the others。</div>
+  </div>
+  <div class="card" id="oqCard">
+    <h3><span id="oqTitle">🍎 挑戰：選出正確的 other 家族成員</span><span class="score" id="oqScore"></span></h3>
+    <div class="q" id="oqQ"></div>
+    <div class="opt-grid" id="oqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="oqNextBtn" onclick="G03.oqNext()">下一題 ➡</button></div>
+    <div class="feedback" id="oqFb"></div>
+  </div>
+  <div class="card">
+    <h3>👫 兩者還是三者以上？選人數和意思</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">人數</span><div class="chips" id="twNum"></div></div>
+    <div class="chip-row"><span class="ctrl-label">意思</span><div class="chips" id="twMean"></div></div>
+    <div class="rule-note" id="twOut"></div>
+  </div>
+  <div class="card">
+    <h3>📝 其他不定代名詞（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="indefTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 不定代名詞重點</b>
+    <div>① <span class="hl">兩者：both 都、either 任一、neither 都不；三者以上：all、any、none</span>。</div>
+    <div>② <span class="hlt">each、either、neither、none 和 something、everyone、nobody 當主詞，動詞多用單數</span>：Each of them has…、Nobody knows…。</div>
+    <div>③ <span class="hlg">形容詞放在複合不定代名詞後面：something interesting、anything wrong</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-ref">
+  <div class="card" id="rfCard">
+    <h3><span id="rfTitle">🔍 指代偵探</span><span class="score" id="rfScore"></span></h3>
+    <canvas id="cvRef" class="cv"></canvas>
+    <div class="q" id="rfQ"></div>
+    <div class="opt-grid" id="rfOpts"></div>
+    <div class="controls"><button class="btn ghost" id="rfNextBtn" onclick="G03.rfNext()">下一題 ➡</button></div>
+    <div class="feedback" id="rfFb"></div>
+    <div class="hint">💡 閱讀題常問「劃線的 it／they／this 指什麼」。方法：回到前面一兩句，找單複數一樣、放進去意思通順的名詞或整件事。</div>
+  </div>
+  <div class="card">
+    <h3>📝 it 的用法、it 和 one 的差別（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="itTable"></table></div>
+    <div class="tbl-wrap" style="margin-top:14px"><table class="sum" id="oneTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 it、one、that 重點</b>
+    <div>① <span class="hl">it ＝ 同一個；one ＝ 同類的一個（a new one）；that ＝ 比較時代替 the + 名詞</span>。</div>
+    <div>② <span class="hlt">It 當虛主詞：It is + 形容詞 + to V；It takes + 人 + 時間 + to V</span>。</div>
+    <div>③ <span class="hlg">it、this 也可以代替前面說過的「一整件事」</span>。</div>
+  </div>
+</div>

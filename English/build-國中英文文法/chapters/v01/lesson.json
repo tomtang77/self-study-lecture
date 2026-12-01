@@ -1,0 +1,1070 @@
+{
+ "finish": [
+  [
+   "zh",
+   "恭喜你學完主題單字！可以到「主題字卡」每天複習一個主題，或到「會考演練」做真題。"
+  ]
+ ],
+ "lesson": [
+  {
+   "title": "開場：單字要分主題記",
+   "scene": {
+    "type": "panel",
+    "p": "map"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "歡迎來到單字課第一章：主題單字。會考的字彙題，四個選項常常是同一類的字，像四個都是身體部位，或四個都是天氣。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "所以背單字最好分主題：學校、人物、食物、交通、身體、天氣、心情，還有常考的動作。"
+      ]
+     ],
+     "board": [
+      "F",
+      "八個主題：學校、人物、食物、交通、身體、天氣、心情、動作"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "每個字都配一張圖、一個發音，還有一句會考原題的例句。圖、音、句子一起記，最不容易忘。"
+      ]
+     ],
+     "cue": {
+      "type": "panel",
+      "p": "how"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "背單字比較好的方法是？",
+    "opts": [
+     "同主題的字放在一起，配圖和例句記",
+     "照字母順序一個一個背",
+     "只背中文意思"
+    ],
+    "ans": 0,
+    "t": "school",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：背單字比較好的方法是哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "同主題的字放在一起，配上圖和例句，記得最久。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "學校與學習",
+   "scene": {
+    "type": "cards",
+    "th": "school",
+    "f": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "先看學校的主題。miss 除了「想念」，也可以是「錯過、缺課」。never misses classes，從不缺課。"
+      ],
+      [
+       "en",
+       "Mark studies very hard and never misses classes."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "uniform 是制服，grade 是成績，bottom 是底部。at the bottom of the class，就是全班最後幾名。"
+      ]
+     ],
+     "board": [
+      "E",
+      "Joe is happy he is not at the <b>bottom</b> of the class now.",
+      "115 年會考"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "學校的字還有功課 homework、社團 club、圖書館 library。"
+      ]
+     ],
+     "cue": {
+      "type": "cards",
+      "th": "school",
+      "f": [
+       5,
+       6,
+       7
+      ]
+     }
+    }
+   ],
+   "quiz": {
+    "q": "「成績」的英文是哪一個？",
+    "opts": [
+     "grade",
+     "uniform",
+     "club"
+    ],
+    "ans": 0,
+    "t": "school",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：成績的英文是哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "成績是 grade。His grades are better，就是他的成績比較好。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "人物與職業",
+   "scene": {
+    "type": "cards",
+    "th": "people",
+    "f": [
+     0,
+     1,
+     4,
+     5
+    ]
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "人物的主題：stranger 是陌生人，neighbor 是鄰居。住在隔壁、卻從沒見過面的人，對你來說就是陌生人。"
+      ],
+      [
+       "en",
+       "The woman who lives next door to Ken is a stranger to him."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "職業的字，可以從「做什麼事」來猜：喜歡看別人吃他做的菜，是廚師 cook；電腦工程師是 computer engineer。"
+      ]
+     ],
+     "board": [
+      "F",
+      "職業：cook 廚師、engineer 工程師、waiter 服務生"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "headache 本來是頭痛，也可以指「讓人頭痛的人」。"
+      ],
+      [
+       "en",
+       "To them, she is really a headache."
+      ]
+     ],
+     "cue": {
+      "type": "cards",
+      "th": "people",
+      "f": [
+       7
+      ]
+     }
+    }
+   ],
+   "quiz": {
+    "q": "They have never met and he doesn’t even know her name. 她對他來說是？",
+    "opts": [
+     "a stranger",
+     "a neighbor",
+     "a friend"
+    ],
+    "ans": 0,
+    "t": "people",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "They have never met and he doesn’t even know her name."
+     ],
+     [
+      "zh",
+      "她對他來說是什麼人？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "從沒見過、連名字都不知道，就是陌生人，a stranger。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "食物與廚房",
+   "scene": {
+    "type": "cards",
+    "th": "food",
+    "f": [
+     2,
+     4,
+     6,
+     7
+    ]
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "廚房的主題：ready 是準備好的。爸爸正在煮，晚餐十分鐘後就好了。"
+      ],
+      [
+       "en",
+       "Dinner will be ready in ten minutes."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "sharp 是鋒利的：刀子切不好，就是不像以前那麼鋒利。"
+      ]
+     ],
+     "board": [
+      "E",
+      "The knife doesn’t cut very well. It’s not as <b>sharp</b> as before.",
+      "113 年會考"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "meal 是一餐，snack 是點心、零食。between meals，就是兩餐之間。"
+      ]
+     ],
+     "cue": {
+      "type": "cards",
+      "th": "food",
+      "f": [
+       0,
+       1
+      ]
+     }
+    }
+   ],
+   "quiz": {
+    "q": "Beverly eats lots of ___ between meals. That’s why she is often too full at mealtimes.",
+    "opts": [
+     "snacks",
+     "candles",
+     "baskets"
+    ],
+    "ans": 0,
+    "t": "food",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，改寫自一一零年的會考題。"
+     ],
+     [
+      "en",
+      "Beverly eats lots of, blank, between meals."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "兩餐之間吃很多零食，所以吃飯時太飽，答案是 snacks。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "交通與城市",
+   "scene": {
+    "type": "cards",
+    "th": "town",
+    "f": [
+     0,
+     1,
+     4,
+     5
+    ]
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "交通的主題：traffic 是交通。路上有很多汽車和公車，交通很糟，就是 terrible traffic。"
+      ],
+      [
+       "en",
+       "You may have a long drive because of the terrible traffic."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "full 不只是吃飽。公車的位子都坐滿了，很多人站著，也是 full。"
+      ]
+     ],
+     "board": [
+      "F",
+      "full：吃飽的；（公車）客滿的"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "convenient 是方便的：新的公車路線讓她上學更方便。"
+      ],
+      [
+       "en",
+       "With the new bus line, it is much more convenient for Fanny to go to school."
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "All the seats were taken and a lot of students were standing. 公車怎麼了？",
+    "opts": [
+     "It was full.",
+     "It was fast.",
+     "It was dirty."
+    ],
+    "ans": 0,
+    "t": "town",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "All the seats were taken and a lot of students were standing."
+     ],
+     [
+      "zh",
+      "公車怎麼了？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "位子都被坐走、很多人站著，公車客滿了，It was full。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "身體與健康",
+   "scene": {
+    "type": "cards",
+    "th": "body",
+    "f": [
+     3,
+     0,
+     4,
+     1
+    ]
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "身體的主題：neck 是脖子。痛到連頭都不能轉，就是脖子痛。"
+      ],
+      [
+       "en",
+       "My neck hurts so much that I cannot even turn my head."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "sore 是痠痛的：爬了四個小時的山，腿會痠。weak 是虛弱的：重感冒剛好，身體還很虛弱。"
+      ]
+     ],
+     "board": [
+      "F",
+      "sore 痠痛的；weak 虛弱的；a bad cold 重感冒"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "洗碗的時候讓手不碰到水，要戴 gloves，手套。"
+      ],
+      [
+       "en",
+       "My mom puts the gloves on to keep her hands away from water."
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "「脖子」的英文是哪一個？",
+    "opts": [
+     "neck",
+     "knee",
+     "tooth"
+    ],
+    "ans": 0,
+    "t": "body",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：脖子的英文是哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "脖子是 neck；knee 是膝蓋，tooth 是牙齒。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "天氣與自然",
+   "scene": {
+    "type": "cards",
+    "th": "nature",
+    "f": [
+     0,
+     3,
+     4,
+     1
+    ]
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "天氣的主題：wind 風、weather 天氣、typhoon 颱風。"
+      ],
+      [
+       "en",
+       "The wind is so strong today that my hair keeps blowing in the air."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "一一三年的會考題：想去爬山，可是颱風還沒走，天氣很糟，所以要等。"
+      ],
+      [
+       "en",
+       "It’s not a good idea to go mountain climbing in this bad weather."
+      ]
+     ],
+     "cue": {
+      "type": "ctx",
+      "i": 0
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "deep 是深的。how deep it is，就是有多深。"
+      ]
+     ],
+     "board": [
+      "F",
+      "wind 風、weather 天氣、typhoon 颱風、deep 深的"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Look! There is not a cloud in the sky. I think the chances of getting some rain today are really ___.",
+    "opts": [
+     "small",
+     "good",
+     "possible"
+    ],
+    "ans": 0,
+    "t": "nature",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一五年的會考題。"
+     ],
+     [
+      "en",
+      "Look! There is not a cloud in the sky. I think the chances of getting some rain today are really, blank."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "天空一朵雲都沒有，下雨的機會很小，答案是 small。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "個性與心情",
+   "scene": {
+    "type": "cards",
+    "th": "feel",
+    "f": [
+     0,
+     2,
+     4,
+     6
+    ]
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "個性與心情：popular 是受歡迎的。各個年紀的人都喜歡他的故事，他就是受歡迎的作家。"
+      ],
+      [
+       "en",
+       "Mr. Jackson is a very popular writer; people of all ages enjoy his stories."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "shy 是害羞的，lucky 是幸運的，wise 是明智的：不借錢給從來不還錢的人，是明智的。"
+      ]
+     ],
+     "board": [
+      "E",
+      "You were <b>wise</b> not to lend Amy money.",
+      "111 年會考"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "happy 前面加上 un，變成 unhappy，不開心的。字首的變化，下一章會教。"
+      ]
+     ],
+     "cue": {
+      "type": "cards",
+      "th": "feel",
+      "f": [
+       5
+      ]
+     }
+    }
+   ],
+   "quiz": {
+    "q": "Amy never gives back what she borrows. You didn’t lend her money. You were ___.",
+    "opts": [
+     "wise",
+     "crazy",
+     "helpful"
+    ],
+    "ans": 0,
+    "t": "feel",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，改寫自一一一年的會考題。"
+     ],
+     [
+      "en",
+      "Amy never gives back what she borrows. You didn’t lend her money. You were, blank."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "她借了東西從來不還，你不借錢給她，是明智的，wise。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "常考動作",
+   "scene": {
+    "type": "cards",
+    "th": "act",
+    "f": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "常考的動作：hide 是隱藏。什麼都告訴哥哥，就是從不隱瞞他。"
+      ],
+      [
+       "en",
+       "She never hides anything from him."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "raise 是舉起、抬起：raise your feet，把腳抬起來。pray 是祈禱。"
+      ]
+     ],
+     "board": [
+      "F",
+      "hide 隱藏、raise 舉起、pray 祈禱、leave 離開"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "leave 是離開，也可以是離職：明天是最後一天上班，大家都不知道他為什麼決定離職。"
+      ],
+      [
+       "en",
+       "Nobody knows why he decided to leave."
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "「把腳抬起來」的英文是？",
+    "opts": [
+     "raise your feet",
+     "hide your feet",
+     "pack your feet"
+    ],
+    "ans": 0,
+    "t": "act",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：把腳抬起來的英文是哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "raise 是抬起、舉起，raise your feet。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "歸類：找出不同類",
+   "scene": {
+    "type": "odd",
+    "i": 10
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "背完主題，來練歸類。wind、cloud、typhoon、snack，哪一個不同類？"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "前三個都是天氣，snack 是點心，屬於食物。先找三個字的共同點，剩下的就是不同類。"
+      ]
+     ],
+     "board": [
+      "F",
+      "先找三個字的共同點，剩下的就是不同類"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "會考的四個選項也常常是同一類，像四個都是身體部位，這時候就要靠句子裡的線索。"
+      ]
+     ],
+     "cue": {
+      "type": "odd",
+      "i": 8
+     }
+    }
+   ],
+   "quiz": {
+    "q": "neck、tooth、voice、club：哪一個不同類？",
+    "opts": [
+     "club",
+     "neck",
+     "tooth"
+    ],
+    "ans": 0,
+    "t": "body",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：neck、tooth、voice、club，哪一個不同類？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "neck、tooth、voice 都和身體有關，club 是社團，屬於學校。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "看情境猜字：線索指向主題",
+   "scene": {
+    "type": "ctx",
+    "i": 1
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "會考字彙題怎麼用主題？先圈線索字。bad cold，重感冒，和身體有關。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "所以答案要在身體的主題裡找：重感冒剛好，身體還很虛弱，weak。"
+      ],
+      [
+       "en",
+       "She is still too weak to go mountain climbing with you."
+      ]
+     ],
+     "board": [
+      "F",
+      "線索 → 主題 → 在主題裡找答案"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "再看一題：蝴蝶、蜜蜂、昆蟲什麼都懂，就是很有知識，knowledge。"
+      ]
+     ],
+     "cue": {
+      "type": "ctx",
+      "i": 8
+     }
+    }
+   ],
+   "quiz": {
+    "q": "Steven wants to be a ___, because he loves to watch people enjoy the food he prepares.",
+    "opts": [
+     "cook",
+     "doctor",
+     "driver"
+    ],
+    "ans": 0,
+    "t": "people",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一零年的會考題。"
+     ],
+     [
+      "en",
+      "Steven wants to be a, blank, because he loves to watch people enjoy the food he prepares."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "線索是 the food he prepares，喜歡看別人吃他做的菜，所以想當廚師，cook。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "總整理：主題單字",
+   "scene": {
+    "type": "panel",
+    "p": "sum"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "最後整理一下。背單字：圖像、發音、會考例句一起記，同主題的字放在一起。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "考試的時候，先圈線索字，想想它指向哪個主題，再在主題裡找答案，最後代回去讀一遍。"
+      ]
+     ],
+     "board": [
+      "F",
+      "圈線索 → 想主題 → 選字 → 代回去讀"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "每天練一個主題，錯的字到學習紀錄重練。恭喜你學完主題單字！"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "會考字彙題，第一步先做什麼？",
+    "opts": [
+     "先圈空格前後的線索字",
+     "先看哪個選項最長",
+     "直接選認識的字"
+    ],
+    "ans": 0,
+    "t": "school",
+    "sayQ": [
+     [
+      "zh",
+      "最後一題：會考字彙題，第一步先做什麼？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "先圈出空格前後的線索字，想想它們指向哪個主題。"
+     ]
+    ]
+   }
+  }
+ ],
+ "demos": [
+  {
+   "src": "114 年會考",
+   "q": "You may have a long drive because of the terrible ___. There are usually a lot of cars and buses during this time.",
+   "ans": "traffic",
+   "steps": [
+    {
+     "t": "看選項：experience、machine、service、traffic 都是名詞、意思不同 → 字彙題。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，看選項：四個都是名詞、意思不同，是字彙題。"
+      ]
+     ]
+    },
+    {
+     "t": "圈線索：a long <b>drive</b>、a lot of <b>cars</b> and <b>buses</b> → 主題是「交通」。",
+     "hl": [
+      "drive",
+      "cars",
+      "buses"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，圈線索：開很久的車、很多汽車和公車，主題是交通。"
+      ]
+     ]
+    },
+    {
+     "t": "在交通主題裡找：交通很糟 → <b>traffic</b>。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "交通很糟，所以要開很久，答案是 traffic。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "105 年會考",
+   "q": "Carol sounded happy when we talked on the phone; I could feel joy in her ___.",
+   "ans": "voice",
+   "steps": [
+    {
+     "t": "看選項：eyes、mail、smile、voice 都是名詞 → 字彙題。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，四個都是名詞，是字彙題。"
+      ]
+     ]
+    },
+    {
+     "t": "圈線索：<b>sounded</b> happy、talked on the <b>phone</b> → 講電話只「聽」得到。",
+     "hl": [
+      "sounded",
+      "phone"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，線索：聽起來很開心、在講電話，講電話只聽得到聲音。"
+      ]
+     ]
+    },
+    {
+     "t": "聽得到的是聲音 → <b>voice</b>（eyes、smile 電話裡看不到 ✗；mail 信件 ✗）。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "從聲音裡感覺到她的開心，答案是 voice。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "111 年會考",
+   "q": "Don’t let the children swim in the river. We don’t know how ___ it is. It could be dangerous.",
+   "ans": "deep",
+   "steps": [
+    {
+     "t": "看選項：deep、far、long、thick 都是形容詞 → 字彙題。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，四個都是形容詞，是字彙題。"
+      ]
+     ]
+    },
+    {
+     "t": "圈線索：<b>swim</b> in the <b>river</b>、<b>dangerous</b> → 主題是「河水、自然」。",
+     "hl": [
+      "swim",
+      "river",
+      "dangerous"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，線索：在河裡游泳、可能有危險，主題是河水。"
+      ]
+     ]
+    },
+    {
+     "t": "河水不知道多「深」→ <b>deep</b>。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "不知道河有多深，所以危險，答案是 deep。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "106 年會考",
+   "q": "Amy’s father is very sick. The doctors can do nothing for him, so Amy went to the temple to ___ for him.",
+   "ans": "pray",
+   "steps": [
+    {
+     "t": "看選項：care、count、look、pray 都是動詞 → 字彙題。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，四個都是動詞，是字彙題。"
+      ]
+     ]
+    },
+    {
+     "t": "圈線索：very <b>sick</b>、doctors can do <b>nothing</b>、went to the <b>temple</b>。",
+     "hl": [
+      "sick",
+      "nothing",
+      "temple"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，線索：病得很重、醫生也沒辦法、去了廟裡。"
+      ]
+     ]
+    },
+    {
+     "t": "在廟裡為爸爸做的事 → <b>pray</b> for him（祈禱）。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "到廟裡為爸爸祈禱，答案是 pray。"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "extraEn": []
+}

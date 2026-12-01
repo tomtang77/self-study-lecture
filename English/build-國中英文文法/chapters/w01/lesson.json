@@ -1,0 +1,1104 @@
+{
+ "finish": [
+  [
+   "zh",
+   "恭喜你學完句子改寫與合併！可以到「兩句合一句」「句型轉換」「句子重組」多練幾題，或到「寫作練習」做改寫題。"
+  ]
+ ],
+ "lesson": [
+  {
+   "title": "開場：為什麼要改寫與合併",
+   "scene": {
+    "type": "panel",
+    "p": "map"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "歡迎來到寫作課第一章：句子改寫與合併。會考英語沒有寫作，但段考常考改寫，上了高中更要會寫。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "這一章有三種工具：把兩個短句合成一句、把句型換一種說法，還有把字塊重組成句子。"
+      ]
+     ],
+     "board": [
+      "F",
+      "兩句合一句、句型轉換、句子重組"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "學會了，你的句子就不會一直是 I like、I go 這種短句，讀起來會通順很多。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "這一章的三種工具，不包括哪一個？",
+    "opts": [
+     "背整篇範文",
+     "兩句合一句",
+     "句型轉換"
+    ],
+    "ans": 0,
+    "t": "conj",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：這一章的三種工具，不包括哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "這一章練的是合併、轉換和重組，不是背範文。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "寫作從導圖開始：6W 想短句",
+   "scene": {
+    "type": "plan"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "寫東西之前，先畫一張思維導圖。中間寫題目，例如 My Weekend，我的週末。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "再從題目長出六個問題：Who 誰、What 做了什麼、When 什麼時候、Where 在哪裡、Why 為什麼、How 感覺如何。"
+      ]
+     ],
+     "board": [
+      "F",
+      "Who／What／When／Where／Why／How"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "每個問題先寫一個短答案，再長成一個短句。可是六個短句排在一起，讀起來很零碎。"
+      ],
+      [
+       "en",
+       "She visited me. She came last Saturday."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "這時候就用這一章的工具，把短句合併：用 who 說明是誰，用 because 說原因，用 when 說時間，就長成一段通順的段落。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "導圖中間要寫什麼？",
+    "opts": [
+     "題目",
+     "連接詞",
+     "單字表"
+    ],
+    "ans": 0,
+    "t": "conj",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：思維導圖的中間要寫什麼？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "中間寫題目，再長出 Who、What、When、Where、Why、How 六個問題。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "and、but、so、or",
+   "scene": {
+    "type": "mo",
+    "g": "cb",
+    "k": "but"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "先學最簡單的合併：對等連接詞。兩句意思相反，用 but：I like dogs, but my sister likes cats."
+      ],
+      [
+       "en",
+       "I like dogs, but my sister likes cats."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "前面是原因、後面是結果，用 so；兩個選一個，用 or；再加上一樣，用 and。"
+      ]
+     ],
+     "board": [
+      "F",
+      "相反 but、結果 so、二選一 or、再加上 and"
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "cb",
+      "k": "so"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "主詞和動詞重複的時候，只要寫一次：Ben can play the piano and the guitar."
+      ],
+      [
+       "en",
+       "Ben can play the piano and the guitar."
+      ]
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "cb",
+      "k": "and"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "It rained hard, ___ we stayed home.",
+    "opts": [
+     "so",
+     "but",
+     "or"
+    ],
+    "ans": 0,
+    "t": "conj",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "It rained hard, blank, we stayed home."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "下大雨是原因，待在家是結果，用 so。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "because、when、if",
+   "scene": {
+    "type": "mo",
+    "g": "cb",
+    "k": "because"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "接著是從屬連接詞。because 後面接原因：我上學遲到，因為錯過了公車。"
+      ],
+      [
+       "en",
+       "I was late for school because I missed the bus."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "when 表示同一個時間：When I got home, my mom was cooking dinner. When 子句放在前面，後面要加逗號。"
+      ]
+     ],
+     "board": [
+      "F",
+      "When 子句在前 → 加逗號"
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "cb",
+      "k": "when"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "if 是如果。注意：If 子句要用現在式代替未來式，It will be sunny 要改成 If it is sunny。"
+      ],
+      [
+       "en",
+       "If it is sunny tomorrow, we will go hiking."
+      ]
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "cb",
+      "k": "if"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "___ it rains tomorrow, we will stay home.",
+    "opts": [
+     "If",
+     "But",
+     "So"
+    ],
+    "ans": 0,
+    "t": "adv",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "Blank, it rains tomorrow, we will stay home."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "如果明天下雨，用 If，而且 If 子句用現在式 rains。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "although、before",
+   "scene": {
+    "type": "mo",
+    "g": "cb",
+    "k": "although"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "although 是雖然。中文說「雖然…但是…」，英文只能用一個：用了 although，就不能再加 but。"
+      ],
+      [
+       "en",
+       "Although he was tired, he kept working."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "這是中式英文最常見的錯誤之一，寫作一定要小心。"
+      ]
+     ],
+     "board": [
+      "F",
+      "✗ Although …, but …"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "before 表示先後：先洗手，再吃飯，Wash your hands before you eat. before 後面接後做的事。"
+      ]
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "cb",
+      "k": "before"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "哪一句是正確的？",
+    "opts": [
+     "Although he was sick, he went to school.",
+     "Although he was sick, but he went to school.",
+     "He was sick, although he went to school."
+    ],
+    "ans": 0,
+    "t": "adv",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：哪一句是正確的？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "although 和 but 不能一起用，第一句才正確。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "who、which、that",
+   "scene": {
+    "type": "mo",
+    "g": "cb",
+    "k": "who"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "兩句講到同一個人或東西，可以用關係代名詞合併。I have a friend. She lives in Tainan. She 就是 a friend。"
+      ],
+      [
+       "en",
+       "I have a friend who lives in Tainan."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "把 She 換成 who，緊接在 a friend 後面。人用 who，東西用 which 或 that。"
+      ]
+     ],
+     "board": [
+      "F",
+      "人 → who；東西 → which／that"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "東西的例子：This is the bike. My dad bought it for me. it 換成 that，搬到 the bike 後面，原本的 it 一定要刪掉。"
+      ],
+      [
+       "en",
+       "This is the bike that my dad bought for me."
+      ]
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "cb",
+      "k": "that"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "I have an aunt ___ is a nurse.",
+    "opts": [
+     "who",
+     "which",
+     "what"
+    ],
+    "ans": 0,
+    "t": "rel",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "I have an aunt, blank, is a nurse."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "aunt 是人，用 who。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "插在主詞後面；so … that、too … to",
+   "scene": {
+    "type": "mo",
+    "g": "cb",
+    "k": "who2"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "如果說明的是主詞，who 子句就插在主詞後面：The boy who is playing basketball is my brother."
+      ],
+      [
+       "en",
+       "The boy who is playing basketball is my brother."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "程度也能合併：湯很燙，我沒辦法喝。把 very 換成 so，結果前面加 that。"
+      ],
+      [
+       "en",
+       "The soup was so hot that I couldn’t eat it."
+      ]
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "cb",
+      "k": "sothat"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "另一種是 too 加形容詞加 to 加原形，意思是太…而不能：Grandpa is too old to drive."
+      ]
+     ],
+     "board": [
+      "F",
+      "so … that ＋ 句子；too … to ＋ 原形"
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "cb",
+      "k": "tooto"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "He is ___ young to drive a car.",
+    "opts": [
+     "too",
+     "so",
+     "very"
+    ],
+    "ans": 0,
+    "t": "pat",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "He is, blank, young to drive a car."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "後面是 to 加原形，用 too。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "主動變被動",
+   "scene": {
+    "type": "mo",
+    "g": "tr",
+    "k": "p1"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "接著是句型轉換。主動變被動分三步：受詞搬到最前面，動詞變成 be 動詞加過去分詞，原本的主詞變成 by 加人。"
+      ],
+      [
+       "en",
+       "The room was cleaned by Tom."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "be 動詞跟著原句的時態走：cleaned 是過去式，所以用 was cleaned。"
+      ]
+     ],
+     "board": [
+      "F",
+      "受詞 ＋ be ＋ p.p. ＋ by 原主詞"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "現在式就用 is 或 are：Many people speak English，變成 English is spoken by many people。"
+      ],
+      [
+       "en",
+       "English is spoken by many people."
+      ]
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "tr",
+      "k": "p2"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "Ann wrote this letter. 改成被動是？",
+    "opts": [
+     "This letter was written by Ann.",
+     "This letter was wrote by Ann.",
+     "This letter is written by Ann."
+    ],
+    "ans": 0,
+    "t": "pass",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "Ann wrote this letter."
+     ],
+     [
+      "zh",
+      "改成被動是哪一句？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "過去式用 was，write 的過去分詞是 written。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "被動：未來式、助動詞、省略 by",
+   "scene": {
+    "type": "mo",
+    "g": "tr",
+    "k": "p3"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "未來式的被動是 will be 加過去分詞：A cake will be made by my mom."
+      ],
+      [
+       "en",
+       "A cake will be made by my mom."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "助動詞也一樣，must、can 後面接 be 加過去分詞：The work must be finished today."
+      ]
+     ],
+     "board": [
+      "F",
+      "will／must／can ＋ be ＋ p.p."
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "tr",
+      "k": "p5"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "如果不知道是誰做的，或做的人不重要，by 可以省略：My bike was stolen last night."
+      ],
+      [
+       "en",
+       "My bike was stolen last night."
+      ]
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "tr",
+      "k": "p4"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "Ben will fix the bike. 改成被動是？",
+    "opts": [
+     "The bike will be fixed by Ben.",
+     "The bike will fixed by Ben.",
+     "The bike will be fix by Ben."
+    ],
+    "ans": 0,
+    "t": "pass",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "Ben will fix the bike."
+     ],
+     [
+      "zh",
+      "改成被動是哪一句？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "未來式被動是 will be 加過去分詞 fixed。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "間接問句",
+   "scene": {
+    "type": "mo",
+    "g": "tr",
+    "k": "iq1"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "把一個問句放進另一個句子裡，叫做間接問句。重點是：問句要變回直述句的語序。"
+      ],
+      [
+       "en",
+       "Do you know where Amy lives?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "Where does Amy live? 放進 Do you know 後面：does 拿掉，動詞變回 lives，變成 where Amy lives。"
+      ]
+     ],
+     "board": [
+      "F",
+      "疑問詞 ＋ 主詞 ＋ 動詞"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "What time is it? 放進 Can you tell me 後面，is 要搬到 it 後面：what time it is。"
+      ],
+      [
+       "en",
+       "Can you tell me what time it is?"
+      ]
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "tr",
+      "k": "iq2"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "Do you know where ___?",
+    "opts": [
+     "the station is",
+     "is the station",
+     "does the station"
+    ],
+    "ans": 0,
+    "t": "iq",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "Do you know where, blank?"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "間接問句不倒裝，where the station is。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Yes／No 間接問句；同義句型互換",
+   "scene": {
+    "type": "mo",
+    "g": "tr",
+    "k": "iq4"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "沒有疑問詞的問句，像 Is the store open? 放進句子裡要加 if，意思是「是否」。"
+      ],
+      [
+       "en",
+       "Please tell me if the store is open."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "最後是同義句型互換。人 spend 時間 V-ing，等於 It takes 人 時間 to V。"
+      ],
+      [
+       "en",
+       "It took me two hours to do my homework."
+      ]
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "tr",
+      "k": "take"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "沒有人比 Ken 高，就是 Ken 最高：比較級可以換成最高級。"
+      ]
+     ],
+     "board": [
+      "F",
+      "spend ↔ It takes；比較級 ↔ 最高級"
+     ],
+     "cue": {
+      "type": "mo",
+      "g": "tr",
+      "k": "most"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "I don’t know ___ he is at home.",
+    "opts": [
+     "if",
+     "what",
+     "does"
+    ],
+    "ans": 0,
+    "t": "iq",
+    "sayQ": [
+     [
+      "zh",
+      "小問題。"
+     ],
+     [
+      "en",
+      "I don’t know, blank, he is at home."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "Yes No 問句放進句子裡要加 if。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "總整理：句子改寫與合併",
+   "scene": {
+    "type": "panel",
+    "p": "sum"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "最後整理四個步驟。第一，找關係：相反、因果、時間，還是同一個人。第二，刪重複：he、she、it 要刪掉。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "第三，改語序：間接問句是主詞加動詞。第四，查時態：被動用 be 加過去分詞，If 子句用現在式。"
+      ]
+     ],
+     "board": [
+      "F",
+      "找關係 → 刪重複 → 改語序 → 查時態"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "接著可以到「句子重組」排字塊，或到「寫作練習」做改寫題。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "I lost the umbrella. Mom gave it to me. 用 which 合併，要刪掉哪個字？",
+    "opts": [
+     "it",
+     "Mom",
+     "gave"
+    ],
+    "ans": 0,
+    "t": "rel",
+    "sayQ": [
+     [
+      "zh",
+      "最後一題。"
+     ],
+     [
+      "en",
+      "I lost the umbrella. Mom gave it to me."
+     ],
+     [
+      "zh",
+      "用 which 合併，要刪掉哪個字？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "it 就是 the umbrella，已經換成 which，所以 it 要刪掉。"
+     ]
+    ]
+   }
+  }
+ ],
+ "demos": [
+  {
+   "src": "自編",
+   "q": "Tom cleaned the room.（改成被動）→ ___",
+   "ans": "The room was cleaned by Tom.",
+   "steps": [
+    {
+     "t": "找出主詞 <b>Tom</b>、動詞 <b>cleaned</b>（過去式）、受詞 <b>the room</b>。",
+     "hl": [
+      "Tom",
+      "cleaned",
+      "room"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，找出主詞 Tom、動詞 cleaned、受詞 the room。"
+      ]
+     ]
+    },
+    {
+     "t": "受詞 the room 搬到最前面；過去式 → <b>was</b> ＋ p.p.（cleaned）。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第二步，受詞搬到最前面，過去式用 was 加過去分詞。"
+      ]
+     ]
+    },
+    {
+     "t": "原主詞變成 <b>by Tom</b>：The room was cleaned by Tom.",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第三步，原本的主詞變成 by Tom。"
+      ],
+      [
+       "en",
+       "The room was cleaned by Tom."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "自編",
+   "q": "I have a friend. She lives in Tainan.（用 who 合併）→ ___",
+   "ans": "I have a friend who lives in Tainan.",
+   "steps": [
+    {
+     "t": "找同一個人：<b>She</b> 就是 <b>friend</b>。",
+     "hl": [
+      "friend",
+      "She"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，找同一個人：She 就是 a friend。"
+      ]
+     ]
+    },
+    {
+     "t": "人 → 把 She 換成 <b>who</b>，接在 a friend 後面。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第二步，人用 who，把 She 換成 who，接在 a friend 後面。"
+      ]
+     ]
+    },
+    {
+     "t": "合成：I have a friend who lives in Tainan.（She 不能留下）",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第三步，合成一句，She 不能留下。"
+      ],
+      [
+       "en",
+       "I have a friend who lives in Tainan."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "自編",
+   "q": "Where does Amy live?（放進 Do you know …?）→ ___",
+   "ans": "Do you know where Amy lives?",
+   "steps": [
+    {
+     "t": "原句是問句：<b>does</b> 是助動詞，<b>live</b> 是原形。",
+     "hl": [
+      "does",
+      "live"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，原句是問句，does 是助動詞，live 是原形。"
+      ]
+     ]
+    },
+    {
+     "t": "放進句子要變回直述句：拿掉 does，動詞變回 <b>lives</b>。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第二步，變回直述句語序，拿掉 does，動詞變回 lives。"
+      ]
+     ]
+    },
+    {
+     "t": "疑問詞 ＋ 主詞 ＋ 動詞：Do you know where Amy lives?",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第三步，疑問詞加主詞加動詞。"
+      ],
+      [
+       "en",
+       "Do you know where Amy lives?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "自編",
+   "q": "The box is so heavy that I can’t carry it.（用 too … to 改寫）→ ___",
+   "ans": "The box is too heavy for me to carry.",
+   "steps": [
+    {
+     "t": "<b>so</b> … <b>that</b> … can’t ＝ 太…而不能 → 可以換成 too … to。",
+     "hl": [
+      "so",
+      "that"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，so that 加 can’t，意思是太重而搬不動，可以換成 too to。"
+      ]
+     ]
+    },
+    {
+     "t": "so 換成 too；I can’t 換成 for me to；後面接原形 carry。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第二步，so 換成 too，I can’t 換成 for me to，後面接原形。"
+      ]
+     ]
+    },
+    {
+     "t": "it 要刪掉：The box is too heavy for me to carry.",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第三步，句尾的 it 要刪掉。"
+      ],
+      [
+       "en",
+       "The box is too heavy for me to carry."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "extraEn": []
+}

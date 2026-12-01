@@ -1,0 +1,87 @@
+<style>
+#cvCmp { aspect-ratio: 900 / 580; }
+#cvMulti { aspect-ratio: 900 / 600; }
+#usqOpts, #twqOpts { grid-template-columns: repeat(4, 1fr); }
+#muqOpts { grid-template-columns: repeat(2, 1fr); }
+#usqOpts .opt, #twqOpts .opt { font-size: 17px; }
+#cmSel .chip, #twSel .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvCmp, #cvTwin, #cvMulti { aspect-ratio: 1 / 1.1; } #usqOpts, #twqOpts { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<div class="panel" id="tab-cmp">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">組別</span><div class="chips en" id="cmSel"></div></div>
+    <canvas id="cvCmp" class="cv"></canvas>
+    <div class="rule-note" id="cmNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V04.cmReplay()">🔁 從頭播</button>
+      <button class="btn green" id="cmStepBtn" onclick="V04.cmStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 中文意思一樣、英文用法不同的字，要連「句型」一起記：誰當主詞、後面接什麼、要不要加介系詞。</div>
+  </div>
+  <div class="card" id="usqCard">
+    <h3><span id="usqTitle">⚖️ 挑戰</span><span class="score" id="usqScore"></span></h3>
+    <div class="q" id="usqQ"></div>
+    <div class="opt-grid" id="usqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="usqNextBtn" onclick="QZ.usq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="usqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 判斷三步驟</b>
+    <div>① <span class="hl">看主詞：人 spend／pay；東西 cost；It 開頭 take</span>。</div>
+    <div>② <span class="hlt">看後面：有受詞 raise、沒受詞 rise；listen to、look at 要加介系詞</span>。</div>
+    <div>③ <span class="hlg">看數量：兩個用 the other、both；很多用 another、all</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-twin">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">字組</span><div class="chips en" id="twSel"></div></div>
+    <canvas id="cvTwin" class="cv"></canvas>
+    <div class="rule-note" id="twNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V04.twReplay()">🔁 從頭播</button>
+      <button class="btn green" id="twStepBtn" onclick="V04.twStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 拼字只差一兩個字母的字，最容易寫錯。先看有顏色的字母，再念出聲音比較：quiet 是兩個音節，quite 只有一個。</div>
+  </div>
+  <div class="card" id="twqCard">
+    <h3><span id="twqTitle">🔤 挑戰</span><span class="score" id="twqScore"></span></h3>
+    <div class="q" id="twqQ"></div>
+    <div class="opt-grid" id="twqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="twqNextBtn" onclick="QZ.twq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="twqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 常寫錯的雙胞胎</b>
+    <div>① <span class="hl">quiet 安靜的／quite 相當；weather 天氣／whether 是否</span>。</div>
+    <div>② <span class="hlt">though 雖然／through 穿過／thought 想（過去式）</span>。</div>
+    <div>③ <span class="hlg">desert 沙漠／dessert 甜點；advice 名詞／advise 動詞</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-multi">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">單字</span><div class="chips en" id="muSel"></div></div>
+    <canvas id="cvMulti" class="cv"></canvas>
+    <div class="rule-note" id="muNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V04.muReplay()">🔁 從頭播</button>
+      <button class="btn green" id="muStepBtn" onclick="V04.muStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 會考很愛考「熟字的新意思」：save 不只是存錢，也可以是節省、挽救；keep 可以是養寵物。看句子的上下文決定意思。</div>
+  </div>
+  <div class="card" id="muqCard">
+    <h3><span id="muqTitle">🎭 挑戰</span><span class="score" id="muqScore"></span></h3>
+    <div class="q" id="muqQ"></div>
+    <div class="opt-grid" id="muqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="muqNextBtn" onclick="QZ.muq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="muqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 會考考過的「熟字新意思」</b>
+    <div>① <span class="hl">save：節省時間（109）、挽救書店（110）、省去一趟（114）</span>。</div>
+    <div>② <span class="hlt">miss：想念（110、113）、錯過公車（111）、缺課（105）</span>。</div>
+    <div>③ <span class="hlg">keep：養蛇（115）；follow：接著來（111）；mark：標誌著（107）</span>。</div>
+  </div>
+</div>

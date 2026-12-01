@@ -1,0 +1,70 @@
+<style>
+#cvStep, #cvTrap { aspect-ratio: 900 / 540; }
+#wsqOpts { grid-template-columns: 1fr; }
+#wsqOpts .opt { font-size: 18px; text-align: left; padding-left: 16px; }
+#wxqOpts { grid-template-columns: repeat(3, 1fr); }
+#tsSel .chip, #xtSel .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvStep, #cvTrap { aspect-ratio: 1 / 1.1; } #wxqOpts { grid-template-columns: 1fr; } }
+</style>
+
+<div class="panel" id="tab-step">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">句子</span><div class="chips" id="tsSel"></div></div>
+    <canvas id="cvStep" class="cv"></canvas>
+    <div class="rule-note" id="tsNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="W02.tsReplay()">🔁 從頭播</button>
+      <button class="btn green" id="tsStepBtn" onclick="W02.tsStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 中文和英文的順序不一樣：中文常把時間、地點放前面（我昨天在公園…），英文通常是「誰 → 做什麼 → 和誰 → 哪裡 → 什麼時候」。紅底的字卡是中文沒有、英文一定要補上的字。</div>
+  </div>
+  <div class="card" id="wsqCard">
+    <h3><span id="wsqTitle">🧭 挑戰</span><span class="score" id="wsqScore"></span></h3>
+    <div class="q" id="wsqQ"></div>
+    <div class="opt-grid" id="wsqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="wsqNextBtn" onclick="QZ.wsq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="wsqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 中翻英四步驟</b>
+    <div>① <span class="hl">拆</span>：用 Who／What／When／Where／Why／How 把中文拆成幾塊。</div>
+    <div>② <span class="hlt">翻</span>：每一塊翻成英文，補上中文沒有的 be 動詞、There is、It。</div>
+    <div>③ <span class="hlg">排、查</span>：照英文順序排，再檢查時態、單複數和標點。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-trap">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">錯誤</span><div class="chips en" id="xtSel"></div></div>
+    <canvas id="cvTrap" class="cv"></canvas>
+    <div class="rule-note" id="xtNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="W02.xtReplay()">🔁 從頭播</button>
+      <button class="btn green" id="xtStepBtn" onclick="W02.xtStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 中式英文就是「照中文一個字一個字翻」寫出來的英文。看字卡怎麼改：粉紅色劃掉的是錯的，綠底的是改正後的字。</div>
+  </div>
+  <div class="card" id="wxqCard">
+    <h3><span id="wxqTitle">🚫 挑戰</span><span class="score" id="wxqScore"></span></h3>
+    <div class="q" id="wxqQ"></div>
+    <div class="opt-grid" id="wxqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="wxqNextBtn" onclick="QZ.wxq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="wxqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 最常見的中式英文</b>
+    <div>① <span class="hl">很喜歡 → like … very much</span>；我很忙 → I am very busy。</div>
+    <div>② <span class="hlt">開燈 turn on、等公車 wait for、住在 live in</span>。</div>
+    <div>③ <span class="hlg">雖然…但是 → 只用 although；我和家人 → My family and I</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-tile">
+  <div class="card" id="wtlCard"></div>
+  <div class="info-box">
+    <b class="ttl">📌 排語塊的小訣竅</b>
+    <div>① <span class="hl">先排主詞和動詞</span>，再接受詞、和誰、地點、時間。</div>
+    <div>② <span class="hlt">看時間詞決定時態</span>：yesterday → 過去式；every day → 現在式。</div>
+    <div>③ <span class="hlg">陷阱字塊</span>通常是照中文直翻的說法，例如 The park has、very、am interesting。</div>
+  </div>
+</div>

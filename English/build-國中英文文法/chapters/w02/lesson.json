@@ -1,0 +1,1000 @@
+{
+ "finish": [
+  [
+   "zh",
+   "恭喜你學完中翻英！可以到「翻譯四步驟」「中式英文」「語塊翻譯」多練幾題，或到「寫作練習」做翻譯題。"
+  ]
+ ],
+ "lesson": [
+  {
+   "title": "開場：中翻英不是逐字翻",
+   "scene": {
+    "type": "panel",
+    "p": "map"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "歡迎來到寫作課第二章：中翻英。很多人翻譯時，一個中文字對一個英文字，結果寫出「中式英文」。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "這一章教你四個步驟：拆、翻、排、查。先把中文拆成幾塊，每一塊翻成英文，再照英文的順序排好，最後檢查。"
+      ]
+     ],
+     "board": [
+      "F",
+      "拆 → 翻 → 排 → 查"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "還會整理最常見的中式英文，讓你寫作和翻譯題少被扣分。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "中翻英的第一步是什麼？",
+    "opts": [
+     "把中文拆成幾塊",
+     "直接逐字翻",
+     "先查字典每個字"
+    ],
+    "ans": 0,
+    "t": "order",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：中翻英的第一步是什麼？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "第一步是拆，先把中文拆成幾塊。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "用 6W 導圖拆中文",
+   "scene": {
+    "type": "plan"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "拆中文的工具，就是思維導圖。把中文句子寫在中間：我昨天放學後和朋友在公園打籃球。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "再用 6W 問它：誰？我。做什麼？打籃球。和誰？和朋友。在哪裡？在公園。什麼時候？昨天放學後。"
+      ]
+     ],
+     "board": [
+      "F",
+      "Who／What／With whom／Where／When"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "每一塊先翻成英文，再編上英文的順序：一誰、二做什麼、三和誰、四哪裡、五什麼時候。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "照號碼排好，就是一句通順的英文。"
+      ],
+      [
+       "en",
+       "I played basketball with my friends in the park after school yesterday."
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "「在公園」在英文句子裡通常放哪裡？",
+    "opts": [
+     "動詞後面、時間前面",
+     "句子最前面",
+     "主詞前面"
+    ],
+    "ans": 0,
+    "t": "order",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：在公園，在英文句子裡通常放哪裡？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "英文的地點通常放在動詞後面、時間前面。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "英文語序：時間、地點放句尾",
+   "scene": {
+    "type": "ts",
+    "k": "park"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "看動畫：中文的順序是我、昨天放學後、在公園、和朋友、打籃球。時間和地點都在前面。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "英文要把動作提前：I played basketball，接著 with my friends、in the park，最後才是時間 after school yesterday。"
+      ]
+     ],
+     "board": [
+      "F",
+      "誰 → 做什麼 → 和誰 → 哪裡 → 何時"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "還有，句子裡有「昨天」，動詞要用過去式 played。"
+      ],
+      [
+       "en",
+       "I played basketball with my friends in the park after school yesterday."
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "他下週要去日本。哪一句順序正確？",
+    "opts": [
+     "He will go to Japan next week.",
+     "He next week will go to Japan.",
+     "Next week he go to Japan will."
+    ],
+    "ans": 0,
+    "t": "order",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：他下週要去日本。哪一句順序正確？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "時間 next week 放句尾，He will go to Japan next week."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "補上中文沒有的字",
+   "scene": {
+    "type": "ts",
+    "k": "busy"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "中文說「我很忙」，沒有「是」；但英文的形容詞前面一定要有 be 動詞：I am very busy today."
+      ],
+      [
+       "en",
+       "I am very busy today."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "「公園裡有很多人」也不能說 The park has，要用 There are 加東西加地點。"
+      ],
+      [
+       "en",
+       "There are many people in the park."
+      ]
+     ],
+     "cue": {
+      "type": "ts",
+      "k": "many"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "天氣也一樣，「外面正在下雨」中文沒有主詞，英文要用 It：It is raining outside."
+      ]
+     ],
+     "board": [
+      "F",
+      "補字：be 動詞、There is／are、It"
+     ],
+     "cue": {
+      "type": "ts",
+      "k": "rain"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "我很累。",
+    "opts": [
+     "I am very tired.",
+     "I very tired.",
+     "I tired very."
+    ],
+    "ans": 0,
+    "t": "verb",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：我很累，英文怎麼說？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "形容詞前面要有 be 動詞 am，I am very tired."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "看時間詞決定時態",
+   "scene": {
+    "type": "ts",
+    "k": "book"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "中文的動詞不會變，英文會。所以翻譯前，先找句子裡的時間詞。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "上個月，用過去式 gave；下週，用未來式 will go；每天，用現在式。"
+      ]
+     ],
+     "board": [
+      "F",
+      "yesterday → 過去；every day → 現在；next week → 未來"
+     ],
+     "cue": {
+      "type": "ts",
+      "k": "japan"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "另外，「這本書是我姊姊送的」的「是…的」，是中文的強調，英文不用翻出來：My sister gave me this book last month."
+      ],
+      [
+       "en",
+       "My sister gave me this book last month."
+      ]
+     ],
+     "cue": {
+      "type": "ts",
+      "k": "book"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "我昨天去學校。",
+    "opts": [
+     "I went to school yesterday.",
+     "I go to school yesterday.",
+     "I goes to school yesterday."
+    ],
+    "ans": 0,
+    "t": "tense",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：我昨天去學校。"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "有 yesterday，用過去式 went。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "中英句型對照",
+   "scene": {
+    "type": "ts",
+    "k": "spend"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "有些中文說法，英文有固定的句型。「花時間做某事」用 spend 時間加 V-ing。"
+      ],
+      [
+       "en",
+       "I spend thirty minutes walking to school every day."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "「比…還…」用 be 動詞加比較級加 than：My brother is taller than me."
+      ],
+      [
+       "en",
+       "My brother is taller than me."
+      ]
+     ],
+     "cue": {
+      "type": "ts",
+      "k": "taller"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "「晚餐吃什麼」用 have 什麼 for dinner。先想句型，再套進去。"
+      ]
+     ],
+     "board": [
+      "F",
+      "花時間 spend；比較 than；晚餐 for dinner"
+     ],
+     "cue": {
+      "type": "ts",
+      "k": "dinner"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "我花了兩天看完這本書。",
+    "opts": [
+     "I spent two days reading this book.",
+     "I spent two days to read this book.",
+     "I cost two days reading this book."
+    ],
+    "ans": 0,
+    "t": "pat",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：我花了兩天看完這本書。"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "人 spend 時間加 V-ing，I spent two days reading this book."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "中式英文一：very like",
+   "scene": {
+    "type": "xt",
+    "k": "like"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "接著看中式英文。最有名的是 I very like it. very 不能放在動詞前面修飾 like。"
+      ],
+      [
+       "en",
+       "I like it very much."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "要說 I like it very much，very much 放句尾。"
+      ]
+     ],
+     "board": [
+      "F",
+      "✗ very like → ✓ like … very much"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "另一個是 I very busy，忘了 be 動詞，要改成 I am very busy."
+      ],
+      [
+       "en",
+       "I am very busy."
+      ]
+     ],
+     "cue": {
+      "type": "xt",
+      "k": "busy"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "我很喜歡音樂。",
+    "opts": [
+     "I like music very much.",
+     "I very like music.",
+     "I like very music."
+    ],
+    "ans": 0,
+    "t": "word",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：我很喜歡音樂。"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "very much 放句尾，I like music very much."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "中式英文二：開燈、等公車、住在",
+   "scene": {
+    "type": "xt",
+    "k": "light"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "「開燈」不是 open the light，要用 turn on；關燈用 turn off。"
+      ],
+      [
+       "en",
+       "Please turn on the light."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "「等公車」wait 後面要加 for：I am waiting for the bus."
+      ],
+      [
+       "en",
+       "I am waiting for the bus."
+      ]
+     ],
+     "cue": {
+      "type": "xt",
+      "k": "wait"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "「住台北」live 後面要加 in：I live in Taipei。這些都要整組記。"
+      ]
+     ],
+     "board": [
+      "F",
+      "turn on、wait for、live in"
+     ],
+     "cue": {
+      "type": "xt",
+      "k": "live"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "我在等公車。",
+    "opts": [
+     "I am waiting for the bus.",
+     "I am waiting the bus.",
+     "I am wait the bus."
+    ],
+    "ans": 0,
+    "t": "word",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：我在等公車。"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "wait 後面要加 for。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "中式英文三：boring、although … but",
+   "scene": {
+    "type": "xt",
+    "k": "bored"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "「我很無聊」不是 I am boring，那是「我是個無聊的人」。人覺得無聊用 bored。"
+      ],
+      [
+       "en",
+       "I am bored."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "「雖然…但是…」英文只能用一個：Although it rained, we still went. 不能再加 but。"
+      ],
+      [
+       "en",
+       "Although it rained, we still went."
+      ]
+     ],
+     "cue": {
+      "type": "xt",
+      "k": "though"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "「我和家人」要說 My family and I，I 放最後。"
+      ]
+     ],
+     "board": [
+      "F",
+      "bored／boring；although 不加 but；… and I"
+     ],
+     "cue": {
+      "type": "xt",
+      "k": "family"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "我對音樂很有興趣。",
+    "opts": [
+     "I am interested in music.",
+     "I am interesting in music.",
+     "I interested in music."
+    ],
+    "ans": 0,
+    "t": "word",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：我對音樂很有興趣。"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "人感到有興趣用 interested，還要有 be 動詞 am。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "名詞：中文沒有複數",
+   "scene": {
+    "type": "xt",
+    "k": "clothes"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "中文的「衣服」不分單複數，英文的 clothes 一定是複數，所以要說 These clothes are expensive."
+      ],
+      [
+       "en",
+       "These clothes are expensive."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "兩個以上，名詞要加 s：I have two brothers."
+      ]
+     ],
+     "board": [
+      "F",
+      "兩個以上 → 加 s；clothes、pants、shoes 是複數"
+     ],
+     "cue": {
+      "type": "xt",
+      "k": "brothers"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "pants、shoes、glasses 這類成對的東西，也都用複數。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "這些鞋子很舒服。",
+    "opts": [
+     "These shoes are very comfortable.",
+     "This shoes is very comfortable.",
+     "These shoe is very comfortable."
+    ],
+    "ans": 0,
+    "t": "noun",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：這些鞋子很舒服。"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "shoes 是複數，用 These 和 are。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "問句與間接問句",
+   "scene": {
+    "type": "xt",
+    "k": "will"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "中文問句只要加「嗎」，英文要把助動詞搬到主詞前面：Will he come tomorrow?"
+      ],
+      [
+       "en",
+       "Will he come tomorrow?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "但如果問句放在另一個句子裡，像「你知道公車站在哪裡嗎」，就要用直述句的順序：where the bus stop is。"
+      ],
+      [
+       "en",
+       "Do you know where the bus stop is?"
+      ]
+     ],
+     "cue": {
+      "type": "ts",
+      "k": "know"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "中文的「在」，在這裡要翻成 be 動詞 is。"
+      ]
+     ],
+     "board": [
+      "F",
+      "問句：助動詞在前；間接問句：主詞 ＋ 動詞"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "你知道他住哪裡嗎？",
+    "opts": [
+     "Do you know where he lives?",
+     "Do you know where does he live?",
+     "Do you know where he live?"
+    ],
+    "ans": 0,
+    "t": "order",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：你知道他住哪裡嗎？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "間接問句不倒裝，where he lives。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "總整理：中翻英",
+   "scene": {
+    "type": "panel",
+    "p": "sum"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "最後整理。語序：誰、做什麼、和誰、哪裡、何時。補字：be 動詞、There is、It。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "時態：看時間詞決定。最後避開中式英文：very like、open the light、although 加 but。"
+      ]
+     ],
+     "board": [
+      "F",
+      "語序 → 補字 → 時態 → 避開中式英文"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "接著到「語塊翻譯」排排看，小心陷阱字塊。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "公園裡有很多人。",
+    "opts": [
+     "There are many people in the park.",
+     "The park has many people.",
+     "In the park have many people."
+    ],
+    "ans": 0,
+    "t": "pat",
+    "sayQ": [
+     [
+      "zh",
+      "最後一題：公園裡有很多人。"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "某地有，用 There are 加東西加地點。"
+     ]
+    ]
+   }
+  }
+ ],
+ "demos": [
+  {
+   "src": "自編",
+   "q": "我昨天放學後在公園和朋友打籃球。→ ___",
+   "ans": "I played basketball with my friends in the park after school yesterday.",
+   "steps": [
+    {
+     "t": "拆：我｜昨天放學後｜在公園｜和朋友｜打籃球。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，拆：我、昨天放學後、在公園、和朋友、打籃球。"
+      ]
+     ]
+    },
+    {
+     "t": "翻：I｜after school yesterday｜in the park｜with my friends｜played basketball（昨天 → 過去式）。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第二步，每一塊翻成英文，有昨天，用過去式 played。"
+      ]
+     ]
+    },
+    {
+     "t": "排：誰 → 做什麼 → 和誰 → 哪裡 → 何時。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第三步，照英文順序排好。"
+      ],
+      [
+       "en",
+       "I played basketball with my friends in the park after school yesterday."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "自編",
+   "q": "公園裡有很多人。→ ___",
+   "ans": "There are many people in the park.",
+   "steps": [
+    {
+     "t": "「某地有…」不能用 The park has。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，某地有，不能說 The park has。"
+      ]
+     ]
+    },
+    {
+     "t": "句型：There is／are ＋ 東西 ＋ 地點；people 是複數 → There are。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第二步，用 There are 加東西加地點，people 是複數。"
+      ]
+     ]
+    },
+    {
+     "t": "There are many people in the park.",
+     "hl": [],
+     "say": [
+      [
+       "en",
+       "There are many people in the park."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "自編",
+   "q": "我很喜歡看小說。→ ___",
+   "ans": "I like reading novels very much.",
+   "steps": [
+    {
+     "t": "拆：我｜很｜喜歡｜看小說。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，拆成我、很、喜歡、看小說。"
+      ]
+     ]
+    },
+    {
+     "t": "「很喜歡」不能翻成 very like → like … very much。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第二步，很喜歡不能說 very like，要用 like 什麼 very much。"
+      ]
+     ]
+    },
+    {
+     "t": "very much 放句尾：I like reading novels very much.",
+     "hl": [],
+     "say": [
+      [
+       "en",
+       "I like reading novels very much."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "自編",
+   "q": "你知道公車站在哪裡嗎？→ ___",
+   "ans": "Do you know where the bus stop is?",
+   "steps": [
+    {
+     "t": "外面是問句「你知道…嗎」→ Do you know …?",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，你知道嗎，是 Do you know。"
+      ]
+     ]
+    },
+    {
+     "t": "裡面的問句變直述句：where ＋ 主詞 the bus stop ＋ 動詞。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第二步，裡面的問句用直述句順序，where 加主詞加動詞。"
+      ]
+     ]
+    },
+    {
+     "t": "「在」要補 be 動詞 is：Do you know where the bus stop is?",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第三步，在，要補上 be 動詞 is。"
+      ],
+      [
+       "en",
+       "Do you know where the bus stop is?"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "extraEn": []
+}

@@ -1,0 +1,95 @@
+<style>
+.big-choice { display: flex; gap: 14px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+.big-choice .btn { font-size: 20px; padding: 12px 34px; min-width: 140px; }
+@media (max-width: 640px) { #cvTm, #cvCnt, #cvArt { aspect-ratio: 4 / 3; } .big-choice .btn { font-size: 18px; padding: 10px 22px; min-width: 110px; } }
+</style>
+<div class="panel" id="tab-pl">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">種類</span><div class="chips" id="tmMode"></div></div>
+    <div class="chip-row"><span class="ctrl-label">單字</span><select class="sel en" id="tmSel" onchange="G02.tmPick(this.value)"></select></div>
+    <canvas id="cvTm" class="cv"></canvas>
+    <div class="rule-note" id="tmRule"></div>
+    <div class="controls">
+      <button class="btn green" id="tmPlayBtn" onclick="G02.tmPlay()">▶ 依序示範</button>
+      <button class="btn blue" onclick="G02.tmReplay()">🔁 再播一次</button>
+      <button class="btn ghost" onclick="G02.tmRandom()">🎲 隨機換字</button>
+    </div>
+    <div class="hint">💡 操作：選「名詞複數」或「序數詞」，再選一個單字。紅色字母會掉下去、彩色字母會飛進來；不規則變化會整個翻牌，單複數同形會跳一下。</div>
+  </div>
+  <div class="card" id="pqCard">
+    <h3><span id="pqTitle">✍️ 自測：寫出複數或序數</span><span class="score" id="pqScore"></span></h3>
+    <div class="q" id="pqQ"></div>
+    <div class="fill-row">
+      <input class="fill" id="pqInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在這裡輸入，按 Enter 核對">
+      <button class="btn green" id="pqCheckBtn" onclick="G02.pqCheck()">✓ 核對</button>
+      <button class="btn blue" id="pqNextBtn" onclick="G02.pqNext()">下一題 ➡</button>
+    </div>
+    <div class="feedback" id="pqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📝 名詞所有格（例句點 🔊 聽英式發音）</h3>
+    <div class="tbl-wrap"><table class="sum" id="possTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 複數、序數重點</b>
+    <div>① <span class="hlt">s、x、ch、sh 結尾加 es；子音 + y 去 y 加 ies；f、fe 改 v 加 es</span>（例外 roofs）。</div>
+    <div>② <span class="hl">不規則：men、women、children、feet、teeth、mice；同形：sheep、deer、fish、Japanese</span>；German 的複數是 Germans。</div>
+    <div>③ <span class="hlg">序數：first、second、third；fifth、ninth、twelfth、eighth；ty → tieth（twentieth）</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-cnt">
+  <div class="card">
+    <h3><span id="cgTitle">🧺 分類遊戲：可數還是不可數？</span><span class="score" id="cgScore"></span></h3>
+    <canvas id="cvCnt" class="cv"></canvas>
+    <div class="big-choice" id="cgBtns">
+      <button class="btn blue" id="cgC" onclick="G02.cgAnswer(false)">🔢 可數</button>
+      <button class="btn green" id="cgU" onclick="G02.cgAnswer(true)">💧 不可數</button>
+      <button class="btn ghost" id="cgNextBtn" onclick="G02.cgNext()">下一個 ➡</button>
+    </div>
+    <div class="feedback" id="cgFb"></div>
+    <div class="hint">💡 操作：看中間的名詞，判斷它可數還是不可數，它會飛進正確的籃子。答錯的會用紅字留在籃子裡，提醒你再記一次。</div>
+  </div>
+  <div class="card">
+    <h3>🧮 數量詞搭配器：選一個數量詞和一個名詞</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">數量詞</span><select class="sel en" id="qtQ" onchange="G02.qtRender()"></select></div>
+    <div class="chip-row"><span class="ctrl-label">名詞</span><select class="sel en" id="qtN" onchange="G02.qtRender()"></select></div>
+    <div class="rule-note" id="qtOut"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 可數與不可數重點</b>
+    <div>① <span class="hl">advice、information、news、homework、housework、knowledge、furniture、money 都不可數</span>：不加 s、不加 a，當主詞時動詞用單數。</div>
+    <div>② <span class="hlt">many、a few、few、a number of + 可數複數；much、a little、little + 不可數</span>；a lot of、some 兩邊都能用。</div>
+    <div>③ <span class="hlg">不可數用量詞來數：a piece of advice → two pieces of advice</span>（量詞加 s，名詞不變）。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-art">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">例子</span><select class="sel en" id="arSel" onchange="G02.arPick(this.value)"></select></div>
+    <canvas id="cvArt" class="cv"></canvas>
+    <div class="rule-note" id="arNote"></div>
+    <div class="controls"><button class="btn blue" onclick="G02.arReplay()">🔁 再播一次</button></div>
+    <div class="hint">💡 a 還是 an，看的是後面那個字的第一個「音」：母音開頭用 an，子音開頭用 a。灰色劃掉的字母不發音。</div>
+  </div>
+  <div class="card" id="agCard">
+    <h3><span id="agTitle">👂 快問快答：a 還是 an？</span><span class="score" id="agScore"></span></h3>
+    <div class="big-choice" id="agBtns">
+      <button class="btn blue en" id="agA" onclick="G02.agAnswer('a')">a</button>
+      <button class="btn green en" id="agAn" onclick="G02.agAnswer('an')">an</button>
+      <button class="btn ghost" id="agNextBtn" onclick="G02.agNext()">下一題 ➡</button>
+    </div>
+    <div class="feedback" id="agFb"></div>
+  </div>
+  <div class="card">
+    <h3>📝 定冠詞 the 和不用冠詞（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="theTable"></table></div>
+    <div class="tbl-wrap" style="margin-top:14px"><table class="sum" id="zeroTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 冠詞重點</b>
+    <div>① <span class="hlt">a／an 聽第一個音：an hour、an honest boy、an MRT station；a university、a useful book、a one-way ticket</span>。</div>
+    <div>② <span class="hl">the：上文提過、獨一無二、序數與最高級、樂器、姓氏複數</span>。</div>
+    <div>③ <span class="hlg">三餐、球類、學科、by + 交通工具、星期季節前面不用冠詞</span>。</div>
+  </div>
+</div>

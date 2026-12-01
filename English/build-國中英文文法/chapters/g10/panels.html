@@ -1,0 +1,83 @@
+<style>
+#fqOpts .opt, #sqOpts .opt { font-size: 19px; }
+#rlqOpts .opt { font-size: 18px; }
+#fqOpts, #sqOpts, #rlqOpts { grid-template-columns: repeat(4, 1fr); }
+#ftSel .chip, #soSel .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvFut, #cvRel, #cvSo { aspect-ratio: 1 / 1; } #fqOpts, #sqOpts, #rlqOpts { grid-template-columns: 1fr 1fr; } }
+</style>
+<div class="panel" id="tab-fut">
+  <div class="card">
+    <h3>⏳ 選一句，看時間線：兩件事都還沒發生</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">例句</span><div class="chips en" id="ftSel"></div></div>
+    <div class="chip-row"><span class="ctrl-label">寫法</span><div class="chips" id="ftForm"></div></div>
+    <canvas id="cvFut" class="cv"></canvas>
+    <div class="rule-note" id="ftOut"></div>
+    <div class="hint">💡 主要子句是未來（will、祈使句、should），when／before／after／until／as soon as／if 子句就用現在式代替未來式。</div>
+  </div>
+  <div class="card" id="fqCard">
+    <h3><span id="fqTitle">⏳ 挑戰</span><span class="score" id="fqScore"></span></h3>
+    <div class="q" id="fqQ"></div>
+    <div class="opt-grid" id="fqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="fqNextBtn" onclick="QZ.fq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="fqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📋 主將從現的連接詞（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="ftTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 主將從現</b>
+    <div>① <span class="hl">時間、條件子句用現在式代替未來式：I will call you when I get home.</span></div>
+    <div>② <span class="hlt">主詞是第三人稱單數，現在式動詞要加 s：until he finds、if Linda invites</span>。</div>
+    <div>③ <span class="hlg">if、when 當「是否、何時」（名詞子句）時不算：I don’t know if it will rain.</span></div>
+  </div>
+</div>
+
+<div class="panel" id="tab-rel">
+  <div class="card" id="rlqCard">
+    <h3><span id="rlqTitle">🔗 挑戰</span><span class="score" id="rlqScore"></span></h3>
+    <canvas id="cvRel" class="cv"></canvas>
+    <div class="q" id="rlqQ"></div>
+    <div class="opt-grid" id="rlqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="rlqNextBtn" onclick="QZ.rlq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="rlqFb"></div>
+    <div class="hint">💡 先把句子拆成兩件事，問自己：是「什麼時候」、「如果」、「因為」、「雖然」，還是「為了」？</div>
+  </div>
+  <div class="card">
+    <h3>📋 五種關係與連接詞（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="rlTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 副詞子句的連接詞</b>
+    <div>① <span class="hl">副詞子句放句首，後面加逗號：If it rains, we will stay home.</span></div>
+    <div>② <span class="hlt">although 不和 but 連用；because 不和 so 連用</span>。</div>
+    <div>③ <span class="hlg">unless = if … not：You will be late unless you hurry.</span></div>
+  </div>
+</div>
+
+<div class="panel" id="tab-so">
+  <div class="card">
+    <h3>🔁 選一組句型，切換兩種說法</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">句型</span><div class="chips" id="soSel"></div></div>
+    <div class="chip-row"><span class="ctrl-label">說法</span><div class="chips en" id="soForm"></div></div>
+    <canvas id="cvSo" class="cv"></canvas>
+    <div class="rule-note" id="soOut"></div>
+  </div>
+  <div class="card" id="sqCard">
+    <h3><span id="sqTitle">🔁 挑戰</span><span class="score" id="sqScore"></span></h3>
+    <div class="q" id="sqQ"></div>
+    <div class="opt-grid" id="sqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="sqNextBtn" onclick="QZ.sq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="sqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📋 常考句型（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="soTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 句型</b>
+    <div>① <span class="hl">so 接形容詞或副詞；such 接（a/an）＋ 形容詞 ＋ 名詞</span>。</div>
+    <div>② <span class="hlt">too…to 本身就是否定：The box is too heavy for me to carry.（不加 it）</span></div>
+    <div>③ <span class="hlg">enough 放在形容詞後面：tall enough to…；not…until 是「直到…才」</span>。</div>
+  </div>
+</div>

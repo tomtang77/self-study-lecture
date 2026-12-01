@@ -1,0 +1,86 @@
+<style>
+#cvFam { aspect-ratio: 900 / 560; }
+#fmqOpts { grid-template-columns: repeat(4, 1fr); }
+#slqOpts, #pfqOpts { grid-template-columns: repeat(4, 1fr); }
+#fmqOpts .opt, #slqOpts .opt, #pfqOpts .opt { font-size: 17px; }
+#fmSel .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvFam, #cvSlot, #cvPre { aspect-ratio: 1 / 1; } #fmqOpts, #slqOpts, #pfqOpts { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<div class="panel" id="tab-fam">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">字族</span><div class="chips en" id="fmSel"></div></div>
+    <canvas id="cvFam" class="cv"></canvas>
+    <div class="rule-note" id="fmNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V02.fmReplay()">🔁 從頭播</button>
+      <button class="btn green" id="fmStepBtn" onclick="V02.fmStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 顏色代表詞性：灰藍＝名詞、青綠＝動詞、土黃＝形容詞、灰紫＝副詞；有底色的部分是字首或字尾。</div>
+  </div>
+  <div class="card" id="fmqCard">
+    <h3><span id="fmqTitle">🧱 挑戰</span><span class="score" id="fmqScore"></span></h3>
+    <div class="q" id="fmqQ"></div>
+    <div class="opt-grid" id="fmqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="fmqNextBtn" onclick="QZ.fmq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="fmqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 字尾決定詞性</b>
+    <div>① <span class="hl">名詞：-tion／-sion、-ment、-ness、-ence；人：-er、-ist</span>。</div>
+    <div>② <span class="hlt">形容詞：-ful、-less、-ous、-y、-ive、-ic；-ed 人感到、-ing 令人</span>。</div>
+    <div>③ <span class="hlg">副詞：形容詞＋ly（easy → easily）</span>；小心 friendly、lovely 是形容詞。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-slot">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel en" id="slSel" onchange="V02.slPick(this.value)"></select></div>
+    <canvas id="cvSlot" class="cv"></canvas>
+    <div class="rule-note" id="slNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V02.slReplay()">🔁 從頭播</button>
+      <button class="btn green" id="slStepBtn" onclick="V02.slStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 先看空格前後：a、the、形容詞後面 → 名詞；be、very 後面或名詞前面 → 形容詞；修飾動詞 → 副詞；主詞後面缺動作 → 動詞。</div>
+  </div>
+  <div class="card" id="slqCard">
+    <h3><span id="slqTitle">📍 挑戰</span><span class="score" id="slqScore"></span></h3>
+    <div class="q" id="slqQ"></div>
+    <div class="opt-grid" id="slqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="slqNextBtn" onclick="QZ.slq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="slqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 看位置的四個口訣</b>
+    <div>① <span class="hl">a／the／my ＋（形容詞）＋ ___ → 名詞</span>：a hard choice、great knowledge。</div>
+    <div>② <span class="hlt">be／very ＋ ___、___ ＋ 名詞 → 形容詞</span>：a very dangerous place。</div>
+    <div>③ <span class="hlg">修飾動詞 → 副詞</span>：slept terribly、walks lightly、finally found。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-pre">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">單字</span><select class="sel en" id="pfSel" onchange="V02.pfPick(this.value)"></select></div>
+    <canvas id="cvPre" class="cv"></canvas>
+    <div class="rule-note" id="pfNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V02.pfReplay()">🔁 從頭播</button>
+      <button class="btn green" id="pfStepBtn" onclick="V02.pfStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 字首加在字的前面，只改意思、不改詞性：happy 是形容詞，unhappy 也是形容詞。re- 是「再一次」，不是相反。</div>
+  </div>
+  <div class="card" id="pfqCard">
+    <h3><span id="pfqTitle">➕ 挑戰</span><span class="score" id="pfqScore"></span></h3>
+    <div class="q" id="pfqQ"></div>
+    <div class="opt-grid" id="pfqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="pfqNextBtn" onclick="QZ.pfq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="pfqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 常考的反義字首</b>
+    <div>① <span class="hl">un-：unhappy、unlucky、unkind、unable</span>（最常見）。</div>
+    <div>② <span class="hlt">dis-：dislike、disagree、disappear、dishonest</span>。</div>
+    <div>③ <span class="hlg">im-（p 開頭）：impossible、impolite；in-：incorrect、inconvenient</span>。</div>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<div class="panel" id="tab-tl">
+    <div class="card">
+      <canvas id="cvTl" class="cv"></canvas>
+      <div class="sentence en" id="tlSentence"></div>
+      <div class="alt-line en" id="tlAlt"></div>
+      <div class="rule-note" id="tlRule"></div>
+      <div class="sigs" id="tlSigs"></div>
+    </div>
+    <div class="card">
+      <div class="chip-row"><span class="ctrl-label">時態</span><div class="chips" id="tlTense"></div></div>
+      <div class="chip-row"><span class="ctrl-label">主詞</span><div class="chips" id="tlSubj"></div></div>
+      <div class="chip-row"><span class="ctrl-label">動作</span><div class="chips" id="tlVerb"></div></div>
+      <div class="chip-row"><span class="ctrl-label">句型</span><div class="chips" id="tlForm"></div></div>
+      <div class="controls">
+        <button class="btn green" id="tlPlayBtn" onclick="G06.tlToggle()">▶ 六種輪流示範</button>
+        <button class="btn blue" id="tlAllBtn" onclick="G06.tlToggleAll()">🗺 六種一起看</button>
+        <button class="btn ghost" onclick="G06.tlReset()">↺ 重置</button>
+      </div>
+      <div class="hint">💡 操作：選「時態、主詞、動作、句型」，時間軸和句子會一起變化；紅字是動詞變化的地方。按「六種一起看」可以把六種時態放在同一條時間軸上比較。</div>
+    </div>
+    <div class="card">
+      <h3>📝 六大時態整理（例句點 🔊 聽英式發音）</h3>
+      <div class="tbl-wrap"><table class="sum" id="sumTable"></table></div>
+      <h3 style="margin-top:18px">⚠️ 時態避坑</h3>
+      <div class="tbl-wrap"><table class="sum" id="pitTable"></table></div>
+    </div>
+    <div class="info-box">
+      <b class="ttl">📌 時間軸重點</b>
+      <div>① 先在時間軸上找動作的位置：<span class="hlt">過去的一個點、過去某一刻正在進行，還是從過去連到現在？</span></div>
+      <div>② <span class="hl">助動詞（do／does／did／will）後面一律接原形</span>；have／has 後面接過去分詞；be 動詞後面接 V-ing。</div>
+      <div>③ <span class="hlg">有明確的過去時間（yesterday、ago、last…）就用過去簡單式</span>，不能用現在完成式。</div>
+    </div>
+  </div>
+
+  <div class="panel" id="tab-vf">
+    <div class="card">
+      <canvas id="cvVf" class="cv"></canvas>
+      <div class="rule-note" id="vfRule"></div>
+    </div>
+    <div class="card">
+      <div class="chip-row"><span class="ctrl-label">動詞</span><div class="chips" id="vfVerbs"></div></div>
+      <div class="chip-row"><span class="ctrl-label">形式</span><div class="chips" id="vfKinds"></div></div>
+      <div class="controls">
+        <button class="btn green" id="vfPlayBtn" onclick="G06.vfToggle()">▶ 依序變身</button>
+        <button class="btn blue" onclick="G06.vfReplay()">🔁 再播一次</button>
+        <button class="btn ghost" onclick="G06.vfRandom()">🎲 隨機換字</button>
+      </div>
+      <div class="hint">💡 操作：先點一個動詞，再點一種形式看變身動畫；點「五套一起看」可以看到這個動詞的全部五種形式。紅色字母會掉下去、彩色字母會飛進來，不規則動詞會整個翻牌。</div>
+    </div>
+    <div class="card" id="vfQuizCard">
+      <h3><span id="vfTitle">✍️ 自測：寫出指定的形式（每輪 12 題）</span><span class="score" id="vfScore"></span></h3>
+      <div class="q" id="vfQ"></div>
+      <div class="fill-row">
+        <input class="fill" id="vfInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在這裡輸入，按 Enter 核對">
+        <button class="btn green" id="vfCheckBtn" onclick="G06.vfCheck()">✓ 核對</button>
+        <button class="btn blue" id="vfNextBtn" onclick="G06.vfNext()">下一題 ➡</button>
+      </div>
+      <div class="feedback" id="vfFb"></div>
+    </div>
+    <div class="info-box">
+      <b class="ttl">📌 五種形式與拼字規則</b>
+      <div>① 五套衣服：<span class="hlt">原形（助動詞、to 後面）、三單（現在簡單式）、過去式、過去分詞（have + p.p.／be + p.p.）、現在分詞（be + V-ing）</span>。</div>
+      <div>② <span class="hl">重複字尾子音要同時符合：重音在最後＋結尾「一個母音＋一個子音」</span>（stop → stopped；visit 重音在前 → visited）。</div>
+      <div>③ <span class="hlg">子音＋y 才改 i（studied），母音＋y 直接加（played）；ie 結尾加 ing 改成 y（lying）</span>；不規則動詞三態成套背。</div>
+    </div>
+  </div>
+
+  <div class="panel" id="tab-lab">
+    <div class="card">
+      <div class="chip-row" style="margin-top:0"><span class="ctrl-label">圖解</span><div class="chips" id="labSel"></div></div>
+      <canvas id="cvLab" class="cv"></canvas>
+      <div class="rule-note" id="labText"></div>
+      <div class="controls" id="labCtrls"></div>
+      <div class="hint" id="labHint"></div>
+    </div>
+    <div class="info-box">
+      <b class="ttl">📌 三張圖解的重點</b>
+      <div>① <span class="hlt">when：長動作用過去進行式，插進來的短動作用過去簡單式</span>；while：兩個長動作同時進行，兩邊都用過去進行式。</div>
+      <div>② <span class="hl">for + 一段時間、since + 過去時間點</span>；說「幾年前」要用 … ago 和過去簡單式。</div>
+      <div>③ <span class="hlg">過去簡單式是一個點（已結束），現在完成式是一根長條（連到現在）</span>。</div>
+    </div>
+  </div>
+
+  

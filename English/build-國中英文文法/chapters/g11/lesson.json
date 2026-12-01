@@ -1,0 +1,1119 @@
+{
+ "finish": [
+  [
+   "zh",
+   "恭喜你，關係子句全部學完了！可以到「合併句子」看兩步驟動畫，或到「會考演練」實際練習。"
+  ]
+ ],
+ "lesson": [
+  {
+   "title": "開場：關係子句像形容詞",
+   "scene": {
+    "type": "panel",
+    "p": "what"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "嗨，歡迎來到第十一課：關係子句。關係子句的作用像形容詞，用來說明「是哪一個人、哪一個東西」。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "形容詞放在名詞前面，例如 the tall girl；關係子句比較長，放在名詞後面。"
+      ],
+      [
+       "en",
+       "The girl who answered the phone was Candy."
+      ]
+     ],
+     "board": [
+      "E",
+      "the girl <b>who answered the phone</b>",
+      "接電話的那個女孩"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "被修飾的名詞叫做「先行詞」，who、which、that 這些字叫做「關係詞」。"
+      ]
+     ],
+     "board": [
+      "F",
+      "先行詞 ＋ 關係詞 ＋ 子句"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "這一課要學：怎麼合併句子、怎麼選關係詞、什麼時候可以省略。"
+      ]
+     ],
+     "board": [
+      "N",
+      "① 合併句子 ② 選關係詞 ③ 省略與動詞"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "The girl ___ is singing is my sister.",
+    "opts": [
+     "who",
+     "which",
+     "where"
+    ],
+    "ans": 0,
+    "t": "who",
+    "sayQ": [
+     [
+      "zh",
+      "小問題："
+     ],
+     [
+      "en",
+      "The girl, blank, is singing is my sister."
+     ],
+     [
+      "zh",
+      "空格要填哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "先行詞 the girl 是人，用 who。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "兩步驟合併句子",
+   "scene": {
+    "type": "cmb",
+    "i": 2
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "兩個句子怎麼合成一句？第一步，找出重複的人或物：It 就是 a dog。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "第二步，把 It 換成關係詞 which，整個子句接在 a dog 後面。"
+      ],
+      [
+       "en",
+       "I have a dog which has long ears."
+      ]
+     ],
+     "board": [
+      "E",
+      "I have a dog. <s>It</s> has long ears. → I have a dog <b>which</b> has long ears.",
+      "我有一隻耳朵很長的狗。"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "先行詞在句首的時候，子句會插在主詞和主要動詞中間。"
+      ],
+      [
+       "en",
+       "Do you know the woman who lives next door to Ken?"
+      ]
+     ],
+     "board": [
+      "F",
+      "先行詞 ＋ 關係子句 ＋ 主要動詞 …"
+     ],
+     "cue": {
+      "type": "cmb",
+      "i": 11
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "記得：整句只有一個主要動詞，子句裡的動詞不算。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Students ___ to go on the school trip should ask their parents first.",
+    "opts": [
+     "who want",
+     "want",
+     "who they want",
+     "what they want"
+    ],
+    "ans": 0,
+    "t": "who",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一三年的會考題。"
+     ],
+     [
+      "en",
+      "Students, blank, to go on the school trip should ask their parents first."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "主要動詞是 should ask，所以空格是修飾 students 的子句；人用 who，who 已經是主詞，不能再加 they，答案是 who want。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "who：先行詞是人",
+   "scene": {
+    "type": "panel",
+    "p": "pick"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "關係詞怎麼選？先看先行詞。先行詞是人，用 who；是事物或動物，用 which；兩種都可以用 that。"
+      ]
+     ],
+     "board": [
+      "F",
+      "人 → who／that；事物、動物 → which／that"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "住在 Ken 隔壁的女士：先行詞 the woman 是人，所以用 who。"
+      ],
+      [
+       "en",
+       "The woman who lives next door to Ken is a stranger to him."
+      ]
+     ],
+     "cue": {
+      "type": "pick",
+      "i": 13
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "who 在子句裡當主詞，後面直接接動詞；不要再多加 she。"
+      ]
+     ],
+     "board": [
+      "W",
+      "the woman who <s>she</s> lives next door"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "I thought the girl ___ was Kate, but it was her sister, Candy.",
+    "opts": [
+     "answered the phone",
+     "she answered the phone",
+     "who answered the phone",
+     "and answered the phone"
+    ],
+    "ans": 2,
+    "t": "who",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一五年的會考題。"
+     ],
+     [
+      "en",
+      "I thought the girl, blank, was Kate, but it was her sister, Candy."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "主要動詞是 was，空格是修飾 the girl 的子句，人用 who，答案是 who answered the phone。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "which：先行詞是事物、動物",
+   "scene": {
+    "type": "pick",
+    "i": 1
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "先行詞是動物或事物，用 which 或 that。"
+      ],
+      [
+       "en",
+       "I have a dog which has long ears."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "which 也可以在子句裡當受詞。我昨天買的書：it 換成 that，搬到子句最前面。"
+      ]
+     ],
+     "board": [
+      "E",
+      "This is the book <b>that</b> I bought yesterday.",
+      "不寫 that I bought it：it 已經被 that 取代"
+     ],
+     "cue": {
+      "type": "cmb",
+      "i": 3
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "被取代的代名詞，不能再留在子句裡。"
+      ]
+     ],
+     "board": [
+      "W",
+      "the book that I bought <s>it</s>"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "I have a cat ___ has blue eyes.",
+    "opts": [
+     "which",
+     "who",
+     "where"
+    ],
+    "ans": 0,
+    "t": "which",
+    "sayQ": [
+     [
+      "zh",
+      "小問題："
+     ],
+     [
+      "en",
+      "I have a cat, blank, has blue eyes."
+     ],
+     [
+      "zh",
+      "空格要填哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "先行詞 a cat 是動物，用 which。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "whose：所有格",
+   "scene": {
+    "type": "cmb",
+    "i": 5
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "如果第二句是 his、her、its 這種所有格，就換成 whose。"
+      ],
+      [
+       "en",
+       "I have a friend whose father is a doctor."
+      ]
+     ],
+     "board": [
+      "E",
+      "I have a friend. <s>His</s> father is a doctor. → a friend <b>whose</b> father …",
+      "我有一個爸爸是醫生的朋友。"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "whose 後面一定直接接名詞，意思是「…的」。事物也可以用 whose。"
+      ],
+      [
+       "en",
+       "The book whose cover is red is mine."
+      ]
+     ],
+     "board": [
+      "F",
+      "whose ＋ 名詞（不再加 his、her）"
+     ],
+     "cue": {
+      "type": "pick",
+      "i": 11
+     }
+    }
+   ],
+   "quiz": {
+    "q": "Do you know the boy ___ bike was stolen?",
+    "opts": [
+     "whose",
+     "who",
+     "which"
+    ],
+    "ans": 0,
+    "t": "whose",
+    "sayQ": [
+     [
+      "zh",
+      "小問題："
+     ],
+     [
+      "en",
+      "Do you know the boy, blank, bike was stolen?"
+     ],
+     [
+      "zh",
+      "空格要填哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "「男孩的」腳踏車，空格後面直接接名詞 bike，用 whose。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "關係子句一定要有先行詞",
+   "scene": {
+    "type": "panel",
+    "p": "one"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "關係子句是用來修飾名詞的，所以前面一定要有名詞當先行詞。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "「他就是打破窗戶的人」：is 後面先放名詞 the one，「那個人」，再接 who。"
+      ],
+      [
+       "en",
+       "He is the one who broke the window."
+      ]
+     ],
+     "board": [
+      "E",
+      "He is <b>the one who</b> broke the window.",
+      "the one ＝ 那個人"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "不能直接寫 He is who broke the window。"
+      ]
+     ],
+     "board": [
+      "W",
+      "He is <s>who</s> broke the window."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Scott wasn’t sure if the young woman before him was ___ pulled him out of a car on fire.",
+    "opts": [
+     "who",
+     "the one",
+     "the one she",
+     "the one who"
+    ],
+    "ans": 3,
+    "t": "who",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一二年的會考題。"
+     ],
+     [
+      "en",
+      "Scott wasn’t sure if the young woman before him was, blank, pulled him out of a car on fire."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "was 後面要先有名詞 the one，再用 who 引導子句說明，答案是 the one who。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "只能用 that 的情況",
+   "scene": {
+    "type": "panel",
+    "p": "only"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "有幾種先行詞，習慣上只用 that：有最高級或序數，像 the best、the first。"
+      ],
+      [
+       "en",
+       "This is the best movie that I have ever seen."
+      ]
+     ],
+     "cue": {
+      "type": "pick",
+      "i": 3
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "先行詞是 all、anything、everything，或有 the only 的時候。"
+      ]
+     ],
+     "board": [
+      "F",
+      "最高級、序數、the only、all、anything → that"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "還有先行詞同時有人和動物，像 the man and his dog，也只能用 that。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "This is the most beautiful place ___ I have ever visited.",
+    "opts": [
+     "that",
+     "who",
+     "where"
+    ],
+    "ans": 0,
+    "t": "only",
+    "sayQ": [
+     [
+      "zh",
+      "小問題："
+     ],
+     [
+      "en",
+      "This is the most beautiful place, blank, I have ever visited."
+     ],
+     [
+      "zh",
+      "空格要填哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "先行詞有最高級 the most beautiful，而且 visited 後面缺受詞，不能用 where，答案是 that。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "關係副詞 where、when",
+   "scene": {
+    "type": "pick",
+    "i": 4
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "先行詞是地點，而且後面是完整的句子，用 where。"
+      ],
+      [
+       "en",
+       "This is the park where we often play."
+      ]
+     ],
+     "board": [
+      "E",
+      "This is the park <b>where</b> we often play.",
+      "we often play 是完整的句子"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "先行詞是時間，用 when。"
+      ],
+      [
+       "en",
+       "I still remember the day when I met you."
+      ]
+     ],
+     "cue": {
+      "type": "cmb",
+      "i": 10
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "小心陷阱：如果子句缺受詞，就算先行詞是地點，也要用 which 或 that。"
+      ]
+     ],
+     "board": [
+      "W",
+      "This is the house <s>where</s> <b>which</b> my grandpa built.（built 缺受詞）"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Taipei is the city ___ I was born.",
+    "opts": [
+     "where",
+     "which",
+     "who"
+    ],
+    "ans": 0,
+    "t": "adv",
+    "sayQ": [
+     [
+      "zh",
+      "小問題："
+     ],
+     [
+      "en",
+      "Taipei is the city, blank, I was born."
+     ],
+     [
+      "zh",
+      "空格要填哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "先行詞 the city 是地點，I was born 是完整的句子，用 where。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "子句裡的動詞跟著先行詞",
+   "scene": {
+    "type": "panel",
+    "p": "verb"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "關係子句裡的動詞，單複數要跟著先行詞。the boy 單數，用 lives；the boys 複數，用 live。"
+      ],
+      [
+       "en",
+       "The boy who lives next door is my classmate."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "如果先行詞是「被」做的，子句要用被動。手機是被製造的，先行詞複數，所以是 are made。"
+      ]
+     ],
+     "board": [
+      "E",
+      "The cellphones that <b>are made</b> in that country are good but expensive.",
+      "110 年會考補考"
+     ],
+     "cue": {
+      "type": "cmb",
+      "i": 7
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "判斷方法：把關係詞換回先行詞，讀讀看：手機製造？還是手機被製造？"
+      ]
+     ],
+     "board": [
+      "F",
+      "關係詞 ＝ 先行詞：單複數、主動被動都跟著它"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "The police haven’t found the little girl who ___ at a supermarket.",
+    "opts": [
+     "took away",
+     "taken away",
+     "has taken away",
+     "was taken away"
+    ],
+    "ans": 3,
+    "t": "verb",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一一年的會考題。"
+     ],
+     [
+      "en",
+      "The police haven’t found the little girl who, blank, at a supermarket."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "小女孩是被帶走的，子句用被動，先行詞單數，答案是 was taken away。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "省略關係代名詞",
+   "scene": {
+    "type": "omit",
+    "i": 0
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "關係代名詞如果在子句裡當受詞，就可以省略。"
+      ],
+      [
+       "en",
+       "The book I bought yesterday is interesting."
+      ]
+     ],
+     "board": [
+      "E",
+      "The book (that) I bought yesterday is interesting.",
+      "that 後面有主詞 I → that 是受詞"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "怎麼判斷？看關係代名詞後面：已經有主詞，它就是受詞，可以省略。"
+      ]
+     ],
+     "board": [
+      "F",
+      "關係代名詞 ＋ 主詞 ＋ 動詞 → 可以省略"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "後面直接接動詞，它就是主詞，不能省略。"
+      ]
+     ],
+     "board": [
+      "W",
+      "The girl <s>who</s> answered the phone …（不能省）"
+     ],
+     "cue": {
+      "type": "omit",
+      "i": 1
+     }
+    }
+   ],
+   "quiz": {
+    "q": "Fiona loves listening to her children sing songs ___ at school.",
+    "opts": [
+     "are learned",
+     "that learned",
+     "they learned",
+     "that they are learned"
+    ],
+    "ans": 2,
+    "t": "omit",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一零年的會考題。"
+     ],
+     [
+      "en",
+      "Fiona loves listening to her children sing songs, blank, at school."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "songs that they learned，that 當受詞被省略了，子句要有自己的主詞 they，答案是 they learned。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "省略之後，找主要動詞",
+   "scene": {
+    "type": "omit",
+    "i": 4
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "省略之後，名詞後面直接接「主詞加動詞」，就是一個關係子句。"
+      ],
+      [
+       "en",
+       "The man you met yesterday is my uncle."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "會考很愛考：先把子句括起來，再找整句的主要動詞。"
+      ]
+     ],
+     "board": [
+      "E",
+      "All the excuses (Nick made) <b>say</b> a lot about him.",
+      "主詞 excuses 複數 → say"
+     ],
+     "cue": {
+      "type": "omit",
+      "i": 6
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "子句裡如果有介系詞，像 be famous for、talk about，介系詞要留在後面。"
+      ]
+     ],
+     "board": [
+      "F",
+      "the movie (that) he is famous <b>for</b>"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Actor David Piper became tired of talking about the movie ___ after he was interviewed about it many times.",
+    "opts": [
+     "he is famous",
+     "that he is famous",
+     "that is famous for",
+     "he is famous for"
+    ],
+    "ans": 3,
+    "t": "omit",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一零四年的會考題。"
+     ],
+     [
+      "en",
+      "Actor David Piper became tired of talking about the movie, blank, after he was interviewed about it many times."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "the movie that he is famous for，that 當 for 的受詞被省略了，for 要留著，答案是 he is famous for。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "總整理",
+   "scene": {
+    "type": "panel",
+    "p": "sum"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "總整理。選關係詞：人用 who、事物用 which、所有格用 whose；最高級等情況只能用 that。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "地點用 where、時間用 when，後面要是完整的句子。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "當受詞可以省略；子句裡的動詞，單複數和主被動都跟著先行詞。"
+      ]
+     ],
+     "board": [
+      "N",
+      "① who／which／whose／that ② where／when ③ 省略與動詞"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "The man is my uncle. You met him yesterday. → The man ___ yesterday is my uncle.",
+    "opts": [
+     "you met",
+     "you met him",
+     "who met"
+    ],
+    "ans": 0,
+    "t": "omit",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：把兩句合成一句。"
+     ],
+     [
+      "en",
+      "The man, blank, yesterday is my uncle."
+     ],
+     [
+      "zh",
+      "空格要填哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "him 被省略的關係代名詞取代，不能再留著；man 是被你遇到的人，答案是 you met。"
+     ]
+    ]
+   }
+  }
+ ],
+ "demos": [
+  {
+   "src": "106 年會考",
+   "q": "All the excuses Nick made ___ a lot about how much he hates to do the job.",
+   "ans": "say",
+   "steps": [
+    {
+     "t": "<b>excuses</b> 後面直接接 Nick <b>made</b>：省略關係代名詞的子句（the excuses that Nick made）。",
+     "hl": [
+      "excuses",
+      "made"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，excuses 後面直接接 Nick made，主詞加動詞，是省略了關係代名詞的子句。"
+      ]
+     ]
+    },
+    {
+     "t": "把子句括起來：All the excuses (Nick made) ___ a lot → 空格是整句的主要動詞。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第二步，把子句括起來，空格就是整句的主要動詞。"
+      ]
+     ]
+    },
+    {
+     "t": "主詞 excuses 複數，現在式 → <b>say</b>（saying、which say、to say ✗）。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "主詞 excuses 是複數，用 say，答案是 say。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "110 年會考補考",
+   "q": "The cellphones that ___ in that country are good but expensive.",
+   "ans": "are made",
+   "steps": [
+    {
+     "t": "主要動詞是 <b>are</b> good；that ___ in that country 是修飾 cellphones 的子句。",
+     "hl": [
+      "are"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，整句的主要動詞是 are good，that 後面的空格在子句裡。"
+      ]
+     ]
+    },
+    {
+     "t": "把 that 換回先行詞：<b>cellphones</b> 是「被」製造的 → 被動。",
+     "hl": [
+      "cellphones"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，把 that 換回先行詞 cellphones，手機是被製造的，要用被動。"
+      ]
+     ]
+    },
+    {
+     "t": "先行詞複數 → <b>are made</b>（make、are making、have made 都是主動 ✗）。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "先行詞是複數，答案是 are made。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "自編",
+   "q": "I have a friend ___ father is a doctor.",
+   "ans": "whose",
+   "steps": [
+    {
+     "t": "先行詞是 <b>friend</b>（人）。",
+     "hl": [
+      "friend"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，先行詞是 friend，是人。"
+      ]
+     ]
+    },
+    {
+     "t": "空格後面直接接名詞 <b>father</b>：「朋友的」爸爸。",
+     "hl": [
+      "father"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，空格後面直接接名詞 father，意思是朋友的爸爸。"
+      ]
+     ]
+    },
+    {
+     "t": "所有格 → <b>whose</b>（who、which、that 後面不能直接接名詞 ✗）。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "表示所有格用 whose，答案是 whose。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "自編",
+   "q": "This is the house ___ my grandpa built in 1990.",
+   "ans": "which",
+   "steps": [
+    {
+     "t": "先行詞 <b>house</b> 是地點，很容易想選 where。",
+     "hl": [
+      "house"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，先行詞 house 看起來是地點，很容易想選 where。"
+      ]
+     ]
+    },
+    {
+     "t": "看子句：my grandpa <b>built</b> ___？built 後面缺受詞（蓋了什麼）。",
+     "hl": [
+      "built"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，看子句：爺爺蓋了什麼？built 後面缺受詞。"
+      ]
+     ]
+    },
+    {
+     "t": "缺受詞 → 用 <b>which</b>（或 that）；where 後面要是完整的句子 ✗。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "子句缺受詞，要用 which，答案是 which。"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "extraEn": []
+}

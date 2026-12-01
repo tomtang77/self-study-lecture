@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.part
+
+# 錄音快取：build.py 會用 edge-tts 重錄
+**/cache/
+
+# whisper 模型（148 MB，超過 GitHub 單檔上限）
+**/tools/models/

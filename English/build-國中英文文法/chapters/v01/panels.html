@@ -1,0 +1,88 @@
+<style>
+#cvCard { aspect-ratio: 900 / 560; cursor: pointer; }
+#cvOdd { aspect-ratio: 900 / 480; }
+#cdqOpts, #odqOpts { grid-template-columns: repeat(4, 1fr); }
+#cxqOpts { grid-template-columns: 1fr 1fr; }
+#cdqOpts .opt, #odqOpts .opt, #cxqOpts .opt { font-size: 17px; }
+#cdTh .chip, #cdWd .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvCard, #cvOdd, #cvCtx { aspect-ratio: 1 / 1; } #cdqOpts, #odqOpts { grid-template-columns: 1fr 1fr; } #cxqOpts { grid-template-columns: 1fr; } }
+</style>
+
+<div class="panel" id="tab-card">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">主題</span><div class="chips" id="cdTh"></div></div>
+    <div class="chip-row"><span class="ctrl-label">單字</span><div class="chips en" id="cdWd"></div></div>
+    <canvas id="cvCard" class="cv"></canvas>
+    <div class="rule-note" id="cdNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V01.cdStep(-1)">⬅ 上一個</button>
+      <button class="btn green" onclick="V01.cdStep(1)">下一個 ➡</button>
+    </div>
+    <div class="hint">💡 點字卡或上面的單字，就會念出發音。先看圖猜意思，再聽發音、讀例句；例句全部出自會考原題。</div>
+  </div>
+  <div class="card" id="cdqCard">
+    <h3><span id="cdqTitle">🖼️ 挑戰</span><span class="score" id="cdqScore"></span></h3>
+    <div class="q" id="cdqQ"></div>
+    <div class="opt-grid" id="cdqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="cdqNextBtn" onclick="QZ.cdq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="cdqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 為什麼要分主題記？</b>
+    <div>① <span class="hl">同主題的字常一起出現</span>：讀到 typhoon，接下來很可能出現 weather、wind、rain。</div>
+    <div>② <span class="hlt">圖像＋發音＋句子一起記</span>，比只背中文記得久。</div>
+    <div>③ <span class="hlg">每天一個主題、隔天再考自己一次</span>，錯的字會出現在學習紀錄的錯題重練。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-odd">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel en" id="odSel" onchange="V01.odPick(this.value)"></select></div>
+    <canvas id="cvOdd" class="cv"></canvas>
+    <div class="rule-note" id="odNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V01.odReplay()">🔁 從頭播</button>
+      <button class="btn green" id="odStepBtn" onclick="V01.odStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 先想三個字的共同點（都是天氣？都是身體部位？），剩下那個就是不同類；再想想它屬於哪一個主題。</div>
+  </div>
+  <div class="card" id="odqCard">
+    <h3><span id="odqTitle">🧺 挑戰</span><span class="score" id="odqScore"></span></h3>
+    <div class="q" id="odqQ"></div>
+    <div class="opt-grid" id="odqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="odqNextBtn" onclick="QZ.odq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="odqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 歸類練習的好處</b>
+    <div>① <span class="hl">把字放進「抽屜」</span>：要用的時候，打開主題抽屜就找得到。</div>
+    <div>② <span class="hlt">會考的四個選項常常是同一類</span>（四個都是身體部位、四個都是天氣），要靠句子裡的線索選。</div>
+    <div>③ <span class="hlg">同一個字可能屬於兩個主題</span>，像 full 可以是「吃飽」，也可以是「公車客滿」。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-ctx">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel en" id="cxSel" onchange="V01.cxPick(this.value)"></select></div>
+    <canvas id="cvCtx" class="cv"></canvas>
+    <div class="rule-note" id="cxNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V01.cxReplay()">🔁 從頭播</button>
+      <button class="btn green" id="cxStepBtn" onclick="V01.cxStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 字彙題的線索字和答案常屬於同一個主題：mountain climbing、typhoon → 天氣；bad cold → 身體。先判斷主題，再在主題裡找答案。</div>
+  </div>
+  <div class="card" id="cxqCard">
+    <h3><span id="cxqTitle">🔎 挑戰</span><span class="score" id="cxqScore"></span></h3>
+    <div class="q" id="cxqQ"></div>
+    <div class="opt-grid" id="cxqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="cxqNextBtn" onclick="QZ.cxq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="cxqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 看情境猜字三步驟</b>
+    <div>① <span class="hl">圈出空格前後的線索字</span>（名詞、動作、感覺）。</div>
+    <div>② <span class="hlt">線索指向哪個主題？</span>交通、身體、天氣、心情…</div>
+    <div>③ <span class="hlg">在那個主題裡找最合的字</span>，再代回句子讀一遍。</div>
+  </div>
+</div>

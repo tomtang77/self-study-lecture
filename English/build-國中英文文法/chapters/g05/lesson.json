@@ -1,0 +1,1512 @@
+{
+ "finish": [
+  [
+   "zh",
+   "恭喜你，介系詞與連接詞全部學完了！可以到「at、on、in」做分類挑戰，或到「會考演練」實際練習。"
+  ]
+ ],
+ "lesson": [
+  {
+   "title": "開場：句子的關節",
+   "scene": {
+    "type": "panel",
+    "p": "intro"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "嗨，歡迎來到第五課：介系詞與連接詞。這兩種字很短，卻是句子的關節。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "介系詞放在名詞前面，說明時間、地點、方向，像 at seven、at school。"
+      ]
+     ],
+     "board": [
+      "F",
+      "介系詞 ＋ 名詞：at seven、in Taiwan、proud of them"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "連接詞把兩個句子接起來，說明它們的關係，像 and、but、so。"
+      ],
+      [
+       "en",
+       "This dress is pretty, but it does not look good on me."
+      ]
+     ],
+     "board": [
+      "E",
+      "This dress is pretty, <b>but</b> it does not look good on me.",
+      "這件洋裝很漂亮，但是我穿起來不好看。"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "會考做題有個好方法：先看空格後面。後面是名詞，就填介系詞；後面是一個完整的句子，就填連接詞。"
+      ]
+     ],
+     "board": [
+      "N",
+      "空格後面是名詞 → 介系詞；是一個句子 → 連接詞"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "I usually get up ___ six thirty.",
+    "opts": [
+     "at",
+     "on",
+     "in"
+    ],
+    "ans": 0,
+    "t": "time",
+    "sayQ": [
+     [
+      "zh",
+      "小問題："
+     ],
+     [
+      "en",
+      "I usually get up, blank, six thirty."
+     ],
+     [
+      "zh",
+      "空格要填哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "六點半是鐘點，鐘點用 at。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "時間：at、on、in",
+   "scene": {
+    "type": "aoi",
+    "k": "t",
+    "i": -1
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "時間介系詞可以想成一個倒金字塔。最上面的 in，範圍最大：年、月、季節，還有上午、下午。"
+      ]
+     ],
+     "board": [
+      "F",
+      "in：年、月、季節、上午下午 → in 2025、in summer、in the morning"
+     ],
+     "cue": {
+      "type": "aoi",
+      "k": "t",
+      "i": 2
+     }
+    },
+    {
+     "say": [
+      [
+       "en",
+       "in summer"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "中間的 on，是具體的某一天：星期、日期、生日、聖誕節。"
+      ]
+     ],
+     "board": [
+      "F",
+      "on：星期、日期、特定的某一天 → on Monday、on May 1st"
+     ],
+     "cue": {
+      "type": "aoi",
+      "k": "t",
+      "i": 5
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "小心：某一天的上午，也用 on。像 on Saturday morning、on a cold morning。"
+      ]
+     ],
+     "board": [
+      "W",
+      "<s>in</s> a cold morning → <b>on</b> a cold morning"
+     ],
+     "cue": {
+      "type": "aoi",
+      "k": "t",
+      "i": 8
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "最下面的 at，範圍最小：鐘點和時刻，還有固定說法 at night。"
+      ]
+     ],
+     "board": [
+      "F",
+      "at：鐘點、時刻 → at 7:30、at noon、at night"
+     ],
+     "cue": {
+      "type": "aoi",
+      "k": "t",
+      "i": 11
+     }
+    }
+   ],
+   "quiz": {
+    "q": "We have no classes ___ Saturday morning.",
+    "opts": [
+     "in",
+     "on",
+     "at"
+    ],
+    "ans": 1,
+    "t": "time",
+    "sayQ": [
+     [
+      "zh",
+      "小問題："
+     ],
+     [
+      "en",
+      "We have no classes, blank, Saturday morning."
+     ],
+     [
+      "zh",
+      "空格要填哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "星期六的上午，是特定某一天的上午，用 on。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "不用介詞與一段時間",
+   "scene": {
+    "type": "aoi",
+    "k": "t",
+    "i": 15
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "有些時間前面不用介詞：只要前面有 last、next、this、every，就直接說。"
+      ],
+      [
+       "en",
+       "I saw a great movie last night."
+      ]
+     ],
+     "board": [
+      "E",
+      "I saw a great movie <b>last night</b>.",
+      "我昨晚看了一部很棒的電影。（不說 at last night）"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "接下來是「一段時間」。for 加一段時間，since 加一個時間點，常和完成式一起用。"
+      ]
+     ],
+     "board": [
+      "F",
+      "for ten years（一段時間）；since 2020（時間點）"
+     ],
+     "cue": {
+      "type": "panel",
+      "p": "timeMix"
+     }
+    },
+    {
+     "say": [
+      [
+       "en",
+       "I have lived here since 2020."
+      ]
+     ],
+     "board": [
+      "E",
+      "I have lived here <b>since</b> 2020.",
+      "我從二零二零年就住在這裡。"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "in 加一段時間，用在未來，意思是「再過多久」；after 多用在過去，意思是「多久之後」。"
+      ],
+      [
+       "en",
+       "I will be back in ten minutes."
+      ]
+     ],
+     "board": [
+      "E",
+      "I will be back <b>in</b> ten minutes.",
+      "我再過十分鐘就回來。"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "during 是「在某段期間」，像 during the meal，吃飯的時候。"
+      ]
+     ],
+     "board": [
+      "N",
+      "during the meal 用餐時；between meals 兩餐之間"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Wait a minute. I will be back ___ ten minutes.",
+    "opts": [
+     "in",
+     "after",
+     "since"
+    ],
+    "ans": 0,
+    "t": "mix",
+    "sayQ": [
+     [
+      "zh",
+      "小問題："
+     ],
+     [
+      "en",
+      "Wait a minute. I will be back, blank, ten minutes."
+     ],
+     [
+      "zh",
+      "空格要填哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "未來的「再過十分鐘」，用 in 加一段時間。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "地點：at、on、in",
+   "scene": {
+    "type": "aoi",
+    "k": "p",
+    "i": -1
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "地點也是倒金字塔。in 是國家、城市這種大地點，或是在某個東西裡面。"
+      ],
+      [
+       "en",
+       "My grandparents live in Kaohsiung."
+      ]
+     ],
+     "board": [
+      "E",
+      "My grandparents live <b>in</b> Kaohsiung.",
+      "我的爺爺奶奶住在高雄。"
+     ],
+     "cue": {
+      "type": "aoi",
+      "k": "p",
+      "i": 20
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "on 是在表面上，也用在樓層和路名。"
+      ],
+      [
+       "en",
+       "There is a picture on the wall."
+      ]
+     ],
+     "board": [
+      "E",
+      "There is a picture <b>on</b> the wall.",
+      "牆上有一幅畫。"
+     ],
+     "cue": {
+      "type": "aoi",
+      "k": "p",
+      "i": 24
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "at 是一個點、一個小地點，像公車站、門口。"
+      ],
+      [
+       "en",
+       "Let’s meet at the bus stop."
+      ]
+     ],
+     "board": [
+      "E",
+      "Let’s meet <b>at</b> the bus stop.",
+      "我們在公車站碰面吧。"
+     ],
+     "cue": {
+      "type": "aoi",
+      "k": "p",
+      "i": 28
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "還有幾個固定說法：at home、at school。go home 和 go there 前面不加介詞，因為 home 和 there 在這裡是副詞。"
+      ]
+     ],
+     "board": [
+      "W",
+      "go <s>to</s> home → go home；go <s>to</s> there → go there"
+     ],
+     "cue": {
+      "type": "aoi",
+      "k": "p",
+      "i": 32
+     }
+    }
+   ],
+   "quiz": {
+    "q": "There is a picture of my family ___ the wall.",
+    "opts": [
+     "in",
+     "on",
+     "at"
+    ],
+    "ans": 1,
+    "t": "place",
+    "sayQ": [
+     [
+      "zh",
+      "小問題："
+     ],
+     [
+      "en",
+      "There is a picture of my family, blank, the wall."
+     ],
+     [
+      "zh",
+      "空格要填哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "畫掛在牆的表面上，用 on。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "位置介系詞",
+   "scene": {
+    "type": "where",
+    "i": 0
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "來看貓咪的位置。貓在箱子裡面，用 in。"
+      ],
+      [
+       "en",
+       "The cat is in the box."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "在箱子上面，有碰到，用 on；在桌子下面，用 under。"
+      ],
+      [
+       "en",
+       "The cat is under the table."
+      ]
+     ],
+     "board": [
+      "F",
+      "on 上面（有碰到）；under 下面"
+     ],
+     "cue": {
+      "type": "where",
+      "i": 2
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "above 是在上方，但沒有碰到。會考考過：寺廟在海拔三千公尺，就是 above sea level，高於海平面。"
+      ],
+      [
+       "en",
+       "The bird is flying above the table."
+      ]
+     ],
+     "board": [
+      "N",
+      "at a height of 3,000m <b>above</b> sea level ── 113 年會考"
+     ],
+     "cue": {
+      "type": "where",
+      "i": 3
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "前後左右：behind 在後面，in front of 在前面，next to 在旁邊。"
+      ],
+      [
+       "en",
+       "The cat is in front of the box."
+      ]
+     ],
+     "board": [
+      "F",
+      "behind 後面；in front of 前面；next to 旁邊"
+     ],
+     "cue": {
+      "type": "where",
+      "i": 6
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "between 是兩者之間，among 是三者以上之中。"
+      ],
+      [
+       "en",
+       "The cat is between the two trees."
+      ]
+     ],
+     "board": [
+      "F",
+      "between 兩者之間；among 三者以上之中"
+     ],
+     "cue": {
+      "type": "where",
+      "i": 7
+     }
+    }
+   ],
+   "quiz": {
+    "q": "The temple sits alone in the mountains at a height of 3,000m ___ sea level.",
+    "opts": [
+     "above",
+     "at",
+     "below",
+     "in"
+    ],
+    "ans": 0,
+    "t": "pos",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一三年的會考題。"
+     ],
+     [
+      "en",
+      "The temple sits alone in the mountains at a height of three thousand meters, blank, sea level."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "寺廟在山上，海拔三千公尺，就是比海平面高三千公尺，用 above。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "方向介系詞：across、through",
+   "scene": {
+    "type": "where",
+    "i": 9
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "會動的介系詞，要看路線。across 是從表面的這一邊到另一邊，像過馬路、過河。"
+      ],
+      [
+       "en",
+       "The cat is walking across the road."
+      ]
+     ],
+     "board": [
+      "E",
+      "The cat is walking <b>across</b> the road.",
+      "貓正在過馬路。（從表面橫越）"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "through 是從裡面穿過去，像穿過門、隧道、森林。"
+      ],
+      [
+       "en",
+       "The cat is walking through the tunnel."
+      ]
+     ],
+     "board": [
+      "E",
+      "The cat is walking <b>through</b> the tunnel.",
+      "貓正穿過隧道。（從裡面穿過）"
+     ],
+     "cue": {
+      "type": "where",
+      "i": 11
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "along 是沿著走。"
+      ],
+      [
+       "en",
+       "The cat is walking along the road."
+      ]
+     ],
+     "board": [
+      "F",
+      "along：沿著（順著路的方向走）"
+     ],
+     "cue": {
+      "type": "where",
+      "i": 10
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "into 是進到裡面，out of 是從裡面出來，around 是繞著走。"
+      ],
+      [
+       "en",
+       "The cat is jumping into the box."
+      ]
+     ],
+     "board": [
+      "F",
+      "into 進入；out of 出來；around 環繞"
+     ],
+     "cue": {
+      "type": "where",
+      "i": 12
+     }
+    },
+    {
+     "say": [
+      [
+       "en",
+       "The cat is running around the tree."
+      ]
+     ],
+     "cue": {
+      "type": "where",
+      "i": 14
+     }
+    }
+   ],
+   "quiz": {
+    "q": "It took Rudy and Julia some time to get their couch ___ the door of their new apartment.",
+    "opts": [
+     "across",
+     "by",
+     "in",
+     "through"
+    ],
+    "ans": 3,
+    "t": "pos",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一一年會考補考的題目。"
+     ],
+     [
+      "en",
+      "It took Rudy and Julia some time to get their couch, blank, the door of their new apartment."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "沙發要從門的裡面穿過去，才能搬進家，用 through；across 是從表面橫越，像過馬路。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "其他常考的介系詞",
+   "scene": {
+    "type": "panel",
+    "p": "prepMix"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "between 不只用在位置，也能用在時間。會考考過：Beverly 在兩餐之間吃很多零食，所以正餐吃不下。"
+      ],
+      [
+       "en",
+       "Beverly eats lots of snacks between meals."
+      ]
+     ],
+     "board": [
+      "E",
+      "Beverly eats lots of snacks <b>between</b> meals.",
+      "Beverly 在兩餐之間吃很多零食。── 110 年會考"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "交通方式用 by，像 by bus、by train；用工具做事用 with，像 write with a pen；用某種語言用 in。"
+      ]
+     ],
+     "board": [
+      "F",
+      "by bus（交通）；with a pen（工具）；in English（語言）"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "except 是「除了」，表示不包括那個人。"
+      ],
+      [
+       "en",
+       "Everyone in the class enjoys playing chess except Bill."
+      ]
+     ],
+     "board": [
+      "E",
+      "Everyone enjoys playing chess <b>except</b> Bill.",
+      "除了 Bill 以外，大家都喜歡下棋。── 108 年會考"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "like 當介系詞，意思是「像」。"
+      ]
+     ],
+     "board": [
+      "N",
+      "She sings like a bird.（她唱歌像小鳥一樣）"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Everyone in the class enjoys playing chess ___ Bill; he thinks the game is boring.",
+    "opts": [
+     "except",
+     "for",
+     "like",
+     "of"
+    ],
+    "ans": 0,
+    "t": "mix",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一零八年的會考題。"
+     ],
+     [
+      "en",
+      "Everyone in the class enjoys playing chess, blank, Bill; he thinks the game is boring."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "Bill 覺得下棋很無聊，所以全班除了 Bill 都喜歡，用 except。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "固定搭配",
+   "scene": {
+    "type": "panel",
+    "p": "colloc"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "有些介系詞要跟前面的字一起背，這叫固定搭配。最常考的是形容詞加介系詞。"
+      ]
+     ],
+     "board": [
+      "F",
+      "be proud of、be careful about、be good at、be afraid of"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "會考考過：校隊拿到全國冠軍，我們以他們為傲。"
+      ],
+      [
+       "en",
+       "We are so proud of them."
+      ]
+     ],
+     "board": [
+      "E",
+      "We are so <b>proud of</b> them.",
+      "我們以他們為傲。── 113 年會考"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "也考過：明星被記者緊盯著，所以對自己做的事很小心，be careful about。"
+      ]
+     ],
+     "board": [
+      "N",
+      "The movie star is <b>careful about</b> what he does. ── 112 年會考"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "動詞和名詞也有搭配：focus on、worry about、take care of，還有 relationship with、the way to。"
+      ]
+     ],
+     "board": [
+      "F",
+      "focus on、worry about、take care of；relationship with、the way to"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "記住：介系詞後面如果接動詞，要用 V-ing。"
+      ],
+      [
+       "en",
+       "Thank you for helping me."
+      ]
+     ],
+     "board": [
+      "E",
+      "Thank you for <b>helping</b> me.",
+      "謝謝你幫我。（介系詞 for + V-ing）"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Our school basketball team won the national game last night. We are so ___ them.",
+    "opts": [
+     "popular with",
+     "proud of",
+     "sorry for",
+     "worried about"
+    ],
+    "ans": 1,
+    "t": "colloc",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一三年的會考題。"
+     ],
+     [
+      "en",
+      "Our school basketball team won the national game last night. We are so, blank, them."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "校隊贏了全國比賽，我們以他們為傲，be proud of。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "對等連接詞：and、but、so",
+   "scene": {
+    "type": "conj",
+    "i": 0
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "接下來是連接詞。四個最常用的對等連接詞：and、but、or、so。"
+      ]
+     ],
+     "board": [
+      "F",
+      "and 順接；but 相反；or 選擇；so 結果"
+     ],
+     "cue": {
+      "type": "panel",
+      "p": "conj4"
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "前後意思相反，用 but。洋裝很漂亮，但是我穿不好看。"
+      ],
+      [
+       "en",
+       "This dress is pretty, but it does not look good on me."
+      ]
+     ],
+     "board": [
+      "N",
+      "pretty ↔ not look good：前後相反 → but ── 104 年會考"
+     ],
+     "cue": {
+      "type": "conj",
+      "i": 0
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "前面是原因，後面是結果，用 so。"
+      ],
+      [
+       "en",
+       "It rained all day, so we stayed at home."
+      ]
+     ],
+     "board": [
+      "E",
+      "It rained all day, <b>so</b> we stayed at home.",
+      "下了一整天的雨，所以我們待在家。"
+     ],
+     "cue": {
+      "type": "conj",
+      "i": 7
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "順著說下去、再加一件事，用 and。"
+      ],
+      [
+       "en",
+       "I like apples, and my sister likes bananas."
+      ]
+     ],
+     "board": [
+      "E",
+      "I like apples, <b>and</b> my sister likes bananas.",
+      "我喜歡蘋果，我妹妹喜歡香蕉。"
+     ],
+     "cue": {
+      "type": "conj",
+      "i": 15
+     }
+    }
+   ],
+   "quiz": {
+    "q": "The movie starts at two o’clock, ___ let’s meet at the theater at one forty-five.",
+    "opts": [
+     "so",
+     "or",
+     "because"
+    ],
+    "ans": 0,
+    "t": "cause",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一一年的會考題。"
+     ],
+     [
+      "en",
+      "The movie starts at two o’clock, blank, let’s meet at the theater at one forty-five."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "電影兩點開始是原因，提早一點四十五分碰面是結果，用 so。because 後面要接原因，放這裡因果就顛倒了。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "祈使句 + and／or",
+   "scene": {
+    "type": "conj",
+    "i": 9
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "祈使句就是叫別人做事的句子。祈使句後面加 and，意思是「做到了，就會怎樣」。"
+      ],
+      [
+       "en",
+       "Work hard, and you will pass the exam."
+      ]
+     ],
+     "board": [
+      "E",
+      "Work hard, <b>and</b> you will pass the exam.",
+      "努力用功，你就會通過考試。"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "祈使句後面加 or，意思是「否則」。"
+      ],
+      [
+       "en",
+       "Hurry up, or you will be late."
+      ]
+     ],
+     "board": [
+      "E",
+      "Hurry up, <b>or</b> you will be late.",
+      "快一點，否則你會遲到。"
+     ],
+     "cue": {
+      "type": "conj",
+      "i": 8
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "判斷方法：後面是好結果，多半用 and；後面是不好的結果、是警告，用 or。"
+      ]
+     ],
+     "board": [
+      "N",
+      "好結果 → and；不好的結果、警告 → or"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "or 也可以是二選一：你要茶還是咖啡？"
+      ],
+      [
+       "en",
+       "Would you like tea or coffee?"
+      ]
+     ],
+     "cue": {
+      "type": "conj",
+      "i": 10
+     }
+    }
+   ],
+   "quiz": {
+    "q": "Don’t go away when you’re cooking, ___ the food might burn.",
+    "opts": [
+     "but",
+     "if",
+     "or",
+     "so"
+    ],
+    "ans": 2,
+    "t": "imp",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一二年的會考題。"
+     ],
+     [
+      "en",
+      "Don’t go away when you’re cooking, blank, the food might burn."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "前面是祈使句，叫你別走開；後面是不好的結果，食物會燒焦。祈使句加 or，意思是否則。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "because、although：只留一個",
+   "scene": {
+    "type": "panel",
+    "p": "onlyOne"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "中文很習慣說「因為…所以…」「雖然…但是…」，但英文只能留一個連接詞。"
+      ]
+     ],
+     "board": [
+      "W",
+      "<s>Because</s> it rained, <s>so</s> we stayed home. → 只留一個"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "because 後面接原因。"
+      ],
+      [
+       "en",
+       "I was late because I missed the bus."
+      ]
+     ],
+     "board": [
+      "E",
+      "I was late <b>because</b> I missed the bus.",
+      "我遲到了，因為我沒趕上公車。"
+     ],
+     "cue": {
+      "type": "conj",
+      "i": 13
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "although 是「雖然」，前後意思相反，後面不能再加 but。"
+      ],
+      [
+       "en",
+       "Although he was very tired, he kept working."
+      ]
+     ],
+     "board": [
+      "E",
+      "<b>Although</b> he was very tired, he kept working.",
+      "雖然他很累，他還是繼續工作。"
+     ],
+     "cue": {
+      "type": "conj",
+      "i": 12
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "會考考過：雖然機器早就用來採水果，草莓園卻到幾年前才開始用。前後相反，句首用 Although。"
+      ]
+     ],
+     "board": [
+      "N",
+      "<b>Although</b> machines have been used …, they were not used … ── 114 年會考"
+     ],
+     "cue": {
+      "type": "conj",
+      "i": 5
+     }
+    }
+   ],
+   "quiz": {
+    "q": "___ machines have been used to pick fruits for a long time, they were not used on strawberry farms until several years ago.",
+    "opts": [
+     "Although",
+     "Because",
+     "Before",
+     "If"
+    ],
+    "ans": 0,
+    "t": "although",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一四年的會考題。"
+     ],
+     [
+      "en",
+      "Blank, machines have been used to pick fruits for a long time, they were not used on strawberry farms until several years ago."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "機器早就用來採水果，草莓園卻到幾年前才用，前後相反，用 Although。後面的句子不用再加 but。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "成對連接詞與總整理",
+   "scene": {
+    "type": "pair",
+    "p": "both",
+    "a": 0,
+    "b": 2
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "最後是成對連接詞。both A and B，兩個都，當主詞時動詞用複數。"
+      ],
+      [
+       "en",
+       "Both Tom and I are good at math."
+      ]
+     ],
+     "board": [
+      "E",
+      "<b>Both</b> Tom <b>and</b> I <b>are</b> good at math.",
+      "Tom 和我都擅長數學。"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "either or、neither nor、not only but also 有一個規則，叫就近原則：動詞跟著離它最近的主詞。"
+      ],
+      [
+       "en",
+       "Neither Tom nor I am good at math."
+      ]
+     ],
+     "board": [
+      "F",
+      "就近原則：Neither Tom nor <b>I am</b> …；Either you or <b>he is</b> …"
+     ],
+     "cue": {
+      "type": "pair",
+      "p": "neither",
+      "a": 0,
+      "b": 2
+     }
+    },
+    {
+     "say": [
+      [
+       "en",
+       "Either you or Tom is going to clean the room."
+      ]
+     ],
+     "cue": {
+      "type": "pair",
+      "p": "either",
+      "a": 1,
+      "b": 0
+     }
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "not A but B 是「不是 A，而是 B」。"
+      ]
+     ],
+     "board": [
+      "N",
+      "It is not a hobby <b>but</b> a career.（不是嗜好，而是職業）"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "整理一下：介系詞看時間地點、看搭配；連接詞看兩句的意思；因為所以、雖然但是，英文只留一個。"
+      ]
+     ],
+     "board": [
+      "N",
+      "介系詞：時間地點、方向、搭配；連接詞：順接、相反、因果、否則"
+     ],
+     "cue": {
+      "type": "panel",
+      "p": "sum"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "Neither Tom nor I ___ good at math.",
+    "opts": [
+     "am",
+     "is",
+     "are"
+    ],
+    "ans": 0,
+    "t": "pair",
+    "sayQ": [
+     [
+      "zh",
+      "小問題："
+     ],
+     [
+      "en",
+      "Neither Tom nor I, blank, good at math."
+     ],
+     [
+      "zh",
+      "空格要填哪一個？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "neither nor 用就近原則，離動詞最近的主詞是 I，所以用 am。"
+     ]
+    ]
+   }
+  }
+ ],
+ "demos": [
+  {
+   "src": "110 年會考",
+   "q": "Beverly eats lots of snacks ___ meals. That’s why she is often too full to eat anything at mealtimes.",
+   "ans": "between",
+   "steps": [
+    {
+     "t": "空格後面是名詞 <b>meals</b> → 要填介系詞，四個選項都是介系詞，要看意思。",
+     "hl": [
+      "meals"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，空格後面是名詞 meals，要填介系詞。四個選項都是介系詞，所以要看意思。"
+      ]
+     ]
+    },
+    {
+     "t": "線索：正餐時間「吃不下」（too <b>full</b> to eat anything at mealtimes）→ 零食不是在用餐時吃的。",
+     "hl": [
+      "full"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，後面說她在正餐時間太飽、吃不下，可見零食不是吃飯時吃的，during 刪掉。"
+      ]
+     ]
+    },
+    {
+     "t": "在「兩餐之間」吃零食 → <b>between</b> meals。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "她是在兩餐之間吃零食，答案是 between。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "110 年會考",
+   "q": "Jimmy would not get up for breakfast, ___ his dad had already tried to pull him from his bed several times.",
+   "ans": "although",
+   "steps": [
+    {
+     "t": "空格後面是一個完整的句子（his dad had tried …）→ 要填連接詞。",
+     "hl": [
+      "dad"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，空格後面是一個完整的句子，要填連接詞。"
+      ]
+     ]
+    },
+    {
+     "t": "前句：Jimmy <b>不起床</b>；後句：爸爸已經試了好幾次拉他起來 → 前後相反。",
+     "hl": [
+      "several"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，看兩句的關係。Jimmy 不肯起床，可是爸爸已經拉了好幾次，前後意思相反。"
+      ]
+     ]
+    },
+    {
+     "t": "「雖然爸爸試了好幾次，他還是不起來」→ <b>although</b>。because、if、until 都不合意思。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "雖然爸爸試了好幾次，他還是不起來，答案是 although。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "107 年會考",
+   "q": "I’ve wanted to read The Diary of a Young Girl for months, ___ today I finally borrowed the book from the library.",
+   "ans": "and",
+   "steps": [
+    {
+     "t": "空格前後都是完整的句子 → 連接詞。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，空格前後都是完整的句子，要填連接詞。"
+      ]
+     ]
+    },
+    {
+     "t": "「想讀好幾個月」→「今天終於借到」：順著說下去，沒有相反，也不是因果。",
+     "hl": [
+      "finally"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，想讀好幾個月，今天終於借到，是順著說下去的兩件事。"
+      ]
+     ]
+    },
+    {
+     "t": "順接 → <b>and</b>。since、until 不能這樣接；so 會變成「因為想讀所以今天借到」，不自然。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "順著說兩件事，用 and。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "112 年會考（大陸考場）",
+   "q": "The movie star is ___ what he does because he is closely watched by many reporters.",
+   "ans": "careful about",
+   "steps": [
+    {
+     "t": "四個選項都是「形容詞 + 介系詞」的固定搭配，要看意思選。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，四個選項都是形容詞加介系詞的固定搭配，要看意思。"
+      ]
+     ]
+    },
+    {
+     "t": "原因：他被很多記者「緊盯著」（closely <b>watched</b> by many reporters）。",
+     "hl": [
+      "watched"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，找原因。因為他被很多記者緊盯著。"
+      ]
+     ]
+    },
+    {
+     "t": "所以他對自己做的事很「小心」→ be <b>careful about</b>。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "所以他對自己做的每件事都很小心，答案是 careful about。"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "extraEn": []
+}

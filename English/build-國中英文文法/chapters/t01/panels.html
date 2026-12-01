@@ -1,0 +1,83 @@
+<style>
+#kdqOpts { grid-template-columns: repeat(3, 1fr); }
+#kdqOpts .opt, #elqOpts .opt { font-size: 17px; }
+#clqOpts { grid-template-columns: 1fr 1fr; }
+#clqOpts .opt { font-size: 17px; }
+#elqOpts { grid-template-columns: 1fr 1fr; }
+#kdSel .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvKind, #cvClue, #cvElim { aspect-ratio: 1 / 1; } #kdqOpts, #clqOpts, #elqOpts { grid-template-columns: 1fr; } }
+</style>
+<div class="panel" id="tab-kind">
+  <div class="card">
+    <h3>👀 先別讀題目：只看四個選項，這題考什麼？</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">選項</span><div class="chips en" id="kdSel"></div></div>
+    <canvas id="cvKind" class="cv"></canvas>
+    <div class="rule-note" id="kdOut"></div>
+    <div class="hint">💡 四個選項詞性相同、意思不同 → 字彙題；同一個字的不同形式（listen、listened、listening）或四個連接詞、代名詞 → 文法題；選項是片語（proud of、worried about）→ 搭配題。</div>
+  </div>
+  <div class="card" id="kdqCard">
+    <h3><span id="kdqTitle">👀 挑戰</span><span class="score" id="kdqScore"></span></h3>
+    <div class="q" id="kdqQ"></div>
+    <div class="opt-grid" id="kdqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="kdqNextBtn" onclick="QZ.kdq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="kdqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 為什麼先看選項？</b>
+    <div>① <span class="hl">知道考什麼，才知道要找什麼線索</span>：字彙題找意思的線索，文法題找時間和結構。</div>
+    <div>② <span class="hlt">會考單題大約 20 題，第 1 題常是看圖題</span>，先看圖再看選項。</div>
+    <div>③ <span class="hlg">每題不要超過 1 分鐘</span>，把時間留給後面的題組。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-clue">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel en" id="clSel" onchange="T01.clPick(this.value)"></select></div>
+    <canvas id="cvClue" class="cv"></canvas>
+    <div class="rule-note" id="clNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T01.clReplay()">🔁 從頭播</button>
+      <button class="btn green" id="clStepBtn" onclick="T01.clStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 線索常常在：① 下一句（解釋或舉例）；② but、so、because 這些連接詞的另一邊；③ 時間詞（since、now、Listen!、last night）。</div>
+  </div>
+  <div class="card" id="clqCard">
+    <h3><span id="clqTitle">🔎 挑戰</span><span class="score" id="clqScore"></span></h3>
+    <div class="q" id="clqQ"></div>
+    <div class="opt-grid" id="clqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="clqNextBtn" onclick="QZ.clq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="clqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 線索在哪裡？</b>
+    <div>① <span class="hl">下一句在解釋：The beach is very ___. Every summer at least one kid dies there.</span></div>
+    <div>② <span class="hlt">but 前後意思相反：I was very ___. But now, it’s easier for me to talk to people.</span></div>
+    <div>③ <span class="hlg">時間詞決定時態：since → 現在完成式；now → 現在進行式</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-elim">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel en" id="elSel" onchange="T01.elPick(this.value)"></select></div>
+    <canvas id="cvElim" class="cv"></canvas>
+    <div class="rule-note" id="elNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T01.elReplay()">🔁 從頭播</button>
+      <button class="btn green" id="elStepBtn" onclick="T01.elStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 刪選項的四種理由：意思和線索不合、文法形式不對、時間不合、搭配用法不對。刪到剩一個，再代回去讀一遍。</div>
+  </div>
+  <div class="card" id="elqCard">
+    <h3><span id="elqTitle">✂️ 挑戰</span><span class="score" id="elqScore"></span></h3>
+    <div class="q" id="elqQ"></div>
+    <div class="opt-grid" id="elqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="elqNextBtn" onclick="QZ.elq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="elqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 刪去法</b>
+    <div>① <span class="hl">不確定答案時，先刪最確定是錯的</span>，選對的機率就提高了。</div>
+    <div>② <span class="hlt">文法題可以直接用規則刪：It takes ＋ 時間 ＋ to V、enjoy ＋ V-ing</span>。</div>
+    <div>③ <span class="hlg">最後一定要把答案代回句子讀一遍</span>，確認意思通順。</div>
+  </div>
+</div>

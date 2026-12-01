@@ -1,0 +1,1214 @@
+{
+ "finish": [
+  [
+   "zh",
+   "恭喜你學完聽力！可以到「辨識句意」、「基本問答」、「言談理解」多聽幾題，或到「會考聽力演練」做一整個部分。"
+  ]
+ ],
+ "lesson": [
+  {
+   "title": "開場：會考聽力的三個部分",
+   "scene": {
+    "type": "panel",
+    "p": "map"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "歡迎來到題型課第六章：聽力。會考聽力有二十一題，分成三個部分，每題都是三選一，而且每題播兩次。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "第一部分辨識句意，聽一句話選圖；第二部分基本問答，聽一句話選回應；第三部分言談理解，聽一段對話或短文，回答最後的問題。"
+      ]
+     ],
+     "board": [
+      "F",
+      "辨識句意 1–3 ／ 基本問答 4–10 ／ 言談理解 11–21"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "這一章用的都是一零七、一零八、一一零年的會考原題。語音照原文重新錄製，男生的句子用男聲。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "會考聽力第三部分「言談理解」，問題（Question）什麼時候播？",
+    "opts": [
+     "對話開始之前",
+     "對話播完之後",
+     "題本上就印好了"
+    ],
+    "ans": 1,
+    "t": "detail",
+    "sayQ": [
+     [
+      "zh",
+      "小問題：會考聽力第三部分，問題什麼時候播？"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "問題在對話最後才播，題本只印選項，所以播放前要先看選項。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "辨識句意：先看圖找不同",
+   "scene": {
+    "type": "pc",
+    "id": "107-1"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "第一部分，一零七年第一題。三張圖都是狗和飛盤，先找不同：A 飛盤還在空中，B 咬在嘴裡在跑，C 咬在嘴裡但坐著。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "聽句子："
+      ],
+      [
+       "en",
+       "A dog is running with a frisbee in its mouth."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "兩個關鍵：running 在跑、in its mouth 咬在嘴裡。兩個條件都對的只有 B。"
+      ]
+     ],
+     "board": [
+      "F",
+      "先看圖找不同 → 聽關鍵字 → 條件全對"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "🔊 聽句子，哪一張圖符合？（108 年會考第 1 題）",
+    "opts": [
+     "兩人一起躲在外套底下",
+     "兩人撐傘，而且出太陽",
+     "兩人穿著雨衣"
+    ],
+    "ans": 0,
+    "t": "pic",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一零八年第一題。三張圖：A 兩個人躲在外套底下，B 撐傘，C 穿雨衣。聽句子："
+     ],
+     [
+      "en",
+      "♂ The boy and the girl are hiding from the rain under a coat."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "under a coat，在外套底下，所以是 A。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "辨識句意：每個條件都要對",
+   "scene": {
+    "type": "pc",
+    "id": "110-3"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "一一零年第三題，三張圖都是男生在跳，差別在鞋子：A 兩腳都沒穿鞋，B 一隻有鞋、一隻沒有，C 兩隻都穿著。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "聽句子："
+      ],
+      [
+       "en",
+       "The boy is hopping on one foot, because he isn’t wearing a shoe on the other foot."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "hopping on one foot 是單腳跳，因為另一隻腳沒穿鞋，所以一隻有、一隻沒有，是 B。"
+      ]
+     ],
+     "board": [
+      "F",
+      "hop on one foot ＝ 單腳跳"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "🔊 聽句子，哪一張圖符合？（108 年會考第 2 題）",
+    "opts": [
+     "小無尾熊抱在媽媽肚子前面",
+     "小無尾熊趴在媽媽背上",
+     "小無尾熊掛在媽媽下面"
+    ],
+    "ans": 1,
+    "t": "pic",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一零八年第二題。A 小無尾熊在媽媽肚子前面，B 在媽媽背上，C 掛在媽媽下面。聽句子："
+     ],
+     [
+      "en",
+      "A baby koala is riding on its mother’s back."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "on its mother’s back，在媽媽的背上，答案是 B。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "基本問答：先聽第一個字",
+   "scene": {
+    "type": "ba",
+    "id": "107-6"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "第二部分基本問答，只播一句話，題本只印三個回應。先聽第一個字，就知道要回答什麼。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "一零七年第六題："
+      ],
+      [
+       "en",
+       "♂ Excuse me, do you know where the nearest supermarket is?"
+      ]
+     ],
+     "board": [
+      "F",
+      "where → 回答地點"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "問最近的超市在哪裡，要回答地點：這條街走下去就有一家。說自己常去哪一家、或新店下週才開，都沒回答問題。"
+      ]
+     ],
+     "cue": {
+      "type": "panel",
+      "p": "ba"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "🔊 聽一句話，選出最適合的回應。（108 年會考第 9 題）",
+    "opts": [
+     "I think it is quite convenient.",
+     "It’s just right across the park there.",
+     "It might take ten to fifteen minutes."
+    ],
+    "ans": 1,
+    "t": "resp",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一零八年第九題。"
+     ],
+     [
+      "en",
+      "Excuse me. How do I get to St. Paul’s Church?"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "問怎麼去，要指路：就在公園對面。說要花多久的是陷阱。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Yes/No 問句：不一定答 Yes 或 No",
+   "scene": {
+    "type": "ba",
+    "id": "110-10"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "Yes/No 問句，回答不一定是 Yes 或 No。一一零年第十題："
+      ],
+      [
+       "en",
+       "Did you enjoy the show last night?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "Not so much，不太喜歡，就是最自然的回答。"
+      ]
+     ],
+     "board": [
+      "F",
+      "Yes/No 問句 → Maybe not.／Not so much."
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "選項 A 說 Yes, I will，時態不對：問的是昨晚，不能用 will 回答。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "🔊 聽一句話，選出最適合的回應。（110 年會考第 4 題）",
+    "opts": [
+     "Hurry up.",
+     "Maybe not.",
+     "I agree with you."
+    ],
+    "ans": 1,
+    "t": "resp",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一零年第四題。"
+     ],
+     [
+      "en",
+      "Is Lily coming with us to the party tonight?"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "問 Lily 會不會來，回答大概不會：Maybe not。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "請求、提議、抱怨",
+   "scene": {
+    "type": "ba",
+    "id": "110-5"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "另一種是請求、提議或抱怨。一一零年第五題："
+      ],
+      [
+       "en",
+       "♂ Excuse me, I ordered a medium coffee, not a large one."
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "客人說：我點的是中杯，不是大杯。這是抱怨，最好的回應是道歉，並且幫他換。"
+      ]
+     ],
+     "board": [
+      "F",
+      "抱怨 → 道歉＋解決"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "一零七年第十題：Can I borrow you for a second? borrow you 不是借東西，是「耽誤你一下」。可以答應，也可以說 Sorry, I’m a little busy now。"
+      ]
+     ],
+     "cue": {
+      "type": "ba",
+      "id": "107-10"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "🔊 聽一句話，選出最適合的回應。（108 年會考第 8 題）",
+    "opts": [
+     "Thanks. You are very kind.",
+     "Really? I bought it yesterday.",
+     "Good idea. Just leave the bag there."
+    ],
+    "ans": 0,
+    "t": "resp",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一零八年第八題。"
+     ],
+     [
+      "en",
+      "♂ Let me help you with the bag."
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "對方要幫你提袋子，最自然的回應是道謝。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "言談理解：先看選項猜題目",
+   "scene": {
+    "type": "lt",
+    "id": "107-11"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "第三部分言談理解，問題在最後才播。所以播放前先看選項：一零七年第十一題的選項是警察、店員、秘書，都是職業，就知道會問「某人是誰」。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "en",
+       "♂ Excuse me."
+      ],
+      [
+       "en",
+       "How may I help you?"
+      ],
+      [
+       "en",
+       "♂ Um, yeah, I’m looking for a pair of pants."
+      ],
+      [
+       "en",
+       "What kind of pants? Jeans?"
+      ],
+      [
+       "en",
+       "♂ No, um, something I can wear to work."
+      ],
+      [
+       "en",
+       "Let me see. How about this pair?"
+      ],
+      [
+       "en",
+       "♂ Hmm, these look nice."
+      ],
+      [
+       "en",
+       "Why don’t you try them on?"
+      ],
+      [
+       "en",
+       "Question: Who is the woman?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "女生問需要幫忙嗎、拿褲子給他、請他試穿，所以她是店員。"
+      ]
+     ],
+     "board": [
+      "F",
+      "先看選項 → 猜會問什麼"
+     ],
+     "cue": {
+      "type": "panel",
+      "p": "lt"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "🔊 聽對話回答。（108 年會考第 13 題）",
+    "opts": [
+     "A cook.",
+     "A salesman.",
+     "A waiter."
+    ],
+    "ans": 2,
+    "t": "who",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一零八年第十三題。選項是廚師、推銷員、服務生。"
+     ],
+     [
+      "en",
+      "♂ Is everything all right?"
+     ],
+     [
+      "en",
+      "Yeah, the food was very good."
+     ],
+     [
+      "en",
+      "♂ Would you like some dessert?"
+     ],
+     [
+      "en",
+      "Yes. Can I see the menu?"
+     ],
+     [
+      "en",
+      "♂ Sure. Let me clean the table for you, and then I’ll bring you the menu."
+     ],
+     [
+      "en",
+      "Thanks. And, um, could you also bring me some water?"
+     ],
+     [
+      "en",
+      "♂ Of course. I’ll be back in a second."
+     ],
+     [
+      "en",
+      "Question: Who is the man?"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "問要不要甜點、清桌子、拿菜單，他是餐廳的服務生。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "細節：誰想要？最後決定什麼？",
+   "scene": {
+    "type": "lt",
+    "id": "108-12"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "細節題常考數字、日期、時間。一零八年第十二題，選項是二月十三、十四、十五日。"
+      ]
+     ],
+     "board": [
+      "F",
+      "細節：誰想要？最後決定？"
+     ]
+    },
+    {
+     "say": [
+      [
+       "en",
+       "♂ When will we hold the party next week?"
+      ],
+      [
+       "en",
+       "Lucy wants it to be on February 13th or 14th. But don’t you think it’s easier for everyone to come on Saturday?"
+      ],
+      [
+       "en",
+       "♂ Then the party should be on February 15th?"
+      ],
+      [
+       "en",
+       "I think so. I’ll ask Lucy first if the date is OK."
+      ],
+      [
+       "en",
+       "Question: When does the woman want to have the party?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "十三、十四號是 Lucy 想要的；女生覺得星期六大家比較好來，也就是十五號。問題問的是女生，所以答案是十五號。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "🔊 聽對話回答。（110 年會考第 17 題）",
+    "opts": [
+     "Tomorrow.",
+     "Today.",
+     "After the man calls her."
+    ],
+    "ans": 2,
+    "t": "detail",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一零年第十七題。選項是明天、今天、等男生打電話之後。"
+     ],
+     [
+      "en",
+      "♂ Hi, what can I do for you?"
+     ],
+     [
+      "en",
+      "My dress is too big. Could you make it one size smaller?"
+     ],
+     [
+      "en",
+      "♂ No problem."
+     ],
+     [
+      "en",
+      "And there’s also a hole on the back. Could you fix it, too?"
+     ],
+     [
+      "en",
+      "♂ I see. When do you need it?"
+     ],
+     [
+      "en",
+      "Is tomorrow possible?"
+     ],
+     [
+      "en",
+      "♂ Hmm, I’m not sure. I have too much work today. I’ll call you when it’s done. Could you leave your phone number here?"
+     ],
+     [
+      "en",
+      "Sure."
+     ],
+     [
+      "en",
+      "Question: When will the woman pick up her dress?"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "她問明天可以嗎，裁縫說不確定，做好會打電話，所以要等他打電話。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "陷阱：先說的不一定是答案",
+   "scene": {
+    "type": "lt",
+    "id": "107-15"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "一零七年第十五題，選項是湯麵、披薩、牛排。注意，三樣在對話裡都會聽到！"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "en",
+       "♂ Should I make some steak for dinner?"
+      ],
+      [
+       "en",
+       "Well, maybe. Or, how about some pizza?"
+      ],
+      [
+       "en",
+       "♂ Again? What do you want, then?"
+      ],
+      [
+       "en",
+       "Well, it’s quite cold today, and I want something that can keep me warm."
+      ],
+      [
+       "en",
+       "♂ Like noodle soup?"
+      ],
+      [
+       "en",
+       "Ooh, now you’ve read my mind."
+      ],
+      [
+       "en",
+       "Question: What does the woman want for dinner?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "牛排只得到 maybe，披薩被嫌 again，最後男生說湯麵，女生說 now you’ve read my mind，你懂我。先聽到的常常會被推翻，要聽最後的決定。"
+      ]
+     ],
+     "board": [
+      "W",
+      "選項都會聽到 → 聽最後的決定"
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "🔊 聽對話回答。（110 年會考第 14 題）",
+    "opts": [
+     "In Japan.",
+     "At Grandpa’s house.",
+     "At a pet hotel."
+    ],
+    "ans": 2,
+    "t": "detail",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一一零年第十四題。選項是日本、爺爺家、寵物旅館。"
+     ],
+     [
+      "en",
+      "I can’t wait for our trip to Japan next week."
+     ],
+     [
+      "en",
+      "♂ Yeah, I’m also excited about it. But how about Rocky? Is he going with us?"
+     ],
+     [
+      "en",
+      "Well, it’s not easy to travel with a dog, so I think Rocky can go stay with Grandpa."
+     ],
+     [
+      "en",
+      "♂ But Grandpa always says Rocky is a lot of trouble."
+     ],
+     [
+      "en",
+      "Then what can we do?"
+     ],
+     [
+      "en",
+      "♂ How about taking Rocky to the new pet hotel near our home? He’ll be taken good care of there."
+     ],
+     [
+      "en",
+      "Hmm, I think Rocky will be happy there."
+     ],
+     [
+      "en",
+      "Question: Where will Rocky be next week?"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "先說去爺爺家，但爺爺嫌麻煩，最後決定送去寵物旅館。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "推論：言外之意",
+   "scene": {
+    "type": "lt",
+    "id": "108-18"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "推論題常考一句話的言外之意。一零八年第十八題："
+      ],
+      [
+       "en",
+       "♂ Hey, have you bought a ticket to AJ’s music show?"
+      ],
+      [
+       "en",
+       "Oh, no, I forgot. I’ve been busy preparing for my tests this week."
+      ],
+      [
+       "en",
+       "♂ Well, they are going to stop selling the tickets in 10 minutes."
+      ],
+      [
+       "en",
+       "Oh, I’ll check online now."
+      ],
+      [
+       "en",
+       "♂ You can try, but there may not be any left. Honestly, I think you’ve already missed the boat."
+      ],
+      [
+       "en",
+       "Question: When the man tells the woman, “You’ve already missed the boat,” what does he mean?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "missed the boat 字面上是錯過船，但這裡在說票快賣完了，意思是錯過機會。"
+      ]
+     ],
+     "board": [
+      "F",
+      "missed the boat ＝ 錯過機會"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "一一零年第十八題也一樣：They just didn’t speak to me。畫不會說話，意思是看不懂、沒有感覺。"
+      ]
+     ],
+     "cue": {
+      "type": "lt",
+      "id": "110-18"
+     }
+    }
+   ],
+   "quiz": {
+    "q": "🔊 聽對話回答。（108 年會考第 20 題）",
+    "opts": [
+     "Sleeping through the day.",
+     "Seeing the woman at breakfast.",
+     "Driving his mom to the train station."
+    ],
+    "ans": 0,
+    "t": "infer",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一零八年第二十題。"
+     ],
+     [
+      "en",
+      "Wow, you’re up. I didn’t think I would see you at breakfast. I thought you were going to sleep through the day."
+     ],
+     [
+      "en",
+      "♂ That was the plan, but my mom called and asked me to drive her to the train station."
+     ],
+     [
+      "en",
+      "Question: When the man said, “That was the plan,” what plan does he mean?"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "女生以為他會睡一整天，他說那本來是計畫，所以 the plan 就是睡一整天。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "推論：接下來會做什麼？",
+   "scene": {
+    "type": "lt",
+    "id": "107-21"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "另一種推論題問：接下來會做什麼？一零七年第二十一題："
+      ],
+      [
+       "en",
+       "Gary, you’ve been sitting at the desk for hours. This is not like you."
+      ],
+      [
+       "en",
+       "♂ I’m trying to tell Grandma how we spent Christmas this year, but it’s really hard to do it in Chinese."
+      ],
+      [
+       "en",
+       "Don’t you know she can read English now? She’s been taking classes."
+      ],
+      [
+       "en",
+       "♂ Why didn’t you tell me earlier? It took me ages to put down only two sentences."
+      ],
+      [
+       "en",
+       "Question: What will the boy do next?"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "用中文寫信給奶奶很難，媽媽說奶奶現在看得懂英文，所以他接下來會改用英文寫。"
+      ]
+     ],
+     "board": [
+      "F",
+      "接下來做什麼 → 找「困難」和「解決辦法」"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "這種題目，答案常常是對話裡「問題被解決」的那個辦法。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "🔊 聽對話回答。（107 年會考第 18 題）",
+    "opts": [
+     "Change to a faster train.",
+     "Get off at the next stop.",
+     "Stay on the train."
+    ],
+    "ans": 2,
+    "t": "infer",
+    "sayQ": [
+     [
+      "zh",
+      "小問題，一零七年第十八題。選項是換快車、下一站下車、繼續坐。"
+     ],
+     [
+      "en",
+      "Your ticket, please."
+     ],
+     [
+      "en",
+      "♂ Here you go."
+     ],
+     [
+      "en",
+      "Oh, sir, I’m afraid you took the wrong train. This is not RJ306."
+     ],
+     [
+      "en",
+      "♂ What? But the guy at the station said it’s going to Vienna."
+     ],
+     [
+      "en",
+      "Well, it is, but this is a slower train. It’ll arrive 20 minutes later than RJ306."
+     ],
+     [
+      "en",
+      "♂ Will it stop at the West Station, too?"
+     ],
+     [
+      "en",
+      "Yes."
+     ],
+     [
+      "en",
+      "♂ Well, I guess it’s OK then."
+     ],
+     [
+      "en",
+      "Question: What will the man do?"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "這班比較慢，但一樣會停 West Station，他說那就沒關係，所以會繼續坐。"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "總整理：會考聽力",
+   "scene": {
+    "type": "panel",
+    "p": "sum"
+   },
+   "lines": [
+    {
+     "say": [
+      [
+       "zh",
+       "整理一下。辨識句意：先看三張圖哪裡不同，條件要全部都對。"
+      ]
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "基本問答：先聽第一個字，刪掉答非所問的。言談理解：先看選項猜題目，聽轉折和最後的決定。"
+      ]
+     ],
+     "board": [
+      "F",
+      "先看選項 → 抓關鍵字 → 聽最後的決定"
+     ]
+    },
+    {
+     "say": [
+      [
+       "zh",
+       "恭喜你學完聽力！到「會考聽力演練」，用一零七、一零八、一一零年的原題練習吧。"
+      ]
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "🔊 聽一句話，選出最適合的回應。（110 年會考第 9 題）",
+    "opts": [
+     "I’ll be at home.",
+     "Of course you can.",
+     "At about six o’clock."
+    ],
+    "ans": 0,
+    "t": "resp",
+    "sayQ": [
+     [
+      "zh",
+      "最後一題，一一零年第九題。"
+     ],
+     [
+      "en",
+      "♂ Where can I find you this evening?"
+     ]
+    ],
+    "why": [
+     [
+      "zh",
+      "Where 問地點，回答：我會在家。"
+     ]
+    ]
+   }
+  }
+ ],
+ "demos": [
+  {
+   "src": "110 年會考第 5 題",
+   "q": "🔊 Excuse me, I ordered a medium coffee, not a large one.　(A) Sorry. I’ll change it for you.　(B) Sorry. We don’t have any tea left.　(C) Sorry. You’re drinking too much.　A: ___",
+   "ans": "Sorry. I’ll change it for you.",
+   "steps": [
+    {
+     "t": "聽句型：<b>I ordered a medium coffee, not a large one</b> → 拿錯了，是抱怨。",
+     "hl": [
+      "not a large one"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，聽句型：我點的是中杯，不是大杯，客人在抱怨拿錯了。"
+      ]
+     ]
+    },
+    {
+     "t": "刪答非所問：(B) 他點的是咖啡，不是 <b>tea</b> ✗；(C) <b>drinking too much</b> 不禮貌也沒解決 ✗",
+     "hl": [
+      "tea",
+      "drinking too much"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，刪掉答非所問的：他點的是咖啡不是茶；說他喝太多既不禮貌，也沒解決問題。"
+      ]
+     ]
+    },
+    {
+     "t": "道歉＋解決 → <b>Sorry. I’ll change it for you.</b>",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "抱怨要道歉並解決，答案是 A。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "107 年會考第 13 題",
+   "q": "🔊 … I didn’t know spaghetti could be made sweet. / What? I put salt in. A lot, in fact. / … Let me try it. Oh no, it’s sweet.　Question: What mistake did the man make?　A: ___",
+   "ans": "He used sugar in cooking the spaghetti.",
+   "steps": [
+    {
+     "t": "先看選項：煮太久、鹽太多、用了糖 → 會問「哪裡出錯」。",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "第一步，先看選項：煮太久、放太多鹽、用了糖，題目一定是問哪裡出錯。"
+      ]
+     ]
+    },
+    {
+     "t": "關鍵句：<b>made sweet</b>、<b>I put salt in</b>、<b>it’s sweet</b>。",
+     "hl": [
+      "made sweet",
+      "I put salt in",
+      "it’s sweet"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，抓關鍵句：他以為放的是鹽，結果吃起來是甜的。"
+      ]
+     ]
+    },
+    {
+     "t": "以為是鹽，其實是糖 → <b>He used sugar in cooking the spaghetti.</b>",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "他把糖當成鹽了，答案是 C。說鹽太多的選項，是用聽到的字設的陷阱。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "108 年會考第 18 題",
+   "q": "🔊 … they are going to stop selling the tickets in 10 minutes. / … there may not be any left. Honestly, I think you’ve already missed the boat.　Question: What does he mean?　A: ___",
+   "ans": "She lost the chance to get a ticket.",
+   "steps": [
+    {
+     "t": "問的是一句話的意思：<b>missed the boat</b>。",
+     "hl": [
+      "missed the boat"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，題目問的是 missed the boat 這句話的意思。"
+      ]
+     ]
+    },
+    {
+     "t": "前後文：<b>stop selling the tickets in 10 minutes</b>、<b>may not be any left</b>。",
+     "hl": [
+      "stop selling the tickets in 10 minutes",
+      "may not be any left"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，看前後文：再十分鐘就停止售票，可能已經沒票了。"
+      ]
+     ]
+    },
+    {
+     "t": "不是真的船 → <b>She lost the chance to get a ticket.</b>",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "這裡沒有船，意思是錯過買票的機會，答案是 C。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "src": "110 年會考第 20 題",
+   "q": "🔊 First, you push the lid, and it will come up a little. / … Then turn it to the right and pull it up. / … Try turning it to the left.　Question: What is the way to open the bottle?　A: ___",
+   "ans": "Push, turn and pull the lid.",
+   "steps": [
+    {
+     "t": "選項是同樣三個動作、不同順序 → 要聽 <b>First</b>、<b>Then</b>。",
+     "hl": [
+      "First",
+      "Then"
+     ],
+     "say": [
+      [
+       "zh",
+       "第一步，三個選項都是壓、轉、拉，只是順序不同，所以要聽 First 和 Then。"
+      ]
+     ]
+    },
+    {
+     "t": "<b>push the lid</b> → <b>turn it</b>（往左才對）→ <b>pull it up</b>。",
+     "hl": [
+      "push the lid",
+      "turn it",
+      "pull it up"
+     ],
+     "say": [
+      [
+       "zh",
+       "第二步，先壓，再轉，最後拉起來。往右轉打不開，改往左轉就開了，但順序不變。"
+      ]
+     ]
+    },
+    {
+     "t": "壓、轉、拉 → <b>Push, turn and pull the lid.</b>",
+     "hl": [],
+     "say": [
+      [
+       "zh",
+       "答案是 A：壓、轉、拉。"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "extraEn": []
+}

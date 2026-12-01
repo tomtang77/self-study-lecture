@@ -1,0 +1,84 @@
+<style>
+#dcqOpts .opt, #ctqOpts .opt, #mpqOpts .opt { font-size: 16px; text-align: left; }
+#dcqOpts, #ctqOpts, #mpqOpts { grid-template-columns: 1fr 1fr; }
+#dcqQ .passage { margin: 6px 0 10px; }
+@media (max-width: 640px) { #cvDoc, #cvChart, #cvMap { aspect-ratio: 1 / 1; } #dcqOpts, #ctqOpts, #mpqOpts { grid-template-columns: 1fr; } }
+</style>
+
+<div class="panel" id="tab-doc">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel" id="dcSel" onchange="T05.dcPick(this.value)"></select></div>
+    <canvas id="cvDoc" class="cv"></canvas>
+    <div class="rule-note" id="dcNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T05.dcReplay()">🔁 從頭播</button>
+      <button class="btn green" id="dcStepBtn" onclick="T05.dcStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 菜單、課表、廣告不用從頭讀到尾。先看題目、圈出條件（哪幾樣、哪一天、幾點），再回到表格找那一列，最後計算或一個一個刪。</div>
+  </div>
+  <div class="card" id="dcqCard">
+    <h3><span id="dcqTitle">🧾 挑戰</span><span class="score" id="dcqScore"></span></h3>
+    <div class="q" id="dcqQ"></div>
+    <div class="opt-grid" id="dcqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="dcqNextBtn" onclick="QZ.dcq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="dcqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 生活文本三步驟</b>
+    <div>① <span class="hl">圈條件</span>：with cheese、without ice、during Joy Time、on Friday，每一個都要對上。</div>
+    <div>② <span class="hlt">找那一列</span>：課表是一欄一欄（一天一天）看；時刻表要「全部都買到」就看最晚的時間。</div>
+    <div>③ <span class="hlg">小字最重要</span>：EXCEPT、only、not allowed、星號（*）常常就是答案。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-chart">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">圖表</span><select class="sel" id="ctSel" onchange="T05.ctPick(this.value)"></select></div>
+    <canvas id="cvChart" class="cv"></canvas>
+    <div class="rule-note" id="ctNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T05.ctReplay()">🔁 從頭播</button>
+      <button class="btn green" id="ctStepBtn" onclick="T05.ctStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 看圖表先看三樣：標題（這張圖在說什麼）、圖例（顏色、圖示代表什麼）、座標軸（橫的、直的各是什麼）。看懂了再比高低、看升降。</div>
+  </div>
+  <div class="card" id="ctqCard">
+    <h3><span id="ctqTitle">📊 挑戰</span><span class="score" id="ctqScore"></span></h3>
+    <div class="q" id="ctqQ"></div>
+    <div class="opt-grid" id="ctqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="ctqNextBtn" onclick="QZ.ctq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="ctqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 三種常見圖表</b>
+    <div>① <span class="hl">長條圖</span>：比高低；兩個年份就一國一國看「變多還是變少、差多少」。</div>
+    <div>② <span class="hlt">折線圖</span>：看上升（going up）、最高點（the highest）、下降（going down）。</div>
+    <div>③ <span class="hlg">資訊圖表</span>：先看一個圖示代表多少（🥄 = 4 g），再數、再換算。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-map">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">地圖</span><select class="sel" id="mpSel" onchange="T05.mpPick(this.value)"></select></div>
+    <canvas id="cvMap" class="cv"></canvas>
+    <div class="rule-note" id="mpNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T05.mpReplay()">🔁 從頭播</button>
+      <button class="btn green" id="mpStepBtn" onclick="T05.mpStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 地圖題先找「起點」和「終點」，再看中間的路：分區圖看在第幾區，街道圖看街名和站牌，路線圖看兩點之間有沒有線、要不要轉車。</div>
+  </div>
+  <div class="card" id="mpqCard">
+    <h3><span id="mpqTitle">🗺️ 挑戰</span><span class="score" id="mpqScore"></span></h3>
+    <div class="q" id="mpqQ"></div>
+    <div class="opt-grid" id="mpqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="mpqNextBtn" onclick="QZ.mpq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="mpqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 地圖題的看法</b>
+    <div>① <span class="hl">分區圖</span>：中間是 Zone 1，越外面數字越大；票要買到「最外面那一區」。</div>
+    <div>② <span class="hlt">街道圖</span>：next to 是緊鄰、on the same block 是同一個街區；封路的街不能進去。</div>
+    <div>③ <span class="hlg">路線圖</span>：有線直接相連就不用轉車（without changing buses）；沒有線就找中間的轉車站。</div>
+  </div>
+</div>

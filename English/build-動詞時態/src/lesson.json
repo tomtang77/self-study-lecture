@@ -1,0 +1,219 @@
+{
+"voices": { "zh": "zh-TW-HsiaoChenNeural", "en": "en-GB-SoniaNeural" },
+"phrases": {
+  "ok": [["zh", "答對了！"]],
+  "next": [["zh", "準備好了，就按「下一段」繼續。"]],
+  "wrong1": [["zh", "不對喔，再想一想。可以看看上面的重點整理。"]],
+  "wrong2a": [["zh", "沒關係，我們一起來看。"]],
+  "wrong2b": [["zh", "再選一次吧！"]],
+  "finish": [["zh", "恭喜你，六種時態全部學完了！接下來，可以到「會考演練」實際練習，把學到的用出來。"]]
+},
+"lesson": [
+{ "title": "開場：英文動詞會「報時」", "scene": { "type": "intro6" }, "lines": [
+  { "say": [["zh", "嗨，歡迎來到國中英文的動詞時態。這一課，我會帶你把國中要學的六種時態，一次整理清楚。"]] },
+  { "say": [["zh", "先想一想：中文說「我昨天看到他」、「我明天會看到他」，「看」這個字本身都沒有變。"]], "board": ["N", "中文：靠「昨天、明天」這些時間詞表示時間，動詞本身不變。"] },
+  { "say": [["zh", "英文不一樣，英文的動詞自己會「報時」。仔細聽同一個 see 的變化。"]], "board": ["N", "英文：動詞自己會「報時」，跟著時間改變形式。"] },
+  { "say": [["en", "I saw him yesterday."]], "board": ["E", "I <b>saw</b> him yesterday.", "我昨天看到他。（過去）"] },
+  { "say": [["en", "I will see him tomorrow."]], "board": ["E", "I <b>will see</b> him tomorrow.", "我明天會見到他。（未來）"] },
+  { "say": [["en", "I have seen this movie before."]], "board": ["E", "I <b>have seen</b> this movie before.", "這部電影我以前看過。（從過去連到現在）"] },
+  { "say": [["zh", "saw 說的是過去；will see 說的是未來；have seen 說的是從過去一直連到現在。動詞跟著時間改變形式，就叫做時態。"]], "board": ["F", "時態：動詞跟著「時間」改變形式"] },
+  { "say": [["zh", "時態也是會考文法最常考的重點，幾乎每年都會出現。這一課先認識動詞的五種形式，再把六種時態放到一條時間軸上，一種一種講，最後學會用三個問題判斷時態。"]], "board": ["N", "學習路線：動詞五種形式 → 六種時態 → 三問定時態"] }
+], "quiz": { "q": "「I have seen this movie before.」裡的 have seen，說的是什麼時間？",
+  "opts": ["只說過去的某一刻，跟現在沒關係", "從過去連到現在：到現在為止看過", "還沒發生的未來"], "ans": 1,
+  "sayQ": [["zh", "小問題："], ["en", "I have seen this movie before."], ["zh", "這句的 have seen，說的是什麼時間？"]],
+  "why": [["zh", "have seen 是現在完成式，把過去和現在連起來，意思是「到現在為止，我看過這部電影」。"]] } },
+
+{ "title": "動詞的五種形式：五套衣服", "scene": { "type": "forms", "verb": "take", "hl": null }, "lines": [
+  { "say": [["zh", "一個動詞有五種形式，就像五套衣服。不同的時態，要穿不同的那一套。我們用 take 來看。"]], "board": ["F", "原形 → 第三人稱單數 → 過去式 → 過去分詞 → 現在分詞"] },
+  { "say": [["zh", "第一套是原形。它跟在助動詞 do、does、did、will，情態助動詞 can，還有 to 的後面，例如 can swim、didn't go、will become。"]], "cue": { "type": "forms", "verb": "take", "hl": "b" }, "board": ["N", "原形：接在 do／does／did／will／can／to 後面"] },
+  { "say": [["zh", "第二套是第三人稱單數，用在現在簡單式。主詞是 he、she、it 或單數名詞的時候，動詞要加 s 或 es，例如 works、watches、studies。"]], "cue": { "type": "forms", "verb": "take", "hl": "s" }, "board": ["N", "第三人稱單數（V-s／V-es）：現在簡單式，主詞是 he／she／it 或單數名詞"] },
+  { "say": [["zh", "第三套是過去式，用在過去簡單式，例如 worked、lived、studied。"]], "cue": { "type": "forms", "verb": "take", "hl": "ed" }, "board": ["N", "過去式（V-ed）：過去簡單式"] },
+  { "say": [["zh", "第四套是過去分詞，有兩個用途：現在完成式的 have 加過去分詞，還有被動語態的 be 動詞加過去分詞。"]], "cue": { "type": "forms", "verb": "take", "hl": "pp" }, "board": ["N", "過去分詞（p.p.）：have + p.p.（現在完成式）、be + p.p.（被動語態）"] },
+  { "say": [["zh", "第五套是現在分詞，也就是 V-ing，用在進行式的 be 動詞加 V-ing。"]], "cue": { "type": "forms", "verb": "take", "hl": "ing" }, "board": ["N", "現在分詞（V-ing）：be + V-ing（進行式）"] },
+  { "say": [["zh", "規則動詞照規則變；不規則動詞，要把原形、過去式、過去分詞一組一組背起來。聽聽看："]], "cue": { "type": "forms", "verb": "see", "hl": null }, "board": ["W", "不規則動詞：原形 — 過去式 — 過去分詞，要成套背"] },
+  { "say": [["en", "see, saw, seen. take, took, taken. send, sent, sent."]], "board": ["E", "see – saw – seen｜take – took – taken｜send – sent – sent", "不規則動詞三態", "see, saw, seen. take, took, taken. send, sent, sent."] }
+], "quiz": { "q": "現在完成式的 have／has 後面，要接動詞的哪一種形式？",
+  "opts": ["原形", "過去式", "過去分詞", "現在分詞（V-ing）"], "ans": 2,
+  "sayQ": [["zh", "小問題：現在完成式的 have 或 has 後面，要接動詞的哪一種形式？"]],
+  "why": [["zh", "現在完成式是 have 或 has 加過去分詞，例如 have seen、has taken。"]] } },
+
+{ "title": "拼字規則：最容易錯的地方", "scene": { "type": "tf", "verb": "stop", "kind": "ed" }, "lines": [
+  { "say": [["zh", "動詞變化最容易錯在拼字。我們來看幾個最常錯的規則。"]] },
+  { "say": [["zh", "第一，什麼時候要重複字尾的子音？要同時符合兩個條件：最後一個音節是重音，而且結尾是一個母音加一個子音。stop 變 stopped，plan 變 planned。"]], "cue": { "type": "tf", "verb": "stop", "kind": "ed" }, "board": ["F", "重複字尾子音：重音在最後 ＋ 結尾是「一個母音＋一個子音」→ stop → stopped、plan → planned"] },
+  { "say": [["zh", "可是 visit 的重音在前面，所以直接加 ed，寫成 visited。"]], "cue": { "type": "tf", "verb": "visit", "kind": "ed" }, "board": ["W", "visit 重音在前（VI-sit）→ visited（<s>visitted</s> ✗）"] },
+  { "say": [["zh", "第二，字尾是 y 的時候，看 y 前面的字母。子音加 y，要把 y 改成 i，study 變 studied。"]], "cue": { "type": "tf", "verb": "study", "kind": "ed" }, "board": ["F", "子音 ＋ y → 改 y 為 i 再加 ed（study → studied）"] },
+  { "say": [["zh", "母音加 y，就直接加 ed，play 變 played，stay 變 stayed。"]], "cue": { "type": "tf", "verb": "play", "kind": "ed" }, "board": ["N", "母音 ＋ y → 直接加 ed（play → played、stay → stayed）"] },
+  { "say": [["zh", "第三，字尾是 ie 的動詞，加 ing 之前要先把 ie 改成 y。lie 變 lying，die 變 dying。"]], "cue": { "type": "tf", "verb": "lie", "kind": "ing" }, "board": ["F", "ie 結尾加 ing → 改 ie 為 y：lie → lying、die → dying"] },
+  { "say": [["zh", "還有，字尾是不發音的 e，加 ing 要先去掉 e，像 take 變 taking，write 變 writing。"]], "cue": { "type": "tf", "verb": "take", "kind": "ing" }, "board": ["N", "不發音的 e：去 e 加 ing（take → taking、write → writing）"] }
+], "quiz": { "q": "visit 的過去式怎麼拼？", "opts": ["visitted", "visited", "visitied", "visit"], "ans": 1, "en": true,
+  "sayQ": [["zh", "小問題：visit 的過去式要怎麼拼？"]],
+  "why": [["zh", "visit 的重音在前面，不符合重複字尾的條件，所以直接加 ed，寫成 visited。"]] } },
+
+{ "title": "六種時態：放在一條時間軸上", "scene": { "type": "six", "hl": "all" }, "lines": [
+  { "say": [["zh", "國中要學的時態一共六種。把它們放到同一條時間軸上，每一種在哪裡、長什麼樣子，一眼就看清楚。"]] },
+  { "say": [["zh", "現在簡單式，像一串點，從過去一路排到未來，說的是習慣和事實。動詞用原形，或第三人稱單數。"]], "cue": { "type": "six", "hl": "ps" }, "board": ["T", "ps"] },
+  { "say": [["zh", "過去簡單式，是過去的一個點，事情已經結束了。動詞用過去式。"]], "cue": { "type": "six", "hl": "past" }, "board": ["T", "past"] },
+  { "say": [["zh", "未來式，是現在之後的一個點，事情還沒發生。用 will 或 be going to，加原形動詞。"]], "cue": { "type": "six", "hl": "fut" }, "board": ["T", "fut"] },
+  { "say": [["zh", "現在進行式，是壓在「現在」上的一小段，說話的這一刻正在進行。用 am、is、are 加 V-ing。"]], "cue": { "type": "six", "hl": "pp" }, "board": ["T", "pp"] },
+  { "say": [["zh", "過去進行式，是壓在過去某一刻上的一小段。用 was、were 加 V-ing。"]], "cue": { "type": "six", "hl": "pastp" }, "board": ["T", "pastp"] },
+  { "say": [["zh", "現在完成式，是從過去一路連到現在的長條。用 have 或 has，加過去分詞。"]], "cue": { "type": "six", "hl": "perf" }, "board": ["T", "perf"] },
+  { "say": [["zh", "做題目的時候，先在時間軸上找到動作的位置：是過去的一個點、過去某一刻正在進行，還是從過去連到現在？位置找對了，時態就決定了。"]], "cue": { "type": "six", "hl": "all" }, "board": ["F", "解題第一步：在時間軸上找到動作的位置"] }
+], "quiz": { "q": "「從過去一路連到現在的長條」是哪一種時態？", "opts": ["過去簡單式", "過去進行式", "現在完成式", "現在進行式"], "ans": 2,
+  "sayQ": [["zh", "小問題：從過去一路連到現在的長條，是哪一種時態？"]],
+  "why": [["zh", "現在完成式是 have 或 has 加過去分詞，把過去和現在連起來。"]] } },
+
+{ "title": "現在簡單式：習慣、狀態、事實", "scene": { "type": "tense", "tense": "ps", "emoji": "🏀" }, "lines": [
+  { "say": [["zh", "現在簡單式說三種事：經常、習慣的動作；現在的狀態；還有不會改變的事實。"]], "board": ["N", "用途：習慣、現在的狀態、不變的事實"] },
+  { "say": [["en", "I always feel braver with friends."]], "board": ["E", "I always <b>feel</b> braver with friends.", "和朋友在一起，我總是比較勇敢。（習慣）"] },
+  { "say": [["en", "My uncle Jason is a firefighter."]], "board": ["E", "My uncle Jason <b>is</b> a firefighter.", "我的叔叔 Jason 是消防員。（現在的狀態）"] },
+  { "say": [["en", "The earth goes around the sun."]], "board": ["E", "The earth <b>goes</b> around the sun.", "地球繞著太陽轉。（不變的事實）"] },
+  { "say": [["zh", "主詞是第三人稱單數，動詞要加 s 或 es。否定句和疑問句要借助 do 或 does，而且用了 does，後面的動詞要回到原形。"]], "board": ["W", "He often <s>play</s> ✗ → <b>plays</b> ✓｜He doesn't <s>likes</s> ✗ → doesn't <b>like</b> ✓"] },
+  { "say": [["zh", "常見的時間線索有 always、usually、often、sometimes、every day。"]], "board": ["S", "ps"] },
+  { "say": [["zh", "還有一個會考很愛考的重點：if、when、before、until 這類表示時間或條件的副詞子句，要用現在式代替未來式。"]], "board": ["F", "時間／條件副詞子句（if、when、before、until…）：用現在式代替未來式"] },
+  { "say": [["en", "If it rains tomorrow, we will stay at home."]], "board": ["E", "If it <b>rains</b> tomorrow, we <b>will stay</b> at home.", "如果明天下雨，我們就待在家。（不寫 If it will rain）"] }
+], "quiz": { "q": "Before she ___ about it, you should tell Daphne you broke her favorite cup.", "src": "114 年會考",
+  "opts": ["asks", "will ask", "asked", "has asked"], "ans": 0, "en": true, "tense": "ps",
+  "sayQ": [["zh", "小問題，這是一一四年的會考題。"], ["en", "Before she, blank, about it, you should tell Daphne you broke her favorite cup."]],
+  "why": [["zh", "Before 帶出時間副詞子句，說的是還沒發生的事，要用現在式代替未來式；主詞 she 是第三人稱單數，所以是 asks。"]] } },
+
+{ "title": "過去簡單式：過去發生、已經結束", "scene": { "type": "tense", "tense": "past", "emoji": "🐍" }, "lines": [
+  { "say": [["zh", "過去簡單式說的是：過去某個時間發生，而且已經結束的事。講故事的時候，主線幾乎都用它。"]], "board": ["N", "用途：過去某個時間發生、已經結束的事；故事的主線"] },
+  { "say": [["en", "Last night, an old couple found a snake in their house."]], "board": ["E", "Last night, an old couple <b>found</b> a snake in their house.", "昨晚，一對老夫婦在家裡發現了一條蛇。"] },
+  { "say": [["zh", "yesterday、last week、two days ago、in 2020 這些明確的過去時間，只能和過去簡單式一起用。"]], "board": ["S", "past"] },
+  { "say": [["zh", "did 本身已經表示過去，所以 didn't 和 Did 後面，動詞要回到原形。"]], "board": ["W", "He didn't <s>went</s> there ✗ → didn't <b>go</b> ✓"] },
+  { "say": [["zh", "補充一個課本常見的用法：used to 加原形動詞，表示「以前常常這樣，現在已經不這樣了」。"]], "board": ["F", "used to + 原形：以前常常…（現在不再）"] },
+  { "say": [["en", "I used to walk to school when I was young."]], "board": ["E", "I <b>used to walk</b> to school when I was young.", "我小時候常常走路上學。"] }
+], "quiz": { "q": "I don't have any money with me because I ___ my wallet this morning.", "src": "107 年會考",
+  "opts": ["had lost", "would lose", "lost", "was losing"], "ans": 2, "en": true, "tense": "past",
+  "sayQ": [["zh", "小問題，一零七年的會考題。"], ["en", "I don't have any money with me because I, blank, my wallet this morning."]],
+  "why": [["zh", "錢包是今天早上掉的，this morning 在這裡是已經過去的時間，用過去簡單式 lost。"]] } },
+
+{ "title": "未來式：will 與 be going to", "scene": { "type": "tense", "tense": "fut", "emoji": "🌧️" }, "lines": [
+  { "say": [["zh", "未來式說還沒發生的事，有兩種寫法：will 加原形動詞，和 be going to 加原形動詞。"]], "board": ["F", "will + 原形｜am／is／are going to + 原形"] },
+  { "say": [["zh", "will 常用在臨時決定、預測和承諾。"]], "board": ["N", "will：臨時決定、預測、承諾"] },
+  { "say": [["en", "Don't worry. I will call you as soon as I get to the station."]], "board": ["E", "Don't worry. I <b>will call</b> you as soon as I <b>get</b> to the station.", "別擔心，我一到車站就打給你。（as soon as 子句用現在式）"] },
+  { "say": [["zh", "be going to 用在事先計畫好的事，或是看到跡象、知道快要發生的事。"]], "board": ["N", "be going to：事先的計畫、有跡象快要發生"] },
+  { "say": [["en", "Look at the dark clouds. It is going to rain."]], "board": ["E", "Look at the dark clouds. It <b>is going to rain</b>.", "看那些烏雲，快要下雨了。"] },
+  { "say": [["zh", "come、go、leave 這類動詞，也可以用現在進行式表示「快要發生」，一一四年的會考就考過："]], "board": ["N", "come／go／leave：用現在進行式表示即將發生"] },
+  { "say": [["en", "Christmas is coming."]], "board": ["E", "Christmas <b>is coming</b>.", "聖誕節快到了。（114 年會考）"] },
+  { "say": [["zh", "常見的時間線索有 tomorrow、next week、soon、in the future，還有 in 加一段時間，例如 in two days，意思是「兩天以後」。"]], "board": ["S", "fut"] }
+], "quiz": { "q": "My sister is coming to my home today. She ___ with me for a week.", "src": "110 年會考",
+  "opts": ["stays", "stayed", "has stayed", "will stay"], "ans": 3, "en": true, "tense": "fut",
+  "sayQ": [["zh", "小問題，一一零年的會考題。"], ["en", "My sister is coming to my home today. She, blank, with me for a week."]],
+  "why": [["zh", "姊姊今天才要來，住一個星期是還沒發生的事，用未來式 will stay。"]] } },
+
+{ "title": "進行式：現在進行式與過去進行式", "scene": { "type": "tense", "tense": "pp", "emoji": "🪁" }, "lines": [
+  { "say": [["zh", "進行式把畫面定格在動作正在進行的那一刻，結構都是 be 動詞加 V-ing。be 動詞用 am、is、are，就是現在進行式；用 was、were，就是過去進行式。"]], "board": ["F", "現在進行式：am／is／are + V-ing｜過去進行式：was／were + V-ing"] },
+  { "say": [["en", "Look! The children are flying kites in the park."]], "board": ["E", "Look! The children <b>are flying</b> kites in the park.", "你看！孩子們正在公園放風箏。"] },
+  { "say": [["zh", "過去進行式說的是：過去某一刻，正在做什麼。"]], "cue": { "type": "tense", "tense": "pastp", "emoji": "📖" }, "board": ["S", "pastp"] },
+  { "say": [["en", "What were you doing at eight last night?"]], "board": ["E", "What <b>were</b> you <b>doing</b> at eight last night?", "你昨晚八點在做什麼？"] },
+  { "say": [["zh", "看時間軸：昨晚七點到九點，我一直在看書，這是長動作，用過去進行式；八點的時候他走進來，這是短動作，用過去簡單式。"]], "cue": { "type": "ww", "mode": "when" }, "board": ["N", "長動作 → 過去進行式；插進來的短動作 → 過去簡單式（常用 when）"] },
+  { "say": [["en", "I was reading when he came in."]], "board": ["E", "I <b>was reading</b> when he <b>came</b> in.", "他進來的時候，我正在看書。"] },
+  { "say": [["zh", "如果兩個長動作同時進行，兩邊都用過去進行式，常用 while 連接。"]], "cue": { "type": "ww", "mode": "while" }, "board": ["N", "兩個長動作同時進行 → 兩邊都用過去進行式（常用 while）"] },
+  { "say": [["en", "While I was cooking, he was reading."]], "board": ["E", "While I <b>was cooking</b>, he <b>was reading</b>.", "我在煮飯的時候，他在看書。"] },
+  { "say": [["zh", "還要注意，know、like、want、need 這類表示狀態或感覺的動詞，一般不用進行式。"]], "board": ["W", "I am <s>knowing</s> the answer ✗ → I <b>know</b> the answer ✓"] }
+], "quiz": { "q": "When the baby cried, Mr. Wu ___ in the kitchen and did not hear it.", "src": "107 年會考",
+  "opts": ["cooked", "was cooking", "has cooked", "is going to cook"], "ans": 1, "en": true, "tense": "pastp",
+  "sayQ": [["zh", "小問題，一零七年的會考題。"], ["en", "When the baby cried, Mr. Wu, blank, in the kitchen and did not hear it."]],
+  "why": [["zh", "寶寶哭是插進來的短動作；吳先生當時正在廚房煮飯，是長動作，用過去進行式 was cooking。"]] } },
+
+{ "title": "現在完成式（一）：三種用法與 for／since", "scene": { "type": "tense", "tense": "perf", "emoji": "🏠" }, "lines": [
+  { "say": [["zh", "現在完成式是 have 或 has 加過去分詞。它一隻腳踩在過去，一隻腳踩在現在。"]], "board": ["F", "have／has + 過去分詞（p.p.）"] },
+  { "say": [["zh", "它有三種常見的用法。第一種是持續：從過去一直持續到現在。"]], "board": ["N", "① 持續：從過去持續到現在"] },
+  { "say": [["en", "I have lived here for ten years."]], "board": ["E", "I <b>have lived</b> here for ten years.", "我住在這裡十年了。（現在還住著）"] },
+  { "say": [["zh", "第二種是經驗：到現在為止，做過或去過。"]], "board": ["N", "② 經驗：到目前為止做過、去過"] },
+  { "say": [["en", "She has been to Japan twice."]], "board": ["E", "She <b>has been</b> to Japan twice.", "她去過日本兩次。"] },
+  { "say": [["zh", "第三種是完成：剛剛做完，而且影響到現在。"]], "board": ["N", "③ 完成：剛做完，影響到現在"] },
+  { "say": [["en", "I have just finished my homework."]], "board": ["E", "I <b>have</b> just <b>finished</b> my homework.", "我剛寫完功課。（現在可以去玩了）"] },
+  { "say": [["zh", "常一起出現的字有：already 用在肯定句；yet 用在否定句和疑問句的句尾；還有 just、ever、never、so far。"]], "board": ["S", "perf"] },
+  { "say": [["zh", "最常考的是 for 和 since：for 接一段時間，since 接過去的一個時間點。"]], "cue": { "type": "fs" }, "board": ["F", "for + 一段時間（for six years）｜since + 過去時間點（since 2020）"] },
+  { "say": [["en", "We have lived in Taichung for six years. We have lived in Taichung since 2020."]], "board": ["E", "We <b>have lived</b> in Taichung <b>for</b> six years.<br>We <b>have lived</b> in Taichung <b>since</b> 2020.", "我們住在台中六年了；我們從 2020 年起就住在台中。", "We have lived in Taichung for six years. We have lived in Taichung since 2020."] }
+], "quiz": { "q": "Paul misses his parents a lot. He ___ them since he came to work in Taiwan a year ago.", "src": "110 年會考",
+  "opts": ["didn't see", "doesn't see", "hasn't seen", "won't see"], "ans": 2, "en": true, "tense": "perf",
+  "sayQ": [["zh", "小問題，一一零年的會考題。"], ["en", "Paul misses his parents a lot. He, blank, them since he came to work in Taiwan a year ago."]],
+  "why": [["zh", "since 加上過去的時間點，從一年前到現在一直沒見到爸媽，用現在完成式的否定 hasn't seen。"]] } },
+
+{ "title": "現在完成式（二）：能持續的動詞、have been to／gone to", "scene": { "type": "tense", "tense": "perf", "emoji": "🚲" }, "lines": [
+  { "say": [["zh", "和 for、since 一起用的時候，動作必須能「持續」。買、借、離開、死掉這種一下子就結束的動作，要換成能持續的說法。"]], "board": ["N", "for／since 要搭配「能持續」的動詞"] },
+  { "say": [["zh", "例如 buy 要換成 have："]], "board": ["W", "He has <s>bought</s> the bike for two years ✗ → has <b>had</b> ✓"] },
+  { "say": [["en", "He has had the bike for two years."]], "board": ["E", "He <b>has had</b> the bike for two years.", "這台腳踏車他已經買兩年了。"] },
+  { "say": [["zh", "同樣的，borrow 換成 keep；leave 換成 be away；die 換成 be dead；join 換成 be in，或 be a member of。"]], "board": ["N", "borrow → keep｜leave → be away｜die → be dead｜join → be in／be a member of｜begin → be on"] },
+  { "say": [["en", "I have kept the book for a week."]], "board": ["E", "I <b>have kept</b> the book for a week.", "這本書我借了一個星期。"] },
+  { "say": [["zh", "再來分清楚三個很像的說法。have been to 是「去過」，人已經回來了。"]], "board": ["N", "have been to：去過（人已經回來）"] },
+  { "say": [["en", "I have been to Tainan twice."]], "board": ["E", "I <b>have been to</b> Tainan twice.", "我去過台南兩次。"] },
+  { "say": [["zh", "have gone to 是「去了」，人還在那裡，或是還在路上。"]], "board": ["N", "have gone to：去了（人還沒回來）"] },
+  { "say": [["en", "He has gone to Kaohsiung. He'll be back next week."]], "board": ["E", "He <b>has gone to</b> Kaohsiung. He'll be back next week.", "他去高雄了，下週回來。"] },
+  { "say": [["zh", "have been in 是「在某個地方待了一段時間」。"]], "board": ["N", "have been in：在某地待了一段時間"] },
+  { "say": [["en", "We have been in Taichung for six years."]], "board": ["E", "We <b>have been in</b> Taichung for six years.", "我們在台中待了六年。"] }
+], "quiz": { "q": "—Where's your father? —He ___ to Tainan. He'll be back next week.",
+  "opts": ["has been", "has gone", "goes", "was going"], "ans": 1, "en": true, "tense": "perf",
+  "sayQ": [["zh", "小問題："], ["en", "Where's your father? He, blank, to Tainan. He'll be back next week."]],
+  "why": [["zh", "爸爸人不在這裡、下週才回來，表示「去了、還沒回來」，用 has gone to。"]] } },
+
+{ "title": "現在完成式，還是過去簡單式？", "scene": { "type": "pb", "hl": "both" }, "lines": [
+  { "say": [["zh", "這是國三最容易搞混的地方。過去簡單式只說過去那一刻；現在完成式把過去和現在連起來。"]], "cue": { "type": "pb", "hl": "both" } },
+  { "say": [["en", "I saw him yesterday."]], "cue": { "type": "pb", "hl": "point" }, "board": ["E", "I <b>saw</b> him yesterday.", "我昨天看到他。（過去的一個點，事情結束了）"] },
+  { "say": [["en", "I have lived here for five years."]], "cue": { "type": "pb", "hl": "bar" }, "board": ["E", "I <b>have lived</b> here for five years.", "我住在這裡五年了。（從五年前一直到現在）"] },
+  { "say": [["zh", "看時間線索：ago、yesterday、last、in 2020，用過去簡單式；for、since、already、yet、so far，用現在完成式。句子裡有明確的過去時間，就不能用現在完成式。"]], "cue": { "type": "pb", "hl": "both" }, "board": ["W", "I <s>have seen</s> him yesterday ✗ → I <b>saw</b> him yesterday ✓"] },
+  { "say": [["zh", "但是要小心，看到 for 不一定就是現在完成式，要看事情有沒有持續到現在。這是一一一年的會考題："]], "board": ["W", "for 是陷阱：要看事情有沒有「持續到現在」"] },
+  { "say": [["en", "Ariel studied every night for a week before her Chinese test and got a very good grade."]], "cue": { "type": "pb", "hl": "point" }, "board": ["E", "Ariel <b>studied</b> every night for a week before her Chinese test and got a very good grade.", "考前一週每晚都在讀書，後來考得很好。（111 年會考）"] },
+  { "say": [["zh", "考試已經考完，成績也拿到了，那一週是過去一段已經結束的時間，所以用過去簡單式 studied。"]] },
+  { "say": [["zh", "如果是 for the past 或 over the past 加一段時間，意思是「到現在為止的這段時間」，就用現在完成式。像一零九年的會考題："]], "cue": { "type": "pb", "hl": "bar" }, "board": ["F", "for the past／over the past + 一段時間 → 現在完成式"] },
+  { "say": [["en", "For the past twenty years, my father has worked in a school library."]], "board": ["E", "For the past twenty years, my father <b>has worked</b> in a school library.", "過去二十年來，我爸爸一直在學校圖書館工作。（109 年會考）"] }
+], "quiz": { "q": "—Have you ever been to Japan? —Yes. I ___ there last summer.",
+  "opts": ["go", "went", "have gone", "will go"], "ans": 1, "en": true, "tense": "past",
+  "sayQ": [["zh", "小問題："], ["en", "Have you ever been to Japan? Yes. I, blank, there last summer."]],
+  "why": [["zh", "問句用現在完成式，問「有沒有去過」；回答具體是哪一次，有 last summer 這個過去時間，就要換成過去簡單式 went。"]] } },
+
+{ "title": "三問定時態＋總整理", "scene": { "type": "sum" }, "lines": [
+  { "say": [["zh", "最後，教你一個解題方法：遇到動詞題，用三個問題判斷時態。"]] },
+  { "say": [["zh", "第一問：句子裡有時間線索嗎？有，就照線索決定時態。"]], "board": ["N", "第一問：有時間線索嗎？→ 照線索決定時態"] },
+  { "say": [["zh", "第二問：空格在子句裡嗎？看主要子句。主要子句是過去式，子句通常也用過去的時態；時間和條件子句，要用現在式代替未來式。"]], "board": ["N", "第二問：空格在子句裡嗎？→ 看主要子句；時間／條件子句用現在式代替未來式"] },
+  { "say": [["zh", "第三問：都沒有線索，就看整篇文章的主要時態。講故事，多半用過去簡單式；介紹一般情況，用現在簡單式。"]], "board": ["N", "第三問：都沒有？→ 看全文的主要時態（講故事用過去、介紹情況用現在）"] },
+  { "say": [["zh", "時態決定之後，再檢查三件事：主詞是不是動作的接受者，要不要用被動；主詞的人稱和單複數；最後檢查拼字。"]], "board": ["F", "定好時態 → 再檢查：要不要被動？人稱、單複數？拼字？"] },
+  { "say": [["zh", "寫短文或翻譯的時候也一樣，先決定全文的主要時態，寫完再檢查每一個動詞。前面寫了 Last Sunday，後面就不能寫 I go to the park。"]], "board": ["W", "Last Sunday, I <s>go</s> to the park ✗ → I <b>went</b> to the park ✓"] },
+  { "say": [["zh", "最後記住三句話：助動詞後面接原形；have 後面接過去分詞；be 動詞後面接 V-ing。"]], "board": ["F", "助動詞 + 原形｜have／has + 過去分詞｜be 動詞 + V-ing"] }
+], "quiz": { "q": "Listen! The baby ___ in the bedroom. Why don't you go in and take a look?", "src": "110 年會考",
+  "opts": ["cried", "cries", "is crying", "will cry"], "ans": 2, "en": true, "tense": "pp",
+  "sayQ": [["zh", "最後一題，一一零年的會考題。"], ["en", "Listen! The baby, blank, in the bedroom. Why don't you go in and take a look?"]],
+  "why": [["zh", "Listen! 表示說話的這一刻正在發生，用現在進行式；the baby 是單數，所以是 is crying。"]] } }
+],
+"demos": [
+  { "src": "114 年會考", "q": "Before she ___ (ask) about it, you should tell Daphne you broke her favorite cup.", "ans": "asks", "steps": [
+    { "t": "第一問：有時間線索嗎？→ 沒有 yesterday、tomorrow 這類時間詞。", "hl": [], "say": [["zh", "第一問：有時間線索嗎？句子裡沒有 yesterday、tomorrow 這類時間詞。"]] },
+    { "t": "第二問：空格在子句裡嗎？→ 在 <b>Before</b> 帶出的時間副詞子句裡；主要子句 you should tell 說的是接下來要做的事 → 以現在式代替未來式。", "hl": ["Before"], "say": [["zh", "第二問：空格在子句裡嗎？在 Before 帶出的時間副詞子句裡。主要子句說的是接下來要做的事，所以子句要用現在式代替未來式。"]] },
+    { "t": "檢查：主詞 <b>she</b> 是第三人稱單數 → 加 s → <b>asks</b>。", "hl": ["she"], "say": [["zh", "最後檢查：主詞 she 是第三人稱單數，ask 要加 s，答案是 asks。"]] }
+  ] },
+  { "src": "107 年會考", "q": "When the baby cried, Mr. Wu ___ (cook) in the kitchen and did not hear it.", "ans": "was cooking", "steps": [
+    { "t": "第一問：有時間線索嗎？→ <b>When the baby cried</b>：過去發生的一個短動作。", "hl": ["When the baby cried"], "say": [["zh", "第一問：有時間線索嗎？When the baby cried，寶寶哭，是過去發生的一個短動作。"]] },
+    { "t": "第二問：看主要子句 → 寶寶哭的那一刻，吳先生「正在」煮飯，是長動作；後面 <b>did not hear</b> 也是過去 → 過去進行式。", "hl": ["did not hear"], "say": [["zh", "第二問：看主要子句。寶寶哭的那一刻，吳先生正在廚房煮飯，是長動作；後面的 did not hear 也是過去，所以用過去進行式。"]] },
+    { "t": "檢查：主詞 <b>Mr. Wu</b> 是單數 → was → <b>was cooking</b>。", "hl": ["Mr. Wu"], "say": [["zh", "最後檢查：主詞 Mr. Wu 是單數，be 動詞用 was，答案是 was cooking。"]] }
+  ] },
+  { "src": "110 年會考", "q": "Paul misses his parents a lot. He ___ (not see) them since he came to work in Taiwan a year ago.", "ans": "hasn't seen", "steps": [
+    { "t": "第一問：有時間線索嗎？→ <b>since</b> + 過去的時間點 → 現在完成式。", "hl": ["since"], "say": [["zh", "第一問：有時間線索嗎？有，since 加上過去的時間點，表示從那時一直到現在，用現在完成式。"]] },
+    { "t": "第二問：前一句 <b>misses</b> 是現在式 → 很想念、一直沒見到，持續到現在，符合現在完成式。", "hl": ["misses"], "say": [["zh", "前一句的 misses 是現在式：他現在很想念爸媽，從一年前到現在一直沒見到，符合現在完成式。"]] },
+    { "t": "檢查：主詞 He → has；否定 → <b>hasn't seen</b>（see 的過去分詞是 seen）。", "hl": ["He"], "say": [["zh", "最後檢查：主詞 He 用 has，否定句是 hasn't，see 的過去分詞是 seen，答案是 hasn't seen。"]] }
+  ] },
+  { "src": "111 年會考", "q": "Ariel ___ (study) every night for a week before her Chinese test and got a very good grade.", "ans": "studied", "steps": [
+    { "t": "第一問：有時間線索嗎？→ <b>for a week</b>……小心，for 是陷阱，不一定是現在完成式！", "hl": ["for a week"], "say": [["zh", "第一問：有時間線索嗎？看到 for a week，先別急著選現在完成式，for 是陷阱。"]] },
+    { "t": "第二問：看整句 → 後面 <b>got</b> a very good grade 是過去式，考試已經考完 → 那一週是過去、已經結束 → 過去簡單式。", "hl": ["got"], "say": [["zh", "看整句：後面的 got 是過去式，考試已經考完，那一週是過去、已經結束的一段時間，所以用過去簡單式。"]] },
+    { "t": "檢查拼字：study 是「子音 + y」→ 改 y 為 i 加 ed → <b>studied</b>。", "hl": [], "say": [["zh", "最後檢查拼字：study 是子音加 y 結尾，要改 y 為 i 再加 ed，答案是 studied。"]] }
+  ] }
+],
+"extraEn": [
+  "My uncle Jason is a firefighter.",
+  "Last night, an old couple found a snake in their house.",
+  "In the future, our country will become better and better.",
+  "Look! The children are flying kites in the park.",
+  "Molly's legs were shaking.",
+  "I have lived here for ten years.",
+  "I was reading when he came in.",
+  "While I was cooking, he was reading.",
+  "I saw him yesterday.",
+  "I have lived here for five years.",
+  "Mr. Lee came to our school in 2020.",
+  "Mr. Lee has worked at our school since 2020.",
+  "I saw a large herd of elephants eight months ago.",
+  "I have photographed Africa's wild places for more than thirty years."
+]
+}

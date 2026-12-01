@@ -1,0 +1,79 @@
+<style>
+#orqOpts .opt { font-size: 17px; }
+#ldqOpts .opt { font-size: 19px; }
+#orqOpts { grid-template-columns: 1fr; }
+#ldqOpts { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 640px) { #cvOrder, #cvLead, #cvTense { aspect-ratio: 1 / 1; } #ldqOpts { grid-template-columns: 1fr 1fr; } }
+</style>
+<div class="panel" id="tab-order">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">例句</span><select class="sel en" id="ioSel" onchange="G09.ioPick(this.value)"></select></div>
+    <canvas id="cvOrder" class="cv"></canvas>
+    <div class="rule-note" id="ioNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="G09.ioReplay()">🔁 從頭播</button>
+      <button class="btn green" id="ioStepBtn" onclick="G09.ioStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 兩個步驟：① 選引導詞（疑問詞問句用原來的疑問詞、Yes/No 問句加 if／whether、直述句用 that） → ② 改成直述句語序：主詞在前、動詞在後，去掉 do／does／did。</div>
+  </div>
+  <div class="card" id="orqCard">
+    <h3><span id="orqTitle">🔄 挑戰</span><span class="score" id="orqScore"></span></h3>
+    <div class="q" id="orqQ"></div>
+    <div class="opt-grid" id="orqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="orqNextBtn" onclick="QZ.orq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="orqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 名詞子句的語序</b>
+    <div>① <span class="hl">一律用直述句語序：Can you tell me where the station is?（不寫 where is the station）</span></div>
+    <div>② <span class="hlt">去掉 do／does／did，動詞換回該有的形式：how did you learn → how you learned</span>。</div>
+    <div>③ <span class="hlg">句尾用問號還是句號，看主要子句：Do you know …? 用問號；I don’t know … 用句號</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-lead">
+  <div class="card" id="ldqCard">
+    <h3><span id="ldqTitle">🔑 挑戰</span><span class="score" id="ldqScore"></span></h3>
+    <canvas id="cvLead" class="cv"></canvas>
+    <div class="q" id="ldqQ"></div>
+    <div class="opt-grid" id="ldqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="ldqNextBtn" onclick="QZ.ldq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="ldqFb"></div>
+    <div class="hint">💡 先看原句：直述句 → that；Yes/No 問句 → if／whether；疑問詞問句 → 原來的疑問詞。</div>
+  </div>
+  <div class="card">
+    <h3>📋 引導詞怎麼選（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="ldTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 引導詞</b>
+    <div>① <span class="hl">that 只是連接，不當句子成分，常常省略：I think (that) he is right.</span></div>
+    <div>② <span class="hlt">if／whether 是「是否」，不能省略；和 or not 連用只能用 whether</span>。</div>
+    <div>③ <span class="hlg">疑問詞要看意思選：理由 why、時間 when、地點 where、方法 how</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-tense">
+  <div class="card">
+    <h3>⏰ 選一句話，切換主要子句的時態</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">原本的話</span><div class="chips en" id="tsSel"></div></div>
+    <div class="chip-row"><span class="ctrl-label">主要子句</span><div class="chips" id="tsMain"></div></div>
+    <canvas id="cvTense" class="cv"></canvas>
+    <div class="rule-note" id="tsOut"></div>
+    <div class="hint">💡 主要子句是過去式（said、asked、were sure），子句也要往過去退一格：is → was、will → would、can → could。真理例外，照樣用現在式。</div>
+  </div>
+  <div class="card">
+    <h3>📋 名詞子句的時態（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="tsTable"></table></div>
+  </div>
+  <div class="card">
+    <h3>✍️ 寫作用得到的句型（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="wrTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 時態一致</b>
+    <div>① <span class="hl">主要子句現在式：子句照實際時間（I don’t know if he will come.）</span>。</div>
+    <div>② <span class="hlt">主要子句過去式：子句用過去的時態（He said he would come.）</span>。</div>
+    <div>③ <span class="hlg">if 是「是否」時照實際時間用 will；if 是「如果」才用現在式代替未來式（見 G10）</span>。</div>
+  </div>
+</div>

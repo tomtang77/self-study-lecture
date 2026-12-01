@@ -1,0 +1,83 @@
+<style>
+#cbqOpts .opt { font-size: 17px; }
+#cbqOpts { grid-template-columns: 1fr; }
+#pkqOpts .opt, #vbqOpts .opt { font-size: 19px; }
+#pkqOpts, #vbqOpts { grid-template-columns: repeat(4, 1fr); }
+#omSel .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvComb, #cvPick, #cvOmit { aspect-ratio: 1 / 1; } #pkqOpts, #vbqOpts { grid-template-columns: 1fr 1fr; } }
+</style>
+<div class="panel" id="tab-combine">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">例句</span><select class="sel en" id="cbSel" onchange="G11.cbPick(this.value)"></select></div>
+    <canvas id="cvComb" class="cv"></canvas>
+    <div class="rule-note" id="cbNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="G11.cbReplay()">🔁 從頭播</button>
+      <button class="btn green" id="cbStepBtn" onclick="G11.cbStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 兩個步驟：① 找出兩句裡重複的人或物（後一句的代名詞＝前一句的名詞） → ② 代名詞換成關係詞，整個子句緊跟在那個名詞（先行詞）後面。</div>
+  </div>
+  <div class="card" id="cbqCard">
+    <h3><span id="cbqTitle">🔗 挑戰</span><span class="score" id="cbqScore"></span></h3>
+    <div class="q" id="cbqQ"></div>
+    <div class="opt-grid" id="cbqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="cbqNextBtn" onclick="QZ.cbq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="cbqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 合併句子</b>
+    <div>① <span class="hl">關係子句緊跟在先行詞後面：The girl who answered the phone is Kate.</span></div>
+    <div>② <span class="hlt">被取代的代名詞不能再留著：✗ the book that I bought it</span>。</div>
+    <div>③ <span class="hlg">整句還是只有一個主要動詞：The girl … is Kate.</span></div>
+  </div>
+</div>
+
+<div class="panel" id="tab-pick">
+  <div class="card" id="pkqCard">
+    <h3><span id="pkqTitle">👤 挑戰</span><span class="score" id="pkqScore"></span></h3>
+    <canvas id="cvPick" class="cv"></canvas>
+    <div class="q" id="pkqQ"></div>
+    <div class="opt-grid" id="pkqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="pkqNextBtn" onclick="QZ.pkq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="pkqFb"></div>
+    <div class="hint">💡 先找空格前面的名詞（先行詞）：人、事物、地點時間？空格後面直接接名詞的，用 whose。</div>
+  </div>
+  <div class="card">
+    <h3>📋 關係詞怎麼選（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="pkTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 關係詞</b>
+    <div>① <span class="hl">人 who、事物 which，兩者都可以用 that</span>。</div>
+    <div>② <span class="hlt">where、when 後面是完整的句子；缺受詞要用 which／that：the house which my grandpa built</span>。</div>
+    <div>③ <span class="hlg">先行詞有最高級、the only、all、anything，或同時有人和動物 → 只能用 that</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-omit">
+  <div class="card">
+    <h3>✂️ 選一句，試著省略關係代名詞</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">例句</span><div class="chips en" id="omSel"></div></div>
+    <div class="chip-row"><span class="ctrl-label">試試看</span><div class="chips" id="omCut"></div></div>
+    <canvas id="cvOmit" class="cv"></canvas>
+    <div class="rule-note" id="omOut"></div>
+    <div class="hint">💡 關係代名詞後面已經有主詞（I bought、they learned）→ 它當受詞，可以省略；後面直接接動詞（who answered）→ 它當主詞，不能省略。</div>
+  </div>
+  <div class="card" id="vbqCard">
+    <h3><span id="vbqTitle">⚖️ 挑戰</span><span class="score" id="vbqScore"></span></h3>
+    <div class="q" id="vbqQ"></div>
+    <div class="opt-grid" id="vbqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="vbqNextBtn" onclick="QZ.vbq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="vbqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📋 省略與子句動詞（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="omTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 省略與動詞</b>
+    <div>① <span class="hl">當受詞的關係代名詞可以省略：songs (that) they learned</span>。</div>
+    <div>② <span class="hlt">子句裡的動詞跟著先行詞：the boy who lives、the boys who live</span>。</div>
+    <div>③ <span class="hlg">先行詞是「被」做的 → 被動：the girl who was taken away</span>。</div>
+  </div>
+</div>

@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國中英文四大時態 - 英語互動課件</title>
+<style>
+/* ===== 1. 設計令牌（柔和低彩度風：米白底、灰藍主色、少量暖色重點） ===== */
+:root {
+  --primary: #b9654f;
+  --secondary: #4f6d8f;
+  --success: #5b8f6e;
+  --warning: #bd8a4f;
+  --purple: #7d6d9e;
+  --teal: #4d8a86;
+  --pink: #b67a86;
+  --surface: #fffefb;
+  --bg: #f3f0e8;
+  --text: #3a3d42;
+  --text-muted: #7b8088;
+  --border: #e3ddd1;
+  --soft: #f6f3ec;
+  --shadow: 0 2px 8px rgba(60,50,30,0.06);
+}
+/* ===== 2. 基礎版面 ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "HarmonyOS Sans","微軟正黑體","Microsoft JhengHei","PingFang TC","蘋方","微软雅黑",sans-serif;
+  background: var(--bg); color: var(--text); min-height: 100vh; font-size: 16px;
+}
+.en { font-family: "Segoe UI","Helvetica Neue",Arial,sans-serif; }
+.container { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+/* ===== 3. 標題列 ===== */
+.header { text-align: center; padding: 18px 0 10px; }
+.header h1 { font-size: 32px; letter-spacing: 1px; }
+.header .subtitle { color: var(--text-muted); margin-top: 6px; font-size: 16px; }
+.rainbow { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
+.rainbow span { width: 42px; height: 5px; border-radius: 3px; }
+/* ===== 4. Tab 列 ===== */
+.tab-bar { display: flex; gap: 10px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
+.tab-btn {
+  padding: 9px 22px; border: 2px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text); font-size: 17px; cursor: pointer;
+  transition: all .2s; font-family: inherit;
+}
+.tab-btn.active { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+.tab-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+/* ===== 5. 面板 / 畫布 ===== */
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.card {
+  background: var(--surface); border-radius: 16px; padding: 16px;
+  box-shadow: var(--shadow); margin-bottom: 16px;
+}
+canvas.cv {
+  width: 100%; display: block; border-radius: 12px;
+  background: #fdfcf8; border: 1px solid var(--border);
+  aspect-ratio: 900 / 420;
+}
+canvas.cv.mini { aspect-ratio: 900 / 260; margin-bottom: 12px; }
+/* ===== 6. 控制區 ===== */
+.controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.btn {
+  padding: 10px 24px; border: none; border-radius: 999px; font-size: 16px;
+  cursor: pointer; transition: all .2s; background: var(--secondary); color: #fff;
+  font-family: inherit;
+}
+.btn.green { background: var(--success); }
+.btn.blue  { background: var(--secondary); }
+.btn.purple { background: var(--purple); }
+.btn.ghost { background: #fff; color: var(--text); border: 2px solid var(--border); padding: 8px 22px; }
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+.hint { color: var(--text-muted); font-size: 16px; line-height: 1.6; margin-top: 10px; }
+.chip-row { display: flex; gap: 10px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+.ctrl-label { font-weight: bold; color: var(--text-muted); min-width: 48px; font-size: 16px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+.chip {
+  padding: 7px 16px; border: 2px solid var(--border); border-radius: 999px;
+  background: #fff; color: var(--text); font-size: 16px; cursor: pointer;
+  transition: all .18s; font-family: inherit;
+}
+.chip:hover { transform: translateY(-2px); border-color: var(--c, var(--primary)); }
+.chip.on { background: var(--c, var(--secondary)); border-color: var(--c, var(--secondary)); color: #fff; }
+/* ===== 7. 時間軸句子區 ===== */
+.sentence { font-size: 32px; font-weight: bold; text-align: center; padding: 14px 6px 4px; line-height: 1.5; }
+.sentence .v { color: var(--primary); }
+.sentence .t { border-bottom: 4px solid var(--tc, var(--warning)); }
+.sentence.pop { animation: pop .45s ease; }
+@keyframes pop { 0% { transform: scale(.92); opacity: .3; } 60% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(1); } }
+.alt-line { text-align: center; font-size: 20px; color: var(--text-muted); min-height: 28px; }
+.alt-line .v { color: var(--purple); font-weight: bold; }
+.rule-note {
+  background: var(--soft); border-left: 5px solid var(--warning); padding: 10px 14px;
+  border-radius: 8px; margin-top: 12px; font-size: 17px; line-height: 1.8;
+}
+.sigs { margin-top: 10px; font-size: 16px; line-height: 2; }
+.sig {
+  display: inline-block; padding: 2px 12px; border-radius: 999px; margin: 2px 4px;
+  font-size: 16px; color: #fff; background: var(--c, var(--warning));
+  font-family: "Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+/* ===== 8. 分步講解 ===== */
+.steps-nav { display: flex; justify-content: space-between; position: relative; margin: 16px 6px 2px; }
+.steps-nav::before {
+  content: ""; position: absolute; left: 22px; right: 22px; top: 19px; height: 4px;
+  background: var(--border); border-radius: 2px;
+}
+.steps-fill {
+  position: absolute; left: 22px; top: 19px; height: 4px; background: var(--secondary);
+  border-radius: 2px; transition: width .4s ease;
+}
+.sdot {
+  position: relative; z-index: 1; background: none; border: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: inherit; width: 16%;
+}
+.sdot .n {
+  width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 17px;
+  color: var(--text-muted); transition: all .25s;
+}
+.sdot .lb { font-size: 15px; color: var(--text-muted); text-align: center; }
+.sdot.done .n { border-color: var(--secondary); color: var(--secondary); }
+.sdot.on .n { background: var(--secondary); border-color: var(--secondary); color: #fff; transform: scale(1.12); }
+.sdot.on .lb { color: var(--text); font-weight: bold; }
+.step-card { animation: fadeIn .35s ease; line-height: 1.85; font-size: 18px; }
+.step-card h2 { font-size: 24px; margin-bottom: 8px; }
+.step-card p { margin: 6px 0; }
+.formula {
+  display: inline-block; background: #f7ede8; color: var(--primary); font-weight: bold;
+  padding: 8px 18px; border-radius: 10px; font-size: 20px; margin: 8px 0; line-height: 1.6;
+}
+.ex-list { background: #eef1f4; border-radius: 12px; padding: 10px 16px; margin: 8px 0; font-size: 21px; }
+.ex-list .v { color: var(--primary); }
+.ex-list .zh { font-size: 16px; color: var(--text-muted); font-family: "微軟正黑體","Microsoft JhengHei","PingFang TC",sans-serif; }
+.oops { background: #f6ebe7; border-radius: 10px; padding: 8px 14px; margin-top: 8px; font-size: 17px; }
+.oops s { color: var(--primary); }
+.tip { color: var(--secondary); font-weight: bold; }
+table.sum { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 17px; }
+table.sum th, table.sum td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+table.sum th { background: var(--soft); }
+table.sum td.tn { font-weight: bold; color: #fff; }
+/* ===== 9. 動詞變身 & 小測驗 ===== */
+.quiz h3 { font-size: 21px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.score { color: var(--warning); font-weight: bold; font-size: 18px; }
+.q { font-size: 20px; margin: 12px 0; line-height: 1.6; }
+.q .big { font-size: 26px; color: var(--secondary); }
+.opt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.opt {
+  padding: 12px 8px; border: 2px solid var(--border); border-radius: 12px; background: #fff;
+  font-size: 22px; cursor: pointer; transition: all .18s; font-weight: bold; color: var(--text);
+}
+.opt:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--secondary); }
+.opt.right { background: #e8f0ea; border-color: var(--success); color: #3f6e50; }
+.opt.wrong { background: #f6ebe7; border-color: var(--primary); color: var(--primary); animation: shake .4s; }
+.opt:disabled { cursor: default; }
+.feedback { margin-top: 12px; font-size: 18px; line-height: 1.8; min-height: 30px; }
+.feedback .ok { color: #3f6e50; font-weight: bold; }
+.feedback .ng { color: var(--primary); font-weight: bold; }
+.final { font-size: 24px; font-weight: bold; color: var(--warning); }
+/* ===== 10. 句子組裝 ===== */
+.asm-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.asm-zh { font-size: 24px; font-weight: bold; }
+.asm-zh .lbl { color: var(--text-muted); font-size: 18px; font-weight: normal; }
+.zone-label { font-weight: bold; color: var(--text-muted); margin: 10px 0 6px; font-size: 16px; }
+.zone {
+  min-height: 76px; border: 3px dashed var(--border); border-radius: 14px; padding: 12px;
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; transition: all .2s;
+}
+.zone.answer { background: #fbf8f1; border-color: #dcc9a8; }
+.zone.bank { background: var(--soft); }
+.zone.over { border-color: var(--secondary); background: #eef1f4; }
+.zone:empty::before { content: attr(data-ph); color: #aaa; font-size: 16px; }
+.zone.shake { animation: shake .45s; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+.preview { font-size: 20px; color: var(--text-muted); margin-top: 8px; min-height: 30px; }
+.preview b { color: var(--text); }
+.wcard {
+  padding: 10px 18px; border-radius: 12px; background: #fff; border: 2px solid #cfd6e0;
+  box-shadow: 0 3px 0 #cfd6e0; font-size: 22px; font-weight: bold; cursor: grab;
+  user-select: none; -webkit-user-select: none; touch-action: none;
+  transition: transform .15s, border-color .2s, color .2s, opacity .2s;
+}
+.wcard:hover { transform: translateY(-2px); }
+.wcard.placeholder { opacity: .25; }
+.wcard.ghost {
+  position: fixed; z-index: 999; pointer-events: none; cursor: grabbing; margin: 0;
+  transform: rotate(-3deg) scale(1.08); box-shadow: 0 10px 24px rgba(0,0,0,.18);
+}
+.show-roles .wcard[data-role="S"] { border-color: var(--secondary); color: var(--secondary); box-shadow: 0 3px 0 var(--secondary); }
+.show-roles .wcard[data-role="V"] { border-color: var(--primary); color: var(--primary); box-shadow: 0 3px 0 var(--primary); }
+.show-roles .wcard[data-role="O"] { border-color: var(--success); color: var(--success); box-shadow: 0 3px 0 var(--success); }
+.show-roles .wcard[data-role="P"] { border-color: var(--teal); color: var(--teal); box-shadow: 0 3px 0 var(--teal); }
+.show-roles .wcard[data-role="T"] { border-color: var(--warning); color: var(--warning); box-shadow: 0 3px 0 var(--warning); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 16px; }
+.legend span::before { content: "●"; margin-right: 4px; }
+.r-S { color: var(--secondary); } .r-V { color: var(--primary); } .r-O { color: var(--success); }
+.r-P { color: var(--teal); } .r-T { color: var(--warning); }
+/* ===== 10b. 跟著講師學（語音導學） ===== */
+.tutor-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.seg-title { font-size: 22px; font-weight: bold; color: var(--secondary); }
+.seg-count { color: var(--text-muted); font-size: 16px; }
+.tu-sub {
+  display: flex; gap: 14px; align-items: center; background: var(--soft); border-radius: 12px;
+  padding: 14px 18px; margin-top: 12px; min-height: 80px; border: 1px solid var(--border);
+}
+.wave { display: flex; gap: 3px; align-items: center; height: 28px; width: 30px; flex: none; }
+.wave i { display: block; width: 4px; height: 6px; background: var(--secondary); border-radius: 2px; opacity: .35; }
+.tu-sub.speaking .wave i { opacity: 1; animation: wv .9s ease-in-out infinite; }
+.tu-sub.speaking .wave i:nth-child(2) { animation-delay: .15s; }
+.tu-sub.speaking .wave i:nth-child(3) { animation-delay: .3s; }
+.tu-sub.speaking .wave i:nth-child(4) { animation-delay: .45s; }
+@keyframes wv { 0%, 100% { height: 6px; } 50% { height: 24px; } }
+.sub-text { font-size: 21px; line-height: 1.75; }
+.sub-text .en { font-weight: bold; color: var(--secondary); }
+.sub-text .on { background: #ece3d2; border-radius: 4px; }
+.board { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.b-item { padding: 9px 14px; border-radius: 10px; font-size: 18px; line-height: 1.6; animation: fadeIn .4s ease; background: var(--soft); }
+.b-item.new { box-shadow: inset 4px 0 0 var(--warning); }
+.b-formula { background: #eef1f4; color: var(--secondary); font-weight: bold; }
+.b-ex { background: #fff; border: 1px solid var(--border); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.b-ex .en { font-size: 20px; }
+.b-ex b { color: var(--primary); }
+.b-ex .zh { color: var(--text-muted); font-size: 16px; }
+.b-warn { background: #f6ebe7; }
+.b-warn s { color: var(--primary); }
+.say {
+  border: 1px solid var(--border); background: #fff; border-radius: 50%; width: 36px; height: 36px;
+  cursor: pointer; font-size: 16px; flex: none;
+}
+.say:hover { border-color: var(--secondary); }
+.tu-quiz { margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 14px; }
+.tu-quiz:empty { display: none; }
+.tu-q { font-size: 21px; font-weight: bold; margin-bottom: 10px; line-height: 1.6; }
+.tu-quiz .opt-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.tu-quiz .opt { font-size: 19px; }
+.seg-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+.seg-dot {
+  width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--border); background: #fff;
+  cursor: pointer; font-weight: bold; color: var(--text-muted); font-size: 15px; font-family: inherit;
+}
+.seg-dot.done { border-color: var(--success); color: var(--success); }
+.seg-dot.on { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+.seg-dot:disabled { opacity: .35; cursor: not-allowed; }
+/* ===== 10c. 學習紀錄 ===== */
+canvas.cv.rec { aspect-ratio: 900 / 460; }
+.stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+.stat { background: var(--soft); border-radius: 12px; padding: 10px 12px; text-align: center; }
+.stat .num { font-size: 28px; font-weight: bold; color: var(--c, var(--secondary)); }
+.stat .lb { font-size: 15px; color: var(--text-muted); }
+.chk { display: flex; align-items: center; gap: 6px; font-size: 16px; cursor: pointer; }
+.chk input { width: 18px; height: 18px; }
+.rec-h { font-size: 20px; margin: 16px 0 8px; }
+.rec-row { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+.rec-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 14px; cursor: pointer; background: var(--soft); font-size: 16px; }
+.rec-head:hover { background: #eef1f4; }
+.rec-head .rs { font-weight: bold; color: var(--warning); }
+.rec-head .st { color: var(--text-muted); }
+.rec-head .arrow { margin-left: auto; color: var(--text-muted); }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; color: #fff; font-size: 15px; background: var(--c, var(--secondary)); }
+.rec-body { padding: 10px 14px; border-top: 1px solid var(--border); overflow-x: auto; }
+table.rt { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.rt th, table.rt td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+table.rt th { color: var(--text-muted); font-weight: normal; white-space: nowrap; }
+table.rt tr.ng td { background: #f8efec; }
+table.rt .ua-ng { color: var(--primary); text-decoration: line-through; }
+.empty { color: var(--text-muted); text-align: center; padding: 20px; font-size: 17px; }
+/* ===== 11. 結論資訊框 + 三色標注 ===== */
+.info-box {
+  background: var(--surface); border-radius: 12px; padding: 14px 18px;
+  box-shadow: var(--shadow); line-height: 1.9; margin-top: 14px; font-size: 17px;
+}
+.info-box b.ttl { display: block; margin-bottom: 4px; font-size: 18px; }
+.hl  { color: var(--primary); font-weight: bold; }
+.hlt { color: var(--secondary); font-weight: bold; }
+.hlg { color: var(--success); font-weight: bold; }
+/* ===== 12. 響應式 ===== */
+@media (max-width: 768px) {
+  .header h1 { font-size: 24px; }
+  .btn { padding: 8px 16px; font-size: 15px; }
+  .btn.ghost { padding: 6px 14px; }
+  .tab-btn { padding: 7px 14px; font-size: 15px; }
+  canvas.cv { aspect-ratio: 16 / 11; }
+  canvas.cv.mini { aspect-ratio: 900 / 320; }
+  .sentence { font-size: 22px; }
+  .alt-line { font-size: 16px; }
+  .opt-grid { grid-template-columns: repeat(2, 1fr); }
+  .wcard { font-size: 18px; padding: 8px 12px; }
+  .sdot .lb { display: none; }
+  .sdot .n { width: 34px; height: 34px; font-size: 15px; }
+  .steps-nav::before, .steps-fill { top: 16px; }
+  .ex-list { font-size: 17px; }
+  .formula { font-size: 17px; }
+  .asm-zh { font-size: 20px; }
+  table.sum { font-size: 14px; }
+  canvas.cv.rec { aspect-ratio: 3 / 4; }
+  .stat-cards { grid-template-columns: repeat(2, 1fr); }
+  .sub-text { font-size: 18px; }
+  .seg-title { font-size: 19px; }
+  .b-item { font-size: 16px; }
+  .b-ex .en { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>國中英文・四大時態自學課</h1>
+    <div class="subtitle">國中生自學用（七～九年級通用）・現在簡單式 ／ 現在進行式 ／ 過去簡單式 ／ 未來式</div>
+    <div class="rainbow">
+      <span style="background:var(--success)"></span>
+      <span style="background:var(--warning)"></span>
+      <span style="background:var(--secondary)"></span>
+      <span style="background:var(--purple)"></span>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(0)">🎧 跟著講師學</button>
+    <button class="tab-btn" onclick="switchTab(1)">📖 分步講解</button>
+    <button class="tab-btn" onclick="switchTab(2)">⏳ 時態時間軸</button>
+    <button class="tab-btn" onclick="switchTab(3)">✨ 動詞變身</button>
+    <button class="tab-btn" onclick="switchTab(4)">🧩 句子組裝闖關</button>
+    <button class="tab-btn" onclick="switchTab(5)">📊 學習紀錄</button>
+  </div>
+  <!-- ===== Tab 0：跟著講師學 ===== -->
+  <div class="panel active" id="tab0">
+    <div class="card">
+      <div class="tutor-top"><div class="seg-title" id="tuTitle"></div><div class="seg-count" id="tuCount"></div></div>
+      <canvas id="cvTutor" class="cv"></canvas>
+      <div class="tu-sub" id="tuSub">
+        <span class="wave"><i></i><i></i><i></i><i></i></span>
+        <div class="sub-text" id="tuSubText"></div>
+      </div>
+      <div class="board" id="tuBoard"></div>
+      <div class="tu-quiz" id="tuQuiz"></div>
+      <div class="seg-nav" id="tuNav"></div>
+    </div>
+    <div class="card">
+      <div class="controls" style="margin-top:0">
+        <button class="btn green" id="tuPlayBtn" onclick="tuToggle()">▶ 開始聽講</button>
+        <button class="btn ghost" onclick="tuReplay()">🔁 這段再聽一次</button>
+        <button class="btn ghost" id="tuPrevBtn" onclick="tuGo(-1)">⏮ 上一段</button>
+        <button class="btn" id="tuNextBtn" onclick="tuGo(1)">下一段 ⏭</button>
+      </div>
+      <div class="chip-row"><span class="ctrl-label">語速</span><div class="chips" id="tuSpeed"></div></div>
+      <div class="chip-row"><span class="ctrl-label">聲音</span><div class="chips" id="tuSound"></div></div>
+      <div class="hint" id="tuVoiceNote" style="display:none"></div>
+      <div class="hint" id="tuHint">💡 按「開始聽講」，講師會一邊說明、一邊播放動畫，字幕會同步顯示，重點會整理在字幕下方。每一段最後有一個小問題，答對了才能進下一段。聽不清楚可以按「這段再聽一次」，或點例句旁的 🔊 再聽一次。</div>
+    </div>
+    <div class="info-box">
+      <b class="ttl">📌 建議學習順序</b>
+      <div>① 先在這裡<span class="hlt">跟著講師聽完 10 段講解</span>，每段的小問題都答對再往下。</div>
+      <div>② 想複習某個時態，可以到<span class="hlt">「分步講解」或「時態時間軸」</span>自己操作看看。</div>
+      <div>③ 最後到<span class="hl">「動詞變身」和「句子組裝闖關」練習</span>，成績會存在<span class="hlg">「學習紀錄」</span>，可以回看錯題、重練。</div>
+    </div>
+  </div>
+
+  <!-- ===== Tab 1：分步講解 ===== -->
+  <div class="panel" id="tab1">
+    <div class="card">
+      <canvas id="cvSteps" class="cv"></canvas>
+      <div class="steps-nav" id="stepNav"></div>
+    </div>
+    <div class="card step-card" id="stepCard"></div>
+    <div class="controls">
+      <button class="btn ghost" id="stepPrev" onclick="stepGo(-1)">◀ 上一步</button>
+      <button class="btn blue" id="stepNext" onclick="stepGo(1)">下一步 ▶</button>
+      <button class="btn green" id="stepPlayBtn" onclick="stepToggle()">▶ 自動播放</button>
+      <button class="btn ghost" onclick="stepReset()">↺ 重置</button>
+    </div>
+    <div class="hint">💡 操作：按「下一步」逐步講解，或按「自動播放」每 7 秒自動換下一步；點上方圓圈可直接跳到該步驟。</div>
+    <div class="info-box">
+      <b class="ttl">📌 本課重點</b>
+      <div>① 判斷時態的第一步：先找<span class="hlt">時間線索</span>（every day／now／yesterday／tomorrow）。</div>
+      <div>② <span class="hl">助動詞 do／does／did／will 後面一定接原形動詞</span>，這是最常考的易錯點！</div>
+      <div>③ <span class="hlg">現在進行式一定要有 be 動詞：am／is／are + V-ing</span>。</div>
+    </div>
+  </div>
+
+  <!-- ===== Tab 2：時態時間軸 ===== -->
+  <div class="panel" id="tab2">
+    <div class="card">
+      <canvas id="cvTl" class="cv"></canvas>
+      <div class="sentence en" id="tlSentence"></div>
+      <div class="alt-line en" id="tlAlt"></div>
+      <div class="rule-note" id="tlRule"></div>
+      <div class="sigs" id="tlSigs"></div>
+    </div>
+    <div class="card">
+      <div class="chip-row"><span class="ctrl-label">主詞</span><div class="chips" id="tlSubj"></div></div>
+      <div class="chip-row"><span class="ctrl-label">動作</span><div class="chips" id="tlVerb"></div></div>
+      <div class="chip-row"><span class="ctrl-label">時態</span><div class="chips" id="tlTense"></div></div>
+      <div class="chip-row"><span class="ctrl-label">句型</span><div class="chips" id="tlForm"></div></div>
+      <div class="controls">
+        <button class="btn green" id="tlPlayBtn" onclick="tlToggle()">▶ 自動播放</button>
+        <button class="btn ghost" onclick="tlReset()">↺ 重置</button>
+      </div>
+      <div class="hint">💡 操作：選「主詞、動作、時態、句型」，時間軸和句子會一起變化；按「自動播放」四種時態輪流示範。紅字是動詞變化的地方。</div>
+    </div>
+    <div class="info-box">
+      <b class="ttl">📌 時間軸重點</b>
+      <div>① <span class="hl">第三人稱單數（he／she／it）只在「現在簡單式肯定句」加 -s／-es</span>；否定、疑問句改用 doesn't／Does，動詞回原形。</div>
+      <div>② <span class="hlt">未來式 will ＝ be going to</span>，後面都接原形動詞；won't ＝ will not。</div>
+      <div>③ 口訣：<span class="hlg">過去看 did、現在看 do／does、未來看 will，正在進行看 be + V-ing</span>。</div>
+    </div>
+  </div>
+
+  <!-- ===== Tab 3：動詞變身 ===== -->
+  <div class="panel" id="tab3">
+    <div class="card">
+      <canvas id="cvTf" class="cv"></canvas>
+      <div class="rule-note" id="tfRule"></div>
+    </div>
+    <div class="card">
+      <div class="chip-row"><span class="ctrl-label">動詞</span><div class="chips" id="tfVerbs"></div></div>
+      <div class="chip-row"><span class="ctrl-label">變身</span><div class="chips" id="tfKinds"></div></div>
+      <div class="controls">
+        <button class="btn green" id="tfPlayBtn" onclick="tfToggle()">▶ 依序變身</button>
+        <button class="btn blue" onclick="tfReplay()">🔁 再播一次</button>
+        <button class="btn ghost" onclick="tfRandom()">🎲 隨機換字</button>
+        <button class="btn ghost" onclick="tfReset()">↺ 重置</button>
+      </div>
+      <div class="hint">💡 操作：先點一個動詞，再點「三單／V-ing／過去式」。紅色字母會掉下去、彩色字母會飛進來；不規則動詞會整個翻牌。</div>
+    </div>
+    <div class="card quiz" id="tqCard">
+      <h3><span id="tqTitle">🎯 變身小測驗（每輪 10 題）</span><span class="score" id="tqScore"></span></h3>
+      <div class="q" id="tqQ"></div>
+      <div class="opt-grid" id="tqOpts"></div>
+      <div class="feedback" id="tqFb"></div>
+      <div class="controls"><button class="btn blue" id="tqNextBtn" onclick="tqNext()">下一題 ➡</button></div>
+    </div>
+    <div class="info-box">
+      <b class="ttl">📌 動詞拼字規則</b>
+      <div>① 三單 -s／-es：一般加 s；字尾 <span class="hlt">s、x、sh、ch、o 加 es</span>；<span class="hl">子音 + y → 去 y 加 ies</span>（母音 + y 直接加 s，如 plays）。</div>
+      <div>② V-ing：<span class="hlt">字尾不發音的 e → 去 e 加 ing</span>（write → writing）；<span class="hl">單音節、一個母音 + 一個子音結尾 → 重複字尾子音</span>（swim → swimming）。</div>
+      <div>③ 過去式：字尾 e 加 d；子音 + y 去 y 加 ied；<span class="hlg">不規則動詞（go → went、eat → ate）一定要背</span>。</div>
+    </div>
+  </div>
+
+  <!-- ===== Tab 4：句子組裝闖關 ===== -->
+  <div class="panel" id="tab4">
+    <div class="card">
+      <div class="asm-top">
+        <div class="asm-zh"><span class="lbl">請翻成英文：</span><span id="asmZh"></span> <span id="asmMode"></span></div>
+        <div class="score" id="asmScore"></div>
+      </div>
+      <canvas id="cvAsm" class="cv mini"></canvas>
+      <div id="asmArea">
+        <div class="zone-label">📝 作答區（依英文語序排好）</div>
+        <div class="zone answer" id="asmAnswer" data-ph="把字卡拖曳到這裡，或直接點一下字卡"></div>
+        <div class="preview" id="asmPreview"></div>
+        <div class="zone-label">🧩 字卡區（小心！其中有一張是陷阱卡）</div>
+        <div class="zone bank" id="asmBank" data-ph="字卡都用完了"></div>
+      </div>
+      <div class="legend">
+        <span class="r-S">主詞</span><span class="r-V">動詞／助動詞</span><span class="r-O">受詞</span>
+        <span class="r-P">地點／方式</span><span class="r-T">時間／頻率</span>
+      </div>
+      <div class="controls">
+        <button class="btn green" id="asmCheckBtn" onclick="asmCheck()">🔍 檢查答案</button>
+        <button class="btn ghost" id="asmClearBtn" onclick="asmClear()">↺ 清空重排</button>
+        <button class="btn ghost" id="asmHintBtn" onclick="asmToggleHint()">💡 顯示詞性顏色</button>
+        <button class="btn blue" id="asmNextBtn" onclick="asmNext()">下一題 ➡</button>
+        <button class="btn purple" onclick="asmStart()">🔁 再來一輪</button>
+      </div>
+      <div class="feedback" id="asmFb"></div>
+      <div class="hint">💡 操作：拖曳字卡排序（也可以直接點字卡移上／移下），句首字母和句尾標點會自動加上。每輪 6 題，第一次就答對才得分。</div>
+    </div>
+    <div class="info-box">
+      <b class="ttl">📌 句子組裝重點</b>
+      <div>① 英文基本語序：<span class="hlt">主詞 → 動詞 → 受詞／地點 → 時間</span>。</div>
+      <div>② <span class="hl">疑問句把助動詞（Do／Does／Did／Will）或 be 動詞移到句首</span>，後面接主詞。</div>
+      <div>③ <span class="hlg">時間詞通常放句尾，也可以放句首；頻率副詞（usually、always）放在一般動詞前面</span>。</div>
+    </div>
+  </div>
+
+  <!-- ===== Tab 5：學習紀錄 ===== -->
+  <div class="panel" id="tab5">
+    <div class="card">
+      <canvas id="cvRec" class="cv rec"></canvas>
+      <div class="stat-cards" id="recCards"></div>
+    </div>
+    <div class="card">
+      <div class="controls" style="margin-top:0">
+        <button class="btn green" id="recRetryTq" onclick="recRetry('tq')">🔁 重練變身錯題</button>
+        <button class="btn purple" id="recRetryAsm" onclick="recRetry('asm')">🔁 重練組裝錯題</button>
+        <label class="chk"><input type="checkbox" id="recWrongOnly" onchange="recRenderList()"> 回看時只顯示錯題</label>
+        <button class="btn ghost" onclick="recClear()">🗑 清除所有紀錄</button>
+      </div>
+      <div class="hint" id="recStoreNote">💾 每答一題就自動儲存在這台電腦的瀏覽器裡；換電腦、換瀏覽器或清除瀏覽資料後就看不到了。</div>
+      <h3 class="rec-h">🗂 歷次作答紀錄（點一列展開回看）</h3>
+      <div id="recList"></div>
+    </div>
+    <div class="info-box">
+      <b class="ttl">📌 怎麼用學習紀錄</b>
+      <div>① <span class="hl">錯題重練只出「最近一次還答錯」的題目</span>；重練時答對，就會從待加強清單移除。</div>
+      <div>② <span class="hlt">看弱點統計裡正確率最低、標 ⚠ 的那一列</span>，回到對應分頁再複習一次。</div>
+      <div>③ <span class="hlg">每答一題就自動儲存</span>，中途離開也不會遺失；沒作答的回合不會留下紀錄。</div>
+    </div>
+  </div>
+
+</div>
+<script>
+/* ===== 1. 狀態與常量 ===== */
+var dpr = window.devicePixelRatio || 1;
+var C = {};
+var activeTab = 0;
+var TENSE_KEYS = ['ps', 'pp', 'past', 'fut'];
+var TENSES = {
+  ps:   { name: '現在簡單式', en: 'Simple Present',      tag: '🔁 一再重複：習慣、事實' },
+  pp:   { name: '現在進行式', en: 'Present Progressive', tag: '⏳ 此刻正在進行中' },
+  past: { name: '過去簡單式', en: 'Simple Past',         tag: '✅ 已經發生，也結束了' },
+  fut:  { name: '未來式',     en: 'Simple Future',       tag: '🔮 還沒發生（將來）' }
+};
+var FORMULAS = {
+  ps:   { aff: 'S + 原形V（三單 V-s / V-es）', neg: "S + don't / doesn't + 原形V", q: 'Do / Does + S + 原形V ?' },
+  pp:   { aff: 'S + am / is / are + V-ing', neg: 'S + am / is / are + not + V-ing', q: 'Am / Is / Are + S + V-ing ?' },
+  past: { aff: 'S + 過去式V（V-ed / 不規則）', neg: "S + didn't + 原形V", q: 'Did + S + 原形V ?' },
+  fut:  { aff: 'S + will + 原形V', neg: "S + won't + 原形V", q: 'Will + S + 原形V ?' }
+};
+var SIGNALS = {
+  ps:   ['always', 'usually', 'often', 'sometimes', 'every day', 'on Sundays'],
+  pp:   ['now', 'right now', 'at the moment', 'Look!', 'Listen!'],
+  past: ['yesterday', 'last night', 'last week', 'two days ago', 'in 2020'],
+  fut:  ['tomorrow', 'next week', 'next Sunday', 'soon', 'in the future']
+};
+var TIMEW = { ps: 'every day', pp: 'now', past: 'yesterday', fut: 'tomorrow' };
+var SUBJ = {
+  I:    { be: 'am',  third: false, zh: '我' },
+  you:  { be: 'are', third: false, zh: '你' },
+  he:   { be: 'is',  third: true,  zh: '他' },
+  she:  { be: 'is',  third: true,  zh: '她' },
+  we:   { be: 'are', third: false, zh: '我們' },
+  they: { be: 'are', third: false, zh: '他們' }
+};
+/* 動詞三態：[三單, V-ing, 過去式] */
+var VF = {
+  play: ['plays', 'playing', 'played'],    watch: ['watches', 'watching', 'watched'],
+  fix: ['fixes', 'fixing', 'fixed'],       go: ['goes', 'going', 'went'],
+  study: ['studies', 'studying', 'studied'], cry: ['cries', 'crying', 'cried'],
+  like: ['likes', 'liking', 'liked'],      dance: ['dances', 'dancing', 'danced'],
+  write: ['writes', 'writing', 'wrote'],   make: ['makes', 'making', 'made'],
+  have: ['has', 'having', 'had'],          swim: ['swims', 'swimming', 'swam'],
+  run: ['runs', 'running', 'ran'],         stop: ['stops', 'stopping', 'stopped'],
+  shop: ['shops', 'shopping', 'shopped'],  eat: ['eats', 'eating', 'ate'],
+  drink: ['drinks', 'drinking', 'drank'],  buy: ['buys', 'buying', 'bought']
+};
+var TL = {
+  play:  { obj: 'basketball',  emoji: '🏀', zh: '打籃球' },
+  study: { obj: 'English',     emoji: '📘', zh: '讀英文' },
+  eat:   { obj: 'breakfast',   emoji: '🍳', zh: '吃早餐' },
+  go:    { obj: 'to school',   emoji: '🏫', zh: '去上學' },
+  watch: { obj: 'TV',          emoji: '📺', zh: '看電視' },
+  swim:  { obj: 'in the pool', emoji: '🏊', zh: '在泳池游泳' },
+  write: { obj: 'a letter',    emoji: '✉️', zh: '寫信' }
+};
+var KIND = {
+  s:   { name: '第三人稱單數', short: 'V-s / V-es' },
+  ing: { name: '現在分詞',     short: 'V-ing' },
+  ed:  { name: '過去式',       short: 'V-ed' }
+};
+var STEPS = [
+  { kind: 'intro', label: '時態是什麼', html:
+    '<h2>🕰️ 步驟 1：時態是什麼？</h2>' +
+    '<p>中文說「我<b>昨天</b>打球」「我<b>明天</b>打球」，動詞「打」都不變；但<b>英文的動詞會「變身」</b>，用不同的形式告訴你事情發生的時間。</p>' +
+    '<div class="ex-list en"><div>He <b class="v">played</b> basketball yesterday. <span class="zh">（過去）</span></div>' +
+    '<div>He <b class="v">is playing</b> basketball now. <span class="zh">（現在正在）</span></div>' +
+    '<div>He <b class="v">will play</b> basketball tomorrow. <span class="zh">（未來）</span></div></div>' +
+    '<p class="tip">🔎 判斷時態的訣竅：先找句子裡的「時間線索」，再決定動詞要怎麼變。</p>' },
+  { kind: 'tense', tense: 'ps', emoji: '🏀', label: '現在簡單式', html:
+    '<h2 style="color:var(--success)">🔁 步驟 2：現在簡單式（Simple Present）</h2>' +
+    '<p><b>用途：</b>① 習慣、經常重複的動作　② 事實、不變的真理</p>' +
+    '<div class="formula">主詞 + 原形動詞　／　第三人稱單數（he、she、it）+ V-s / V-es</div>' +
+    '<div class="ex-list en"><div>I <b class="v">play</b> basketball every day.</div>' +
+    '<div>Tom <b class="v">plays</b> basketball every day.</div>' +
+    '<div>The sun <b class="v">rises</b> in the east. <span class="zh">（真理）</span></div></div>' +
+    'SIGS:ps' +
+    '<div class="oops">⚠️ 易錯：<span class="en">He <s>play</s> ✗ → He <b>plays</b> ✓</span>；否定、疑問用 <span class="en">don\'t / doesn\'t、Do / Does</span>，後面的動詞要回到原形。</div>' },
+  { kind: 'tense', tense: 'pp', emoji: '📖', label: '現在進行式', html:
+    '<h2 style="color:var(--warning)">⏳ 步驟 3：現在進行式（Present Progressive）</h2>' +
+    '<p><b>用途：</b>說話的「這一刻」正在進行的動作</p>' +
+    '<div class="formula">主詞 + am / is / are + V-ing</div>' +
+    '<div class="ex-list en"><div>I <b class="v">am reading</b> a book now.</div>' +
+    '<div>Look! The kids <b class="v">are playing</b> in the park.</div>' +
+    '<div>She <b class="v">is swimming</b> right now.</div></div>' +
+    'SIGS:pp' +
+    '<div class="oops">⚠️ 易錯：不能漏掉 be 動詞：<span class="en">I <s>reading</s> ✗ → I <b>am reading</b> ✓</span>。be 動詞跟著主詞：I → am；he／she／it → is；you／we／they → are。</div>' },
+  { kind: 'tense', tense: 'past', emoji: '📺', label: '過去簡單式', html:
+    '<h2 style="color:var(--secondary)">✅ 步驟 4：過去簡單式（Simple Past）</h2>' +
+    '<p><b>用途：</b>過去某個時間已經發生、而且已經結束的事</p>' +
+    '<div class="formula">主詞 + 過去式動詞（V-ed 或不規則變化）</div>' +
+    '<div class="ex-list en"><div>I <b class="v">watched</b> TV last night.</div>' +
+    '<div>We <b class="v">went</b> to Tainan two days ago.</div>' +
+    '<div>She <b class="v">studied</b> English yesterday.</div></div>' +
+    'SIGS:past' +
+    '<div class="oops">⚠️ 易錯：否定、疑問用 did，動詞回到原形：<span class="en">Did you <s>went</s> ✗ → Did you <b>go</b> ✓</span>；過去式不分人稱，主詞是誰都一樣。</div>' },
+  { kind: 'tense', tense: 'fut', emoji: '🌧️', label: '未來式', html:
+    '<h2 style="color:var(--purple)">🔮 步驟 5：未來式（Simple Future）</h2>' +
+    '<p><b>用途：</b>將來才會發生的事、預測或計畫</p>' +
+    '<div class="formula">主詞 + will + 原形動詞　＝　主詞 + am / is / are going to + 原形動詞</div>' +
+    '<div class="ex-list en"><div>It <b class="v">will rain</b> tomorrow.</div>' +
+    '<div>I <b class="v">am going to visit</b> my grandma next Sunday.</div>' +
+    '<div>They <b class="v">won\'t come</b> next week. <span class="zh">（won\'t ＝ will not）</span></div></div>' +
+    'SIGS:fut' +
+    '<p>📝 國中階段 will 和 be going to 常可互換；<b>已經計畫好的事</b>較常用 be going to。</p>' +
+    '<div class="oops">⚠️ 易錯：will 後面一定接原形：<span class="en">He will <s>goes</s> ✗ → He will <b>go</b> ✓</span></div>' },
+  { kind: 'sum', label: '總整理', html:
+    '<h2>🏁 步驟 6：四大時態總整理</h2>' +
+    '<table class="sum"><tr><th>時態</th><th>公式</th><th>時間線索</th><th>例句</th></tr>' +
+    '<tr><td class="tn" style="background:var(--success)">現在簡單式</td><td>S + V／V-s,es</td><td class="en">every day, usually</td><td class="en">He <b class="hl">plays</b> basketball every day.</td></tr>' +
+    '<tr><td class="tn" style="background:var(--warning)">現在進行式</td><td>S + am/is/are + V-ing</td><td class="en">now, Look!</td><td class="en">He <b class="hl">is playing</b> basketball now.</td></tr>' +
+    '<tr><td class="tn" style="background:var(--secondary)">過去簡單式</td><td>S + V-ed／不規則</td><td class="en">yesterday, last week</td><td class="en">He <b class="hl">played</b> basketball yesterday.</td></tr>' +
+    '<tr><td class="tn" style="background:var(--purple)">未來式</td><td>S + will + 原形V</td><td class="en">tomorrow, next week</td><td class="en">He <b class="hl">will play</b> basketball tomorrow.</td></tr></table>' +
+    '<p class="tip">🎮 學完了？到「時態時間軸」自己造句，再去「句子組裝闖關」挑戰看看！</p>' }
+];
+var ASM = [
+  { zh: '他每天早上喝牛奶。', tense: 'ps', end: '.', toks: [['he','S'],['drinks','V'],['milk','O'],['every morning','T']], dis: 'drink',
+    tip: 'every morning 表示習慣 → 現在簡單式；主詞 he 是第三人稱單數，動詞要加 s：drinks。' },
+  { zh: '我的姊姊現在正在看電視。', tense: 'pp', end: '.', toks: [['my sister','S'],['is','V'],['watching','V'],['TV','O'],['now','T']], dis: 'watches',
+    tip: 'now 表示此刻正在進行 → is + V-ing；主詞 my sister 是單數，用 is。' },
+  { zh: '我們昨天去了動物園。', tense: 'past', end: '.', toks: [['we','S'],['went','V'],['to the zoo','P'],['yesterday','T']], dis: 'go',
+    tip: 'yesterday → 過去簡單式；go 的過去式是不規則的 went。' },
+  { zh: '他們明天會去打棒球。', tense: 'fut', end: '.', toks: [['they','S'],['will','V'],['play','V'],['baseball','O'],['tomorrow','T']], dis: 'played',
+    tip: 'tomorrow → 未來式；will 後面接原形動詞 play。' },
+  { zh: '艾咪喜歡狗嗎？', tense: 'ps', end: '?', toks: [['does','V'],['Amy','S'],['like','V'],['dogs','O']], dis: 'likes',
+    tip: '現在簡單式疑問句：Does + 主詞 + 原形動詞？用了 does，動詞要回到原形 like。' },
+  { zh: '我上個週末沒有讀書。', tense: 'past', end: '.', toks: [['I','S'],["didn't",'V'],['study','V'],['last weekend','T']], dis: 'studied',
+    tip: "過去式否定：didn't + 原形動詞，所以是 study，不是 studied。" },
+  { zh: '那些男孩現在正在河裡游泳。', tense: 'pp', end: '.', toks: [['the boys','S'],['are','V'],['swimming','V'],['in the river','P'],['now','T']], dis: 'swiming',
+    tip: '主詞 the boys 是複數 → are；swim 要重複 m 再加 ing：swimming。' },
+  { zh: '我爸爸通常搭公車上班。', tense: 'ps', end: '.', toks: [['my father','S'],['usually','T'],['goes','V'],['to work','P'],['by bus','P']], dis: 'go',
+    tip: '頻率副詞 usually 放在一般動詞前面；主詞 my father 是第三人稱單數 → goes。' },
+  { zh: '你明天會去上學嗎？', tense: 'fut', end: '?', toks: [['will','V'],['you','S'],['go','V'],['to school','P'],['tomorrow','T']], dis: 'went',
+    tip: '未來式疑問句：Will + 主詞 + 原形動詞？' },
+  { zh: '她昨晚寫了一封信。', tense: 'past', end: '.', toks: [['she','S'],['wrote','V'],['a letter','O'],['last night','T']], dis: 'writes',
+    tip: 'last night → 過去簡單式；write 的過去式是不規則的 wrote。' }
+];
+var TAB = { tutor: 0, steps: 1, tl: 2, tf: 3, asm: 4, rec: 5 };
+/* 講稿：每段 = 畫面 scene + 多行講解 lines（say 依序朗讀；board 為筆記區重點；cue 切換畫面）+ 段末小問題 quiz */
+function Z(t) { return ['zh', t]; }
+function E(t) { return ['en', t]; }
+function L(say, board, cue) { return { say: say, board: board || null, cue: cue || null }; }
+var LESSON = [
+  { title: '開場：什麼是時態？', scene: { type: 'intro' }, lines: [
+    L([Z('嗨！歡迎來到國中英文的四大時態。我會一步一步帶你學，每一段最後都有一個小問題，答對了就可以繼續往下。')]),
+    L([Z('先想一想：中文說「我昨天打球」、「我明天打球」，「打」這個字有沒有改變？')]),
+    L([Z('沒有，對吧？中文是靠「昨天」、「明天」這些時間詞，告訴你事情什麼時候發生。')], ['N', '中文：靠時間詞表示時間，動詞不變。']),
+    L([Z('可是英文不一樣，英文的動詞會跟著時間「變身」。仔細聽：')], ['N', '英文：動詞會跟著時間「變身」。']),
+    L([E('He played basketball yesterday.')], ['E', 'He <b>played</b> basketball yesterday.', '過去']),
+    L([E('He is playing basketball now.')], ['E', 'He <b>is playing</b> basketball now.', '現在正在']),
+    L([E('He will play basketball tomorrow.')], ['E', 'He <b>will play</b> basketball tomorrow.', '未來']),
+    L([Z('同一個動詞'), E('play'), Z('，變成了'), E('played, is playing, will play'), Z('。動詞跟著時間改變形式，就叫做「時態」。')], ['F', '時態：動詞跟著「時間」改變形式'])
+  ], quiz: { q: '英文用什麼方式表示事情發生的時間？', opts: ['只靠時間詞，動詞永遠不變', '動詞會改變形式（時態），也常搭配時間詞', '只靠說話的語調'], ans: 1,
+    why: [Z('英文的動詞會跟著時間變化，這就是時態；句子裡通常也會有時間詞幫忙提示。')] } },
+
+  { title: '現在簡單式（一）：習慣與事實', scene: { type: 'tense', tense: 'ps', emoji: '🏀' }, lines: [
+    L([Z('第一個時態：現在簡單式。看看時間軸，綠色的點一個接一個，從過去一直到未來，代表一再重複發生的事。')]),
+    L([Z('現在簡單式用在兩種情況。第一種是習慣，也就是你經常在做的事，例如：')], ['N', '用途①：習慣、經常做的事']),
+    L([E('I play basketball every day.')], ['E', 'I <b>play</b> basketball every day.', '我每天打籃球。']),
+    L([Z('第二種是事實，或是不變的真理，例如：')], ['N', '用途②：事實、不變的真理']),
+    L([E('The sun rises in the east.')], ['E', 'The sun <b>rises</b> in the east.', '太陽從東邊升起。']),
+    L([Z('公式很簡單：主詞，加上原形動詞。')], ['F', '主詞 + 原形動詞'])
+  ], quiz: { q: '下面哪一句是在說「習慣」？', opts: ['I play basketball every day.', 'I am playing basketball now.', 'I played basketball yesterday.'], ans: 0, en: true,
+    why: [E('every day'), Z('表示每天都這樣做，是習慣，所以用現在簡單式。')] } },
+
+  { title: '現在簡單式（二）：第三人稱單數', scene: { type: 'tense', tense: 'ps', emoji: '📘' }, lines: [
+    L([Z('現在簡單式有一個非常重要的規則！當主詞是第三人稱單數，像是'), E('he, she, it'), Z('，或是一個人的名字，動詞後面要加 s 或 es。')],
+      ['W', '主詞是 he／she／it 或一個人（第三人稱單數）→ 動詞加 -s／-es']),
+    L([E('Tom plays basketball every day.')], ['E', 'Tom <b>plays</b> basketball every day.', 'Tom 每天打籃球。']),
+    L([Z('大部分動詞直接加 s；字尾是 s、x、sh、ch、o 的加 es，例如'), E('watch, watches'), Z('；子音加 y 結尾的，要去 y 加 ies，例如'), E('study, studies'), Z('。')],
+      ['F', '一般 → 加 s｜s、x、sh、ch、o → 加 es｜子音 + y → 去 y 加 ies'], { type: 'tf', verb: 'study', kind: 's' }),
+    L([Z('常見的時間線索有：'), E('always, usually, often, sometimes, every day'), Z('。看到這些字，就要想到現在簡單式。')], ['S', 'ps'], { type: 'tense', tense: 'ps', emoji: '📘' })
+  ], quiz: { q: 'She ___ English every day.', opts: ['study', 'studies', 'studying', 'studied'], ans: 1, en: true,
+    sayQ: [Z('小問題：選出正確的動詞。'), E('She, blank, English every day.')],
+    why: [Z('主詞'), E('she'), Z('是第三人稱單數，'), E('study'), Z('是子音加 y 結尾，要去 y 加 ies，變成'), E('studies'), Z('。')] } },
+
+  { title: '現在簡單式（三）：否定句與疑問句', scene: { type: 'tense', tense: 'ps', emoji: '🏀', formula: FORMULAS.ps.q }, lines: [
+    L([Z('現在簡單式的否定句和疑問句，要請助動詞'), E('do'), Z('或'), E('does'), Z('來幫忙。主詞是第三人稱單數時，用'), E('does'), Z('。')],
+      ['F', "否定：主詞 + don't／doesn't + 原形動詞<br>疑問：Do／Does + 主詞 + 原形動詞？"]),
+    L([E("He doesn't play basketball.")], ['E', "He <b>doesn't play</b> basketball.", '他不打籃球。']),
+    L([E('Does he play basketball?')], ['E', '<b>Does</b> he <b>play</b> basketball?', '他打籃球嗎？']),
+    L([Z('重點來了！用了'), E('does'), Z('，後面的動詞就要回到原形，不能再加 s。')], ['W', "用了 does／doesn't，動詞回原形：Does he <s>plays</s> ✗ → Does he <b>play</b> ✓"])
+  ], quiz: { q: 'Does your brother ___ dogs?', opts: ['like', 'likes', 'liking', 'liked'], ans: 0, en: true,
+    sayQ: [Z('小問題：'), E('Does your brother, blank, dogs?')],
+    why: [Z('句子已經用了'), E('does'), Z('，後面的動詞要用原形'), E('like'), Z('。')] } },
+
+  { title: '現在進行式：正在發生的事', scene: { type: 'tense', tense: 'pp', emoji: '📖' }, lines: [
+    L([Z('第二個時態：現在進行式。看時間軸，橘色的波浪停在「現在」這一刻，表示動作正在進行中。')]),
+    L([Z('公式是：主詞，加上'), E('am, is, are'), Z('，再加上動詞 ing。')], ['F', '主詞 + am／is／are + V-ing']),
+    L([E('Look! The kids are playing in the park.')], ['E', 'Look! The kids <b>are playing</b> in the park.', '你看！孩子們正在公園玩。']),
+    L([Z('be 動詞要跟著主詞：'), E('I'), Z('用'), E('am'), Z('；'), E('he, she, it'), Z('用'), E('is'), Z('；'), E('you, we, they'), Z('用'), E('are'), Z('。')],
+      ['N', 'I → am｜he、she、it → is｜you、we、they → are']),
+    L([Z('常見的時間線索有：'), E('now, right now, at the moment'), Z('，還有放在句子開頭的'), E('Look!'), Z('和'), E('Listen!'), Z('。')], ['S', 'pp']),
+    L([Z('注意，現在進行式一定要有 be 動詞，不能只寫動詞 ing。')], ['W', 'I <s>reading</s> ✗ → I <b>am reading</b> ✓'])
+  ], quiz: { q: 'Listen! My sister ___ in her room.', opts: ['sings', 'is singing', 'sang', 'will sing'], ans: 1, en: true,
+    sayQ: [Z('小問題：'), E('Listen! My sister, blank, in her room.')],
+    why: [E('Listen!'), Z('表示這一刻正在發生；主詞'), E('my sister'), Z('是單數，所以用'), E('is singing'), Z('。')] } },
+
+  { title: '拼字規則：動詞加 ing', scene: { type: 'tf', verb: 'play', kind: 'ing' }, lines: [
+    L([Z('動詞加 ing 的時候，大部分直接加就好，例如'), E('play, playing'), Z('。但是有兩個拼字規則要特別注意。')], ['N', '一般動詞：直接加 ing（play → playing）'], { type: 'tf', verb: 'play', kind: 'ing' }),
+    L([Z('第一，字尾是不發音的 e，要先去掉 e，再加 ing。例如'), E('write, writing'), Z('。')], ['F', '字尾不發音的 e → 去 e 加 ing（write → writing）'], { type: 'tf', verb: 'write', kind: 'ing' }),
+    L([Z('第二，單音節的字，如果是一個母音加一個子音結尾，要重複最後一個子音，再加 ing。例如'), E('swim, swimming'), Z('，還有'), E('run, running'), Z('。')],
+      ['F', '單音節、一個母音 + 一個子音結尾 → 重複字尾再加 ing（swim → swimming）'], { type: 'tf', verb: 'swim', kind: 'ing' })
+  ], quiz: { q: 'run 的 V-ing 是哪一個？', opts: ['runing', 'running', 'runnning', 'ran'], ans: 1, en: true,
+    sayQ: [Z('小問題：'), E('run'), Z('加上 ing，要怎麼拼？')],
+    why: [E('run'), Z('是一個母音 u 加一個子音 n 結尾，要重複 n，變成'), E('running'), Z('。')] } },
+
+  { title: '過去簡單式：已經結束的事', scene: { type: 'tense', tense: 'past', emoji: '📺' }, lines: [
+    L([Z('第三個時態：過去簡單式。看時間軸，藍色箭頭往回指向過去，打勾代表事情已經發生，而且結束了。')]),
+    L([Z('公式是：主詞，加上過去式動詞。過去式不分人稱，主詞是誰都一樣。')], ['F', '主詞 + 過去式動詞（不分人稱）']),
+    L([Z('大部分動詞加 ed，例如'), E('watch, watched'), Z('。字尾是 e 的只要加 d，例如'), E('like, liked'), Z('。')],
+      ['N', '一般 → 加 ed（watch → watched）｜字尾 e → 加 d（like → liked）'], { type: 'tf', verb: 'watch', kind: 'ed' }),
+    L([Z('但是有些動詞是不規則變化，整個字都變了，一定要背起來。例如'), E('go, went'), Z('；'), E('eat, ate'), Z('。')],
+      ['W', '不規則動詞要背：go → went、eat → ate、write → wrote'], { type: 'tf', verb: 'go', kind: 'ed' }),
+    L([E('We went to Tainan two days ago.')], ['E', 'We <b>went</b> to Tainan two days ago.', '我們兩天前去了台南。'], { type: 'tense', tense: 'past', emoji: '📺' }),
+    L([Z('常見的時間線索有：'), E('yesterday, last night, last week, two days ago'), Z('。')], ['S', 'past'])
+  ], quiz: { q: 'I ___ to the zoo last Sunday.', opts: ['go', 'goes', 'went', 'will go'], ans: 2, en: true,
+    sayQ: [Z('小問題：'), E('I, blank, to the zoo last Sunday.')],
+    why: [E('last Sunday'), Z('是過去的時間，'), E('go'), Z('的過去式是不規則的'), E('went'), Z('。')] } },
+
+  { title: '過去簡單式：否定句與疑問句', scene: { type: 'tense', tense: 'past', emoji: '📺', formula: FORMULAS.past.q }, lines: [
+    L([Z('過去式的否定句和疑問句，要請助動詞'), E('did'), Z('來幫忙，不管主詞是誰都用'), E('did'), Z('。')],
+      ['F', "否定：主詞 + didn't + 原形動詞<br>疑問：Did + 主詞 + 原形動詞？"]),
+    L([E("I didn't go to school yesterday.")], ['E', "I <b>didn't go</b> to school yesterday.", '我昨天沒有去上學。']),
+    L([E('Did you go to school yesterday?')], ['E', '<b>Did</b> you <b>go</b> to school yesterday?', '你昨天有去上學嗎？']),
+    L([Z('跟'), E('does'), Z('一樣，用了'), E('did'), Z('，後面的動詞就要回到原形。')], ['W', 'Did you <s>went</s> ✗ → Did you <b>go</b> ✓'])
+  ], quiz: { q: 'Did you ___ TV last night?', opts: ['watch', 'watched', 'watching', 'watches'], ans: 0, en: true,
+    sayQ: [Z('小問題：'), E('Did you, blank, TV last night?')],
+    why: [Z('句子用了'), E('did'), Z('，動詞要回到原形'), E('watch'), Z('。')] } },
+
+  { title: '未來式：還沒發生的事', scene: { type: 'tense', tense: 'fut', emoji: '🌧️' }, lines: [
+    L([Z('第四個時態：未來式。看時間軸，紫色虛線指向未來，空心的圓圈代表事情還沒發生。')]),
+    L([Z('公式是：主詞，加上'), E('will'), Z('，再加原形動詞。')], ['F', '主詞 + will + 原形動詞']),
+    L([E('It will rain tomorrow.')], ['E', 'It <b>will rain</b> tomorrow.', '明天會下雨。']),
+    L([Z('也可以用'), E('be going to'), Z('加原形動詞，常用在已經計畫好的事。')], ['F', '＝ 主詞 + am／is／are going to + 原形動詞']),
+    L([E('I am going to visit my grandma next Sunday.')], ['E', 'I <b>am going to visit</b> my grandma next Sunday.', '我下週日要去看奶奶。']),
+    L([Z('否定句用'), E("won't"), Z('，也就是'), E('will not'), Z('。常見的時間線索有：'), E('tomorrow, next week, soon'), Z('。')], ['S', 'fut']),
+    L([Z('記得，'), E('will'), Z('後面一定接原形動詞。')], ['W', 'He will <s>goes</s> ✗ → He will <b>go</b> ✓'])
+  ], quiz: { q: 'He will ___ to Taipei tomorrow.', opts: ['go', 'goes', 'went', 'going'], ans: 0, en: true,
+    sayQ: [Z('小問題：'), E('He will, blank, to Taipei tomorrow.')],
+    why: [E('will'), Z('後面一定接原形動詞，所以是'), E('go'), Z('。')] } },
+
+  { title: '總整理：兩步驟判斷時態', scene: { type: 'sum' }, lines: [
+    L([Z('最後我們來整理。判斷時態只要兩個步驟。')]),
+    L([Z('第一步，找時間線索：'), E('every day'), Z('是現在簡單式，'), E('now'), Z('是現在進行式，'), E('yesterday'), Z('是過去式，'), E('tomorrow'), Z('是未來式。')],
+      ['N', '步驟一：找時間線索 → every day／now／yesterday／tomorrow']),
+    L([Z('第二步，套公式，把動詞變對。')], ['N', '步驟二：套公式，把動詞變對']),
+    L([Z('記住這個口訣：過去看'), E('did'), Z('，現在看'), E('do'), Z('和'), E('does'), Z('，未來看'), E('will'), Z('，正在進行看 be 動詞加 ing。')],
+      ['F', '口訣：過去看 did、現在看 do／does、未來看 will、正在進行看 be + V-ing']),
+    L([Z('還有最重要的一句：助動詞後面，一定接原形動詞！')], ['W', 'do／does／did／will 後面 → 一定接原形動詞'])
+  ], quiz: { q: 'Tom ___ basketball last Sunday.', opts: ['plays', 'played', 'will play', 'is playing'], ans: 1, en: true,
+    sayQ: [Z('最後一題：'), E('Tom, blank, basketball last Sunday.')],
+    why: [E('last Sunday'), Z('是過去的時間，所以用過去式'), E('played'), Z('。')] } }
+];
+var TUTOR_KEY = 'k12-tenses-tutor-v1';
+var TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+var tutor = {
+  seg: 0, line: 0, shown: 0, playing: false, speed: 1, voice: TTS, state: 'idle', token: 0, timer: null, utter: null,
+  scene: { type: 'intro' }, sceneAt: 0, wrong: 0, passed: [], logged: {}, rec: null, voices: { zh: null, en: null }
+};
+var REC_KEY = 'k12-tenses-records-v1';
+var memStore = null;
+var recState = { changeAt: 0, stats: null, open: {} };
+var CAT_NAMES = {
+  's:es': '三單：加 es', 's:ies': '三單：去 y 加 ies', 's:s': '三單：直接加 s', 's:irr': '三單：不規則（has）',
+  'ing:drop': 'V-ing：去 e 加 ing', 'ing:dbl': 'V-ing：重複字尾子音', 'ing:ing': 'V-ing：直接加 ing', 'ing:irr': 'V-ing：不規則',
+  'ed:d': '過去式：加 d', 'ed:ied': '過去式：去 y 加 ied', 'ed:dbl': '過去式：重複字尾子音', 'ed:ed': '過去式：直接加 ed', 'ed:irr': '過去式：不規則'
+};
+var stepState = { i: 0, changeAt: 0, playing: false };
+var tl = { subj: 'he', verb: 'play', tense: 'ps', form: 'aff', changeAt: 0, playing: false };
+var tf = { verb: 'study', kind: null, changeAt: 0, playing: false };
+var tq = { n: 0, score: 0, total: 10, answered: false, cur: null, mode: 'normal', queue: [], rec: null };
+var asm = { round: [], i: 0, score: 0, checked: false, finished: false, hint: false, changeAt: 0, mode: 'normal', rec: null };
+var drag = null;
+
+/* ===== 2. 工具函數（含 dpr 縮放、緩動） ===== */
+function $(id) { return document.getElementById(id); }
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function easeOut(t) { return t * (2 - t); }
+function easeOutBack(t) { var c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hexA(hex, a) {
+  var h = hex.replace('#', '');
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  return 'rgba(' + parseInt(h.substr(0, 2), 16) + ',' + parseInt(h.substr(2, 2), 16) + ',' + parseInt(h.substr(4, 2), 16) + ',' + a + ')';
+}
+var CJK_FONT = '"HarmonyOS Sans","微軟正黑體","Microsoft JhengHei","PingFang TC","Apple Color Emoji","Segoe UI Emoji",sans-serif';
+var EN_FONT = '"Segoe UI","Helvetica Neue",Arial,sans-serif';
+var EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+function font(px, bold, en) { return (bold ? 'bold ' : '') + Math.round(px) + 'px ' + (en ? EN_FONT : CJK_FONT); }
+function fitCanvas(id) {
+  var cv = $(id), r = cv.getBoundingClientRect();
+  if (!r.width || !r.height) return null;
+  var W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, r.width, r.height);
+  return { ctx: ctx, w: r.width, h: r.height };
+}
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function fitFont(ctx, text, size, maxW, bold, en) {
+  ctx.font = font(size, bold, en);
+  var mw = ctx.measureText(text).width;
+  if (mw > maxW) { size = size * maxW / mw; ctx.font = font(size, bold, en); }
+  return size;
+}
+function pill(ctx, text, cx, cy, col, fs, minX, maxX) {
+  ctx.font = font(fs, true);
+  var tw = ctx.measureText(text).width, pw = tw + fs * 1.3, ph = fs * 1.75;
+  cx = clamp(cx, minX + pw / 2, maxX - pw / 2);
+  rr(ctx, cx - pw / 2, cy - ph / 2, pw, ph, ph / 2);
+  ctx.fillStyle = '#fff'; ctx.fill();
+  ctx.fillStyle = hexA(col, 0.12); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, cx, cy + 1);
+}
+function forms(b) { var f = VF[b]; return { b: b, s: f[0], ing: f[1], ed: f[2] }; }
+function classify(b, f, kind) {
+  var last = b.slice(-1);
+  var dbl = /[^aeiouwxy]/.test(last) && f === b + last + (kind === 'ing' ? 'ing' : 'ed');
+  if (kind === 's') {
+    if (/(s|x|sh|ch|o)$/.test(b) && f === b + 'es') return { rule: '字尾是 s、x、sh、ch、o → 加 es', type: 'es' };
+    if (/[^aeiou]y$/.test(b) && f === b.slice(0, -1) + 'ies') return { rule: '子音 + y 結尾 → 去 y 加 ies', type: 'ies' };
+    if (/[aeiou]y$/.test(b) && f === b + 's') return { rule: '母音 + y 結尾 → y 不變，直接加 s', type: 's' };
+    if (f === b + 's') return { rule: '一般動詞 → 直接加 s', type: 's' };
+  } else if (kind === 'ing') {
+    if (/[^e]e$/.test(b) && f === b.slice(0, -1) + 'ing') return { rule: '字尾是不發音的 e → 去 e 再加 ing', type: 'drop' };
+    if (dbl) return { rule: '單音節、一個母音 + 一個子音結尾 → 重複字尾子音再加 ing', type: 'dbl' };
+    if (/y$/.test(b) && f === b + 'ing') return { rule: '字尾是 y → y 不變，直接加 ing', type: 'ing' };
+    if (f === b + 'ing') return { rule: '一般動詞 → 直接加 ing', type: 'ing' };
+  } else {
+    if (/e$/.test(b) && f === b + 'd') return { rule: '字尾是 e → 直接加 d', type: 'd' };
+    if (/[^aeiou]y$/.test(b) && f === b.slice(0, -1) + 'ied') return { rule: '子音 + y 結尾 → 去 y 加 ied', type: 'ied' };
+    if (dbl) return { rule: '單音節、一個母音 + 一個子音結尾 → 重複字尾子音再加 ed', type: 'dbl' };
+    if (/[aeiou]y$/.test(b) && f === b + 'ed') return { rule: '母音 + y 結尾 → y 不變，直接加 ed', type: 'ed' };
+    if (f === b + 'ed') return { rule: '一般動詞 → 直接加 ed', type: 'ed' };
+  }
+  return { rule: '不規則變化：' + b + ' → ' + f + '，要背起來！', type: 'irr', irregular: true };
+}
+function sigHtml(tk) {
+  return '<div class="sigs">🔎 時間線索：' + SIGNALS[tk].map(function (s) {
+    return '<span class="sig" style="--c:' + TENSES[tk].color + '">' + s + '</span>';
+  }).join('') + '</div>';
+}
+
+/* ===== 3. 繪製函數 ===== */
+function drawArc(ctx, x0, x1, ay, cy, a, col, dashed, lw) {
+  var mx = (x0 + x1) / 2, N = 48, end = Math.floor(N * a);
+  if (end < 1) return null;
+  ctx.save();
+  if (dashed) ctx.setLineDash([10, 7]);
+  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath();
+  var px, py;
+  for (var i = 0; i <= end; i++) {
+    var u = i / N;
+    px = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * mx + u * u * x1;
+    py = (1 - u) * (1 - u) * ay + 2 * (1 - u) * u * cy + u * u * ay;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.restore();
+  if (a > 0.97) {
+    var ang = Math.atan2(ay - cy, x1 - mx), s = lw * 3.2;
+    ctx.fillStyle = col; ctx.beginPath();
+    ctx.moveTo(x1, ay);
+    ctx.lineTo(x1 - s * Math.cos(ang - 0.45), ay - s * Math.sin(ang - 0.45));
+    ctx.lineTo(x1 - s * Math.cos(ang + 0.45), ay - s * Math.sin(ang + 0.45));
+    ctx.closePath(); ctx.fill();
+  }
+  return { x: px, y: py };
+}
+function drawEmoji(ctx, e, x, y, size, alpha) {
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.font = Math.round(size) + 'px ' + EMOJI_FONT;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(e, x, y);
+  ctx.restore();
+}
+/* 時間軸場景：o = { tense, a(0~1 出場進度), t(秒), emoji, title, formula, compact, zones } */
+function drawScene(ctx, x, y, w, h, o) {
+  var k = Math.min(w / 900, h / 420), a = o.a == null ? 1 : o.a, t = o.t || 0;
+  var fs = Math.max(12, 18 * k), lw = Math.max(2, 4 * k);
+  var ay = y + h * 0.7, pad = w * 0.05, ax0 = x + pad, ax1 = x + w - pad;
+  var nowX = x + w * 0.5, pastX = x + w * 0.2, futX = x + w * 0.8, zw = w * 0.075;
+  var zTop = y + h * (o.compact ? 0.24 : 0.26), zBot = y + h * 0.94;
+  var T = o.tense ? TENSES[o.tense] : null;
+
+  if (o.compact) {
+    rr(ctx, x + 3, y + 3, w - 6, h - 6, 12);
+    ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.strokeStyle = T ? hexA(T.color, 0.7) : C.border; ctx.lineWidth = 2; ctx.stroke();
+  }
+  var zones = [[ax0, nowX - zw, C.past], [nowX - zw, nowX + zw, C.pp], [nowX + zw, ax1, C.fut]];
+  for (var i = 0; i < 3; i++) {
+    var al = o.zones != null ? clamp(o.zones * 3 - i, 0, 1) * 0.16 : 0.05;
+    ctx.fillStyle = hexA(zones[i][2], al);
+    ctx.fillRect(zones[i][0], zTop, zones[i][1] - zones[i][0], zBot - zTop);
+  }
+  ctx.strokeStyle = '#555'; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(ax0, ay); ctx.lineTo(ax1, ay); ctx.stroke();
+  ctx.fillStyle = '#555'; ctx.beginPath();
+  ctx.moveTo(ax1 + lw * 2, ay); ctx.lineTo(ax1 - lw * 3, ay - lw * 2.5); ctx.lineTo(ax1 - lw * 3, ay + lw * 2.5);
+  ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.setLineDash([6 * k + 2, 5 * k + 2]);
+  ctx.strokeStyle = C.primary; ctx.lineWidth = Math.max(1.5, 2.5 * k);
+  ctx.beginPath(); ctx.moveTo(nowX, zTop + 6); ctx.lineTo(nowX, ay + 10 * k); ctx.stroke(); ctx.restore();
+
+  var ly = ay + Math.max(16, 34 * k);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = font(fs, true);
+  ctx.fillStyle = C.past; ctx.fillText('過去 Past', pastX, ly);
+  ctx.fillStyle = C.primary; ctx.fillText('現在 Now', nowX, ly);
+  ctx.fillStyle = C.fut; ctx.fillText('未來 Future', futX, ly);
+
+  if (o.title) {
+    var ttl = typeof o.title === 'string' ? o.title : T.name;
+    if (o.compact) {
+      ctx.textAlign = 'center';
+      fitFont(ctx, ttl + (T ? '  ' + T.en : ''), Math.max(14, 24 * k), w * 0.92, true);
+      ctx.fillStyle = T ? T.color : C.text;
+      ctx.fillText(ttl + (T ? '  ' + T.en : ''), x + w / 2, y + h * 0.12);
+    } else {
+      ctx.textAlign = 'left';
+      ctx.font = font(Math.max(16, 28 * k), true);
+      ctx.fillStyle = T ? T.color : C.text;
+      ctx.fillText(ttl, ax0, y + h * 0.09);
+      if (T) {
+        var tw = ctx.measureText(ttl).width;
+        ctx.font = font(Math.max(12, 18 * k), false, true); ctx.fillStyle = C.muted;
+        ctx.fillText(T.en, ax0 + tw + 12, y + h * 0.09 + 2);
+      }
+      if (o.formula) {
+        fitFont(ctx, '公式：' + o.formula, Math.max(13, 20 * k), w * 0.9, true);
+        ctx.fillStyle = C.primary;
+        ctx.fillText('公式：' + o.formula, ax0, y + h * 0.18);
+      }
+    }
+  }
+
+  if (!T) {
+    if (o.zones != null) {
+      ctx.textAlign = 'center';
+      ctx.font = font(Math.max(14, 28 * k), true, true); ctx.fillStyle = C.text;
+      ctx.fillText('He  ______  basketball.', nowX, y + h * 0.34);
+      var words = [['played', pastX, C.past], ['is playing', nowX, C.pp], ['will play', futX, C.fut]];
+      for (var j = 0; j < 3; j++) {
+        var wa = clamp(o.zones * 3 - j, 0, 1);
+        ctx.globalAlpha = wa;
+        ctx.font = font(Math.max(14, 30 * k), true, true); ctx.fillStyle = words[j][2];
+        ctx.fillText(words[j][0], words[j][1], y + h * 0.52 + (1 - wa) * 14);
+      }
+      ctx.globalAlpha = 1;
+    }
+    return;
+  }
+
+  var col = T.color, tagY = y + h * 0.33, tagFs = Math.max(12, 18 * k);
+  var eSize = Math.max(18, 44 * k);
+  if (o.tense === 'ps') {
+    var n = 7, sx = ax0 + w * 0.06, step = (ax1 - ax0 - w * 0.12) / (n - 1);
+    for (var d = 0; d < n - 1; d++) {
+      var v2 = clamp(a * n - (d + 1), 0, 1);
+      if (v2 <= 0) continue;
+      ctx.save(); ctx.globalAlpha = v2 * 0.55; ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.5, 2.5 * k);
+      ctx.beginPath(); ctx.moveTo(sx + d * step, ay - 6);
+      ctx.quadraticCurveTo(sx + (d + 0.5) * step, ay - 60 * k, sx + (d + 1) * step, ay - 6);
+      ctx.stroke(); ctx.restore();
+    }
+    for (var m = 0; m < n; m++) {
+      var vis = clamp(a * n - m, 0, 1);
+      if (vis <= 0) continue;
+      ctx.beginPath(); ctx.arc(sx + m * step, ay, Math.max(5, 10 * k) * easeOutBack(vis), 0, Math.PI * 2);
+      ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+    }
+    if (o.emoji && a >= 1) {
+      var seg = (t * 1.1) % (n - 1), i0 = Math.floor(seg), fr = seg - i0;
+      var ex = lerp(sx + i0 * step, sx + (i0 + 1) * step, fr);
+      var ey = ay - eSize * 0.75 - Math.sin(fr * Math.PI) * 45 * k;
+      drawEmoji(ctx, o.emoji, ex, ey, eSize, 1);
+    }
+    pill(ctx, T.tag, nowX, tagY, col, tagFs, x + 6, x + w - 6);
+  } else if (o.tense === 'pp') {
+    var bw = w * 0.16 * a, bh = Math.max(24, 46 * k);
+    if (bw > 4) {
+      rr(ctx, nowX - bw / 2, ay - bh / 2, bw, bh, bh / 2);
+      ctx.fillStyle = hexA(col, 0.25); ctx.fill();
+      ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, 3 * k); ctx.stroke();
+      ctx.save(); ctx.beginPath(); rr(ctx, nowX - bw / 2, ay - bh / 2, bw, bh, bh / 2); ctx.clip();
+      ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, 3 * k); ctx.beginPath();
+      for (var xx = nowX - bw / 2; xx <= nowX + bw / 2; xx += 3) {
+        var yy = ay + Math.sin(xx * 0.09 - t * 6) * bh * 0.22;
+        if (xx === nowX - bw / 2) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+      }
+      ctx.stroke(); ctx.restore();
+    }
+    if (o.emoji) drawEmoji(ctx, o.emoji, nowX, ay - bh / 2 - eSize * 0.6 + Math.sin(t * 5) * 4 * k, eSize, Math.min(1, a * 1.6));
+    pill(ctx, T.tag, nowX, tagY, col, tagFs, x + 6, x + w - 6);
+  } else {
+    var isPast = o.tense === 'past', tx = isPast ? pastX : futX;
+    var p = drawArc(ctx, nowX, tx, ay - lw, ay - h * 0.3, a, col, !isPast, Math.max(2, 3.5 * k));
+    var rad = Math.max(7, 13 * k), ra = clamp(a * 2 - 1, 0, 1);
+    if (ra > 0) {
+      ctx.beginPath(); ctx.arc(tx, ay, rad * easeOutBack(ra), 0, Math.PI * 2);
+      if (isPast) {
+        ctx.fillStyle = col; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = font(rad * 1.2, true); ctx.textAlign = 'center';
+        ctx.fillText('✓', tx, ay + 1);
+      } else {
+        ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = Math.max(2, 3.5 * k); ctx.strokeStyle = col; ctx.stroke();
+      }
+    }
+    if (o.emoji && p) drawEmoji(ctx, o.emoji, p.x, p.y - eSize * 0.7, eSize, isPast ? 1 : 0.55);
+    pill(ctx, T.tag, tx, tagY, col, tagFs, x + 6, x + w - 6);
+  }
+}
+function drawTile(ctx, cx, cy, s, ch, fill, stroke, tc, alpha, sy, fsz, rot) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(cx, cy);
+  if (rot) ctx.rotate(rot);
+  ctx.scale(1, Math.max(sy, 0.02));
+  rr(ctx, -s / 2, -s / 2 + 4, s, s, s * 0.2); ctx.fillStyle = 'rgba(0,0,0,0.08)'; ctx.fill();
+  rr(ctx, -s / 2, -s / 2, s, s, s * 0.2); ctx.fillStyle = fill; ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.stroke();
+  ctx.fillStyle = tc; ctx.font = font(fsz, true, true);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(ch, 0, fsz * 0.04);
+  ctx.restore();
+}
+
+/* ===== 4. 動畫循環（rAF 主循環） ===== */
+function frame(now) {
+  var t = now / 1000;
+  if (activeTab === TAB.tutor) {
+    drawTutor(now, t);
+  } else if (activeTab === TAB.steps) {
+    if (stepState.playing && now - stepState.changeAt > 7000) {
+      if (stepState.i < STEPS.length - 1) stepGo(1); else { stepState.playing = false; stepBtn(); }
+    }
+    drawSteps(now, t);
+  } else if (activeTab === TAB.tl) {
+    if (tl.playing && now - tl.changeAt > 3600) setTense(TENSE_KEYS[(TENSE_KEYS.indexOf(tl.tense) + 1) % 4]);
+    drawTl(now, t);
+  } else if (activeTab === TAB.tf) {
+    if (tf.playing && now - tf.changeAt > 2900) tfAdvance();
+    drawTf(now);
+  } else if (activeTab === TAB.asm) {
+    drawAsm(now, t);
+  } else {
+    drawRec(now);
+  }
+  requestAnimationFrame(frame);
+}
+function drawSteps(now, t) {
+  var c = fitCanvas('cvSteps'); if (!c) return;
+  var s = STEPS[stepState.i], a = easeOut(clamp((now - stepState.changeAt) / 1300, 0, 1));
+  if (s.kind === 'intro') {
+    drawScene(c.ctx, 0, 0, c.w, c.h, { tense: null, zones: a, t: t, title: '時態：動詞會「變身」告訴你時間' });
+  } else if (s.kind === 'sum') {
+    drawSum(c.ctx, c.w, c.h, stepState.changeAt, now, t);
+  } else {
+    drawScene(c.ctx, 0, 0, c.w, c.h, { tense: s.tense, a: a, t: t, emoji: s.emoji, title: true, formula: FORMULAS[s.tense].aff });
+  }
+}
+function drawSum(ctx, w, h, startAt, now, t) {
+  var bw = w / 2, bh = h / 2;
+  for (var i = 0; i < 4; i++) {
+    var la = easeOut(clamp(((now - startAt) - i * 350) / 1000, 0, 1));
+    drawScene(ctx, (i % 2) * bw, Math.floor(i / 2) * bh, bw, bh,
+      { tense: TENSE_KEYS[i], a: la, t: t, compact: true, title: true });
+  }
+}
+function drawTutor(now, t) {
+  var c = fitCanvas('cvTutor'); if (!c) return;
+  var s = tutor.scene, a = easeOut(clamp((now - tutor.sceneAt) / 1300, 0, 1));
+  if (s.type === 'intro') {
+    drawScene(c.ctx, 0, 0, c.w, c.h, { tense: null, zones: a, t: t, title: '時態：動詞會「變身」告訴你時間' });
+  } else if (s.type === 'sum') {
+    drawSum(c.ctx, c.w, c.h, tutor.sceneAt, now, t);
+  } else if (s.type === 'tf') {
+    drawTfCore(c.ctx, c.w, c.h, s.verb, s.kind, tutor.sceneAt, now);
+  } else {
+    drawScene(c.ctx, 0, 0, c.w, c.h, { tense: s.tense, a: a, t: t, emoji: s.emoji, title: true, formula: s.formula || FORMULAS[s.tense].aff });
+  }
+}
+function drawTl(now, t) {
+  var c = fitCanvas('cvTl'); if (!c) return;
+  var a = easeOut(clamp((now - tl.changeAt) / 900, 0, 1));
+  drawScene(c.ctx, 0, 0, c.w, c.h, { tense: tl.tense, a: a, t: t, emoji: TL[tl.verb].emoji, title: true, formula: FORMULAS[tl.tense][tl.form] });
+}
+function drawTf(now) {
+  var c = fitCanvas('cvTf'); if (!c) return;
+  drawTfCore(c.ctx, c.w, c.h, tf.verb, tf.kind, tf.changeAt, now);
+}
+function drawTfCore(ctx, w, h, verb, kd, changeAt, now) {
+  var k = Math.min(w / 900, h / 420);
+  var f = forms(verb), b = f.b, col = kd ? KIND[kd].color : C.text;
+  var pad = w * 0.05;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  var ttl = kd ? '✨ ' + b + ' 的' + KIND[kd].name + '（' + KIND[kd].short + '）' : '✨ 原形動詞：' + b;
+  fitFont(ctx, ttl, Math.max(16, 28 * k), w * 0.9, true);
+  ctx.fillStyle = col; ctx.fillText(ttl, pad, h * 0.1);
+
+  var form = kd ? f[kd] : b;
+  var maxLen = Math.max(b.length, form.length);
+  var tw = Math.min(w * 0.86 / Math.max(maxLen, 5), 84 * Math.max(k, 0.6));
+  var ts = tw * 0.86, fsz = ts * 0.62, wy = h * 0.47, i, sx;
+  if (!kd) {
+    sx = w / 2 - b.length * tw / 2;
+    for (i = 0; i < b.length; i++) drawTile(ctx, sx + i * tw + tw / 2, wy, ts, b[i], '#fff', '#cfd6e0', C.text, 1, 1, fsz);
+    ctx.textAlign = 'center';
+    fitFont(ctx, '👇 在下方選一種變身方式：三單／V-ing／過去式', Math.max(14, 22 * k), w * 0.9, true);
+    ctx.fillStyle = C.muted; ctx.fillText('👇 在下方選一種變身方式：三單／V-ing／過去式', w / 2, h * 0.78);
+    return;
+  }
+  var info = classify(b, form, kd), p = clamp((now - changeAt) / 1900, 0, 1);
+  if (info.irregular) {
+    if (p < 0.45) {
+      var sy = Math.cos(p / 0.45 * Math.PI / 2);
+      sx = w / 2 - b.length * tw / 2;
+      for (i = 0; i < b.length; i++) drawTile(ctx, sx + i * tw + tw / 2, wy, ts, b[i], '#fff', '#cfd6e0', C.text, 1, sy, fsz);
+    } else {
+      var sy2 = Math.sin(clamp((p - 0.45) / 0.35, 0, 1) * Math.PI / 2);
+      sx = w / 2 - form.length * tw / 2;
+      for (i = 0; i < form.length; i++) drawTile(ctx, sx + i * tw + tw / 2, wy, ts, form[i], col, col, '#fff', 1, sy2, fsz);
+    }
+    if (p > 0.5) {
+      ctx.globalAlpha = clamp((p - 0.5) / 0.2, 0, 1);
+      pill(ctx, '⚡ 不規則變化：整個字都變了！', w / 2, h * 0.24, C.primary, Math.max(13, 20 * k), 6, w - 6);
+      ctx.globalAlpha = 1;
+    }
+  } else {
+    var L = 0;
+    while (L < b.length && L < form.length && b[L] === form[L]) L++;
+    sx = w / 2 - form.length * tw / 2;
+    for (i = 0; i < L; i++) drawTile(ctx, sx + i * tw + tw / 2, wy, ts, b[i], '#fff', '#cfd6e0', C.text, 1, 1, fsz);
+    var pr = clamp(p / 0.3, 0, 1);
+    if (pr < 1) {
+      for (i = L; i < b.length; i++) {
+        drawTile(ctx, sx + i * tw + tw / 2 + pr * 20 * k, wy + pr * pr * h * 0.35, ts, b[i],
+          C.primary, C.primary, '#fff', 1 - pr, 1, fsz, pr * 0.8);
+      }
+    }
+    var added = form.slice(L);
+    for (var m = 0; m < added.length; m++) {
+      var lt = clamp((p - 0.3 - m * 0.09) / 0.35, 0, 1);
+      if (lt <= 0) continue;
+      var e = easeOutBack(lt), tx = sx + (L + m) * tw + tw / 2, fx, fy;
+      if (info.type === 'dbl' && m === 0) { fx = sx + (L - 1) * tw + tw / 2; fy = wy; }
+      else { fx = tx + w * 0.12; fy = wy - h * 0.32; }
+      drawTile(ctx, lerp(fx, tx, e), lerp(fy, wy, e), ts, added[m], col, col, '#fff', Math.min(1, lt * 2), 1, fsz);
+    }
+    if (info.type === 'dbl' && p > 0.55) {
+      ctx.globalAlpha = clamp((p - 0.55) / 0.2, 0, 1);
+      pill(ctx, '📋 複製最後一個子音 ' + b.slice(-1), sx + L * tw + tw / 2, h * 0.24, col, Math.max(13, 18 * k), 6, w - 6);
+      ctx.globalAlpha = 1;
+    }
+  }
+  if (p > 0.8) {
+    ctx.globalAlpha = clamp((p - 0.8) / 0.2, 0, 1);
+    ctx.textAlign = 'center';
+    fitFont(ctx, info.rule, Math.max(14, 24 * k), w * 0.92, true);
+    ctx.fillStyle = col; ctx.fillText(info.rule, w / 2, h * 0.76);
+    ctx.font = font(Math.max(15, 28 * k), true, true); ctx.fillStyle = C.text;
+    ctx.fillText(b + '   →   ' + form, w / 2, h * 0.89);
+    ctx.globalAlpha = 1;
+  }
+}
+function drawAsm(now, t) {
+  var c = fitCanvas('cvAsm'); if (!c || !asm.round.length) return;
+  var it = asm.round[asm.i];
+  var a = easeOut(clamp((now - asm.changeAt) / 900, 0, 1));
+  drawScene(c.ctx, 0, 0, c.w, c.h, { tense: it.tense, a: a, t: t, title: '提示：' + TENSES[it.tense].name });
+}
+
+/* ===== 5. 互動事件（按鈕／Tab／選項） ===== */
+function switchTab(i) {
+  var btns = document.querySelectorAll('.tab-btn'), panels = document.querySelectorAll('.panel');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].classList.toggle('active', j === i);
+    panels[j].classList.toggle('active', j === i);
+  }
+  activeTab = i;
+  var now = performance.now();
+  if (i === TAB.steps) stepState.changeAt = now;
+  if (i === TAB.tl) tl.changeAt = now;
+  if (i === TAB.tf && tf.kind) tf.changeAt = now;
+  if (i === TAB.asm) asm.changeAt = now;
+  if (i === TAB.rec) recRender();
+  if (i === TAB.tutor) tutor.sceneAt = now;
+  else if (tutor.playing) tuPause();
+  else stopSpeech();
+}
+function buildChips(elId, items, cur, onPick, colorOf) {
+  var el = $(elId);
+  el.innerHTML = '';
+  items.forEach(function (it) {
+    var b = document.createElement('button');
+    b.className = 'chip' + (it.k === cur ? ' on' : '');
+    b.innerHTML = it.label;
+    if (colorOf) b.style.setProperty('--c', colorOf(it.k));
+    b.onclick = function () { onPick(it.k); };
+    el.appendChild(b);
+  });
+}
+
+/* --- Tab 1：分步講解 --- */
+function stepRender() {
+  var s = STEPS[stepState.i];
+  $('stepCard').innerHTML = s.html.replace(/SIGS:(\w+)/, function (_, k) { return sigHtml(k); });
+  $('stepCard').style.animation = 'none'; void $('stepCard').offsetWidth; $('stepCard').style.animation = '';
+  var dots = document.querySelectorAll('.sdot');
+  for (var i = 0; i < dots.length; i++) {
+    dots[i].classList.toggle('on', i === stepState.i);
+    dots[i].classList.toggle('done', i < stepState.i);
+  }
+  $('stepFill').style.width = 'calc((100% - 44px) * ' + (stepState.i / (STEPS.length - 1)) + ')';
+  $('stepPrev').disabled = stepState.i === 0;
+  $('stepNext').disabled = stepState.i === STEPS.length - 1;
+  stepState.changeAt = performance.now();
+}
+function stepGo(d) { stepState.i = clamp(stepState.i + d, 0, STEPS.length - 1); stepRender(); }
+function stepJump(i) { stepState.i = i; stepRender(); }
+function stepBtn() { $('stepPlayBtn').textContent = stepState.playing ? '⏸ 暫停' : '▶ 自動播放'; }
+function stepToggle() {
+  stepState.playing = !stepState.playing;
+  if (stepState.playing && stepState.i === STEPS.length - 1) { stepState.i = 0; stepRender(); }
+  stepState.changeAt = performance.now();
+  stepBtn();
+}
+function stepReset() { stepState.playing = false; stepState.i = 0; stepBtn(); stepRender(); }
+
+/* --- Tab 2：時態時間軸 --- */
+function beNeg(be) { return be === 'am' ? 'am not' : be + "n't"; }
+function buildParts(sk, vk, tk, form, goingTo) {
+  var S = SUBJ[sk], f = forms(vk), P = [];
+  function add(t, c) { P.push([t, c]); }
+  if (tk === 'ps') {
+    if (form === 'aff') { add(cap(sk), 's'); add(S.third ? f.s : f.b, 'v'); }
+    else if (form === 'neg') { add(cap(sk), 's'); add(S.third ? "doesn't" : "don't", 'v'); add(f.b, 'v'); }
+    else { add(S.third ? 'Does' : 'Do', 'v'); add(sk, 's'); add(f.b, 'v'); }
+  } else if (tk === 'pp') {
+    if (form === 'aff') { add(cap(sk), 's'); add(S.be, 'v'); add(f.ing, 'v'); }
+    else if (form === 'neg') { add(cap(sk), 's'); add(beNeg(S.be), 'v'); add(f.ing, 'v'); }
+    else { add(cap(S.be), 'v'); add(sk, 's'); add(f.ing, 'v'); }
+  } else if (tk === 'past') {
+    if (form === 'aff') { add(cap(sk), 's'); add(f.ed, 'v'); }
+    else if (form === 'neg') { add(cap(sk), 's'); add("didn't", 'v'); add(f.b, 'v'); }
+    else { add('Did', 'v'); add(sk, 's'); add(f.b, 'v'); }
+  } else if (goingTo) {
+    if (form === 'aff') { add(cap(sk), 's'); add(S.be + ' going to', 'v'); add(f.b, 'v'); }
+    else if (form === 'neg') { add(cap(sk), 's'); add(beNeg(S.be) + ' going to', 'v'); add(f.b, 'v'); }
+    else { add(cap(S.be), 'v'); add(sk, 's'); add('going to', 'v'); add(f.b, 'v'); }
+  } else {
+    if (form === 'aff') { add(cap(sk), 's'); add('will', 'v'); add(f.b, 'v'); }
+    else if (form === 'neg') { add(cap(sk), 's'); add("won't", 'v'); add(f.b, 'v'); }
+    else { add('Will', 'v'); add(sk, 's'); add(f.b, 'v'); }
+  }
+  add(TL[vk].obj, 'r'); add(TIMEW[tk], 't'); add(form === 'q' ? '?' : '.', 'p');
+  return P;
+}
+function partsHtml(P) {
+  var h = '';
+  for (var i = 0; i < P.length; i++) {
+    if (P[i][1] === 'p') { h += P[i][0]; continue; }
+    h += (i > 0 ? ' ' : '') + '<span class="' + P[i][1] + '">' + P[i][0] + '</span>';
+  }
+  return h;
+}
+function tlRuleNote() {
+  var sk = tl.subj, S = SUBJ[sk], f = forms(tl.verb), r;
+  if (tl.tense === 'ps') {
+    if (tl.form === 'aff') {
+      if (S.third) { r = classify(f.b, f.s, 's'); return '主詞 <b>' + sk + '</b> 是第三人稱單數 → 動詞加 s／es：<b class="en">' + f.b + ' → ' + f.s + '</b>（' + r.rule + '）'; }
+      return '主詞 <b>' + sk + '</b> 不是第三人稱單數 → 直接用原形動詞 <b class="en">' + f.b + '</b>';
+    }
+    return '否定句／疑問句借助動詞 <b>' + (S.third ? 'does' : 'do') + '</b>，後面的動詞要回到原形 <b class="en">' + f.b + '</b>' +
+      (S.third ? '（不可寫成 ' + f.s + '）' : '');
+  }
+  if (tl.tense === 'pp') {
+    r = classify(f.b, f.ing, 'ing');
+    return 'be 動詞跟著主詞變：<b>' + sk + ' → ' + S.be + '</b>；V-ing：<b class="en">' + f.b + ' → ' + f.ing + '</b>（' + r.rule + '）';
+  }
+  if (tl.tense === 'past') {
+    if (tl.form === 'aff') { r = classify(f.b, f.ed, 'ed'); return '過去式：<b class="en">' + f.b + ' → ' + f.ed + '</b>（' + r.rule + '）；過去式不分人稱，主詞是誰都一樣。'; }
+    return "否定句／疑問句用 <b>did／didn't</b>，動詞回到原形 <b class=\"en\">" + f.b + '</b>（不可寫成 ' + f.ed + '）';
+  }
+  return 'will 後面一律接原形動詞 <b class="en">' + f.b + '</b>，不管主詞是誰都一樣' + (tl.form === 'neg' ? "；won't ＝ will not" : '') + '。';
+}
+function tlRender() {
+  buildChips('tlSubj', Object.keys(SUBJ).map(function (k) { return { k: k, label: '<span class="en">' + k + '</span> ' + SUBJ[k].zh }; }),
+    tl.subj, function (k) { tl.subj = k; tlRender(); });
+  buildChips('tlVerb', Object.keys(TL).map(function (k) { return { k: k, label: TL[k].emoji + ' <span class="en">' + k + '</span> ' + TL[k].zh }; }),
+    tl.verb, function (k) { tl.verb = k; tlRender(); });
+  buildChips('tlTense', TENSE_KEYS.map(function (k) { return { k: k, label: TENSES[k].name }; }),
+    tl.tense, function (k) { setTense(k); }, function (k) { return TENSES[k].color; });
+  buildChips('tlForm', [{ k: 'aff', label: '肯定句' }, { k: 'neg', label: '否定句' }, { k: 'q', label: '疑問句' }],
+    tl.form, function (k) { tl.form = k; tlRender(); });
+  var el = $('tlSentence');
+  el.style.setProperty('--tc', TENSES[tl.tense].color);
+  el.innerHTML = partsHtml(buildParts(tl.subj, tl.verb, tl.tense, tl.form, false));
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  $('tlAlt').innerHTML = tl.tense === 'fut'
+    ? '📌 也可以說：' + partsHtml(buildParts(tl.subj, tl.verb, 'fut', tl.form, true))
+    : '';
+  $('tlRule').innerHTML = '🔍 ' + tlRuleNote();
+  $('tlSigs').innerHTML = sigHtml(tl.tense).replace('<div class="sigs">', '').replace(/<\/div>$/, '');
+}
+function setTense(k) { tl.tense = k; tl.changeAt = performance.now(); tlRender(); }
+function tlToggle() {
+  tl.playing = !tl.playing;
+  $('tlPlayBtn').textContent = tl.playing ? '⏸ 暫停' : '▶ 自動播放';
+  if (tl.playing) setTense(TENSE_KEYS[(TENSE_KEYS.indexOf(tl.tense) + 1) % 4]);
+}
+function tlReset() {
+  tl.subj = 'he'; tl.verb = 'play'; tl.form = 'aff'; tl.playing = false;
+  $('tlPlayBtn').textContent = '▶ 自動播放';
+  setTense('ps');
+}
+
+/* --- Tab 3：動詞變身 --- */
+function tfRender() {
+  buildChips('tfVerbs', Object.keys(VF).map(function (k) { return { k: k, label: '<span class="en">' + k + '</span>' }; }),
+    tf.verb, function (k) { tf.verb = k; if (tf.kind) tf.changeAt = performance.now(); tfRender(); });
+  buildChips('tfKinds', ['s', 'ing', 'ed'].map(function (k) { return { k: k, label: KIND[k].name + '（' + KIND[k].short + '）' }; }),
+    tf.kind, function (k) { tf.kind = k; tf.changeAt = performance.now(); tfRender(); }, function (k) { return KIND[k].color; });
+  var f = forms(tf.verb), box = $('tfRule');
+  if (!tf.kind) {
+    box.style.borderLeftColor = C.warning;
+    box.innerHTML = '👆 選一種變身方式，看看 <b class="en">' + f.b + '</b> 會怎麼變！三種形式：<b class="en">' + f.s + '</b>／<b class="en">' + f.ing + '</b>／<b class="en">' + f.ed + '</b>';
+    return;
+  }
+  var info = classify(f.b, f[tf.kind], tf.kind);
+  box.style.borderLeftColor = KIND[tf.kind].color;
+  box.innerHTML = '🔍 <b class="en">' + f.b + ' → ' + f[tf.kind] + '</b>　' + info.rule;
+}
+function tfAdvance() {
+  var order = ['s', 'ing', 'ed'];
+  if (tf.kind === 'ed') {
+    var keys = Object.keys(VF);
+    tf.verb = keys[(keys.indexOf(tf.verb) + 1) % keys.length];
+    tf.kind = 's';
+  } else {
+    tf.kind = tf.kind ? order[order.indexOf(tf.kind) + 1] : 's';
+  }
+  tf.changeAt = performance.now();
+  tfRender();
+}
+function tfToggle() {
+  tf.playing = !tf.playing;
+  $('tfPlayBtn').textContent = tf.playing ? '⏸ 暫停' : '▶ 依序變身';
+  if (tf.playing) tfAdvance();
+}
+function tfReplay() { if (!tf.kind) tf.kind = 's'; tf.changeAt = performance.now(); tfRender(); }
+function tfRandom() {
+  var keys = Object.keys(VF), k;
+  do { k = keys[Math.floor(Math.random() * keys.length)]; } while (k === tf.verb);
+  tf.verb = k; tf.changeAt = performance.now(); tfRender();
+}
+function tfReset() {
+  tf.playing = false; tf.kind = null; tf.verb = 'study';
+  $('tfPlayBtn').textContent = '▶ 依序變身';
+  tfRender();
+}
+
+/* ===== 6. 練習模組 ===== */
+/* --- 變身小測驗 --- */
+function distractors(f, kd) {
+  var b = f.b, last = b.slice(-1), consEnd = /[^aeiouwxy]$/.test(b), c = [];
+  if (kd === 's') {
+    c.push(b, b + 's', b + 'es');
+    if (/y$/.test(b)) c.push(b.slice(0, -1) + 'ies');
+  } else if (kd === 'ing') {
+    c.push(b + 'ing');
+    if (consEnd) c.push(b + last + 'ing');
+    if (/e$/.test(b)) c.push(b.slice(0, -1) + 'ing', b.slice(0, -1) + b.slice(-2, -1) + 'ing');
+    if (/y$/.test(b)) c.push(b.slice(0, -1) + 'ing');
+  } else {
+    c.push(b + 'ed');
+    if (/e$/.test(b)) c.push(b + 'd');
+    if (/[^aeiou]y$/.test(b)) c.push(b.slice(0, -1) + 'ied');
+    if (consEnd) c.push(b + last + 'ed');
+  }
+  c = c.concat(shuffle([f.s, f.ing, f.ed, b]));
+  var out = [];
+  c.forEach(function (x) { if (x !== f[kd] && out.indexOf(x) < 0) out.push(x); });
+  return out.slice(0, 3);
+}
+function tqScoreText() { $('tqScore').textContent = '⭐ ' + tq.score + ' / ' + tq.n + '　第 ' + Math.min(tq.n + (tq.answered ? 0 : 1), tq.total) + ' / ' + tq.total + ' 題'; }
+function tqStartRound(queue) {
+  tq.mode = queue ? 'retry' : 'normal';
+  tq.queue = queue || [];
+  tq.total = queue ? queue.length : 10;
+  tq.n = 0; tq.score = 0; tq.cur = null;
+  tq.rec = newRec('tq', tq.total, !!queue);
+  $('tqTitle').textContent = queue ? '🔁 錯題重練：變身小測驗（' + tq.total + ' 題）' : '🎯 變身小測驗（每輪 10 題）';
+  tqNew();
+}
+function tqNew() {
+  var keys = Object.keys(VF), b, kd;
+  if (tq.mode === 'retry') {
+    b = tq.queue[tq.n].b; kd = tq.queue[tq.n].kd;
+  } else {
+    do {
+      b = keys[Math.floor(Math.random() * keys.length)];
+      kd = ['s', 'ing', 'ed'][Math.floor(Math.random() * 3)];
+    } while (tq.cur && tq.cur.b === b && tq.cur.kd === kd);
+  }
+  var f = forms(b), correct = f[kd];
+  tq.cur = { b: b, kd: kd, correct: correct, f: f };
+  tq.answered = false;
+  $('tqQ').innerHTML = '<b class="en big">' + b + '</b> 的「' + KIND[kd].name + '（' + KIND[kd].short + '）」是哪一個？';
+  var opts = shuffle([correct].concat(distractors(f, kd)));
+  var box = $('tqOpts');
+  box.innerHTML = '';
+  opts.forEach(function (o) {
+    var btn = document.createElement('button');
+    btn.className = 'opt en'; btn.textContent = o;
+    btn.onclick = function () { tqAnswer(btn, o); };
+    box.appendChild(btn);
+  });
+  $('tqFb').innerHTML = '';
+  $('tqNextBtn').disabled = true;
+  $('tqNextBtn').textContent = '下一題 ➡';
+  tqScoreText();
+}
+function tqAnswer(btn, o) {
+  if (tq.answered) return;
+  tq.answered = true; tq.n++;
+  var cur = tq.cur, info = classify(cur.b, cur.correct, cur.kd);
+  var all = $('tqOpts').children;
+  for (var i = 0; i < all.length; i++) {
+    all[i].disabled = true;
+    if (all[i].textContent === cur.correct) all[i].classList.add('right');
+  }
+  if (o === cur.correct) {
+    tq.score++;
+    $('tqFb').innerHTML = '<span class="ok">✅ 答對了！</span> <b class="en">' + cur.b + ' → ' + cur.correct + '</b>：' + info.rule;
+  } else {
+    btn.classList.add('wrong');
+    $('tqFb').innerHTML = '<span class="ng">❌ 正確答案是 <span class="en">' + cur.correct + '</span>。</span> ' + info.rule;
+  }
+  logItem(tq.rec, {
+    key: 'tq:' + cur.b + ':' + cur.kd, b: cur.b, kd: cur.kd, cat: cur.kd + ':' + info.type,
+    q: cur.b + ' 的' + KIND[cur.kd].name + '（' + KIND[cur.kd].short + '）',
+    user: o, correct: cur.correct, ok: o === cur.correct, tip: info.rule
+  });
+  tf.verb = cur.b; tf.kind = cur.kd; tf.changeAt = performance.now(); tfRender();
+  if (tq.n >= tq.total) {
+    var r = tq.score / tq.total;
+    var cm = r >= 0.9 ? '太強了，拼字規則全都掌握！🏆' : r >= 0.6 ? '很不錯！把錯的規則再看一次就更穩了。👍' : '多看幾次上方的變身動畫，再挑戰一次！💪';
+    $('tqFb').innerHTML += '<div class="final">🏁 ' + (tq.mode === 'retry' ? '錯題重練' : '本輪') + '得分：' + tq.score + ' / ' + tq.total + '　' + cm + '</div>' +
+      '<div class="hint">📊 成績已存進「學習紀錄」，可以到那裡回看錯題。</div>';
+    $('tqNextBtn').textContent = tq.mode === 'retry' ? '↩ 回到一般練習' : '🔁 再來一輪';
+  }
+  $('tqNextBtn').disabled = false;
+  tqScoreText();
+}
+function tqNext() {
+  if (!tq.answered) return;
+  if (tq.n >= tq.total) { tqStartRound(null); return; }
+  tqNew();
+}
+
+/* --- 句子組裝闖關 --- */
+function asmWords() { return Array.prototype.map.call($('asmAnswer').children, function (c) { return c.textContent; }); }
+function asmSentence(words, end) { if (!words.length) return ''; var s = words.join(' '); return cap(s) + end; }
+function asmScoreText() {
+  $('asmScore').textContent = '⭐ ' + asm.score + ' / ' + asm.round.length + '　第 ' + (asm.i + 1) + ' / ' + asm.round.length + ' 題';
+}
+function asmPreview() {
+  var ws = asmWords(), it = asm.round[asm.i];
+  $('asmPreview').innerHTML = ws.length ? '預覽：<b class="en">' + asmSentence(ws, it.end) + '</b>' : '預覽：（作答區還是空的）';
+}
+function makeCard(w, r) {
+  var d = document.createElement('div');
+  d.className = 'wcard en'; d.textContent = w; d.setAttribute('data-role', r);
+  d.addEventListener('pointerdown', onCardDown);
+  d.addEventListener('pointermove', onCardMove);
+  d.addEventListener('pointerup', onCardUp);
+  d.addEventListener('pointercancel', onCardCancel);
+  return d;
+}
+function asmStart(list) {
+  asm.mode = list ? 'retry' : 'normal';
+  asm.round = list ? list.slice() : shuffle(ASM).slice(0, 6);
+  asm.i = 0; asm.score = 0; asm.finished = false;
+  asm.rec = newRec('asm', asm.round.length, !!list);
+  $('asmMode').innerHTML = list ? '<span class="badge" style="--c:var(--primary)">🔁 錯題重練</span>' : '';
+  asmLoad();
+}
+function asmLoad() {
+  var it = asm.round[asm.i], ans = it.toks.map(function (x) { return x[0]; }).join('|'), order;
+  var cards = it.toks.map(function (x) { return [x[0], x[1]]; }).concat([[it.dis, 'V']]);
+  do { order = shuffle(cards); } while (order.slice(0, it.toks.length).map(function (x) { return x[0]; }).join('|') === ans);
+  asm.checked = false;
+  asm.changeAt = performance.now();
+  $('asmZh').textContent = it.zh;
+  $('asmAnswer').innerHTML = '';
+  $('asmBank').innerHTML = '';
+  order.forEach(function (x) { $('asmBank').appendChild(makeCard(x[0], x[1])); });
+  $('asmArea').classList.toggle('show-roles', asm.hint);
+  $('asmFb').innerHTML = '';
+  $('asmCheckBtn').disabled = false;
+  $('asmClearBtn').disabled = false;
+  $('asmNextBtn').disabled = true;
+  $('asmNextBtn').textContent = asm.i === asm.round.length - 1 ? '🏆 看總成績' : '下一題 ➡';
+  asmScoreText();
+  asmPreview();
+}
+function rolesHtml(toks, end) {
+  return toks.map(function (x, i) {
+    var w = i === 0 ? cap(x[0]) : x[0];
+    return '<span class="r-' + x[1] + '">' + w + '</span>';
+  }).join(' ') + end;
+}
+function asmCheck() {
+  if (asm.checked || asm.finished) return;
+  var it = asm.round[asm.i], ws = asmWords();
+  if (!ws.length) { $('asmFb').innerHTML = '👉 先把字卡拖曳到上方作答區（或直接點字卡）喔！'; return; }
+  var ans = it.toks.map(function (x) { return x[0]; });
+  var ok = ws.join('|') === ans.join('|');
+  var alt = null;
+  if (it.end === '.' && it.toks[it.toks.length - 1][1] === 'T') {
+    alt = [it.toks[it.toks.length - 1]].concat(it.toks.slice(0, -1));
+    if (!ok) ok = ws.join('|') === alt.map(function (x) { return x[0]; }).join('|');
+  }
+  asm.checked = true;
+  logItem(asm.rec, {
+    key: 'asm:' + it.id, id: it.id, tense: it.tense, cat: it.tense,
+    q: it.zh, user: asmSentence(ws, it.end), correct: asmSentence(ans, it.end), ok: ok, tip: it.tip
+  });
+  $('asmArea').classList.add('show-roles');
+  if (ok) {
+    asm.score++;
+    $('asmFb').innerHTML = '<span class="ok">✅ 完全正確！</span> <b class="en">' + asmSentence(ws, it.end) + '</b><br>💡 ' + it.tip;
+  } else {
+    var z = $('asmAnswer');
+    z.classList.remove('shake'); void z.offsetWidth; z.classList.add('shake');
+    $('asmFb').innerHTML = '<span class="ng">❌ 差一點！</span>正確答案：<b class="en">' + rolesHtml(it.toks, it.end) + '</b>' +
+      (alt ? '<br>（時間詞放句首也可以：<span class="en">' + rolesHtml(alt, it.end) + '</span>）' : '') +
+      '<br>💡 ' + it.tip;
+  }
+  $('asmCheckBtn').disabled = true;
+  $('asmClearBtn').disabled = true;
+  $('asmNextBtn').disabled = false;
+  asmScoreText();
+}
+function asmNext() {
+  if (!asm.checked) return;
+  if (asm.finished) { asmStart(); return; }
+  if (asm.i < asm.round.length - 1) { asm.i++; asmLoad(); return; }
+  asm.finished = true;
+  var n = asm.round.length;
+  var r = asm.score / n;
+  var cm = r === 1 ? '全對！時態和語序都難不倒你！🏆' : r >= 0.6 ? '很棒！再複習一下錯的題目。👍' : '回到「時態時間軸」多練習造句，再來挑戰！💪';
+  $('asmFb').innerHTML = '<div class="final">🏁 ' + (asm.mode === 'retry' ? '錯題重練' : '本輪') + '得分：' + asm.score + ' / ' + n + '　' + cm + '</div>' +
+    '<div class="hint">📊 成績已存進「學習紀錄」，可以到那裡回看錯題。</div>';
+  $('asmNextBtn').textContent = '🔁 再來一輪';
+}
+function asmClear() {
+  if (asm.checked) return;
+  var a = $('asmAnswer'), b = $('asmBank');
+  while (a.firstChild) b.appendChild(a.firstChild);
+  asmPreview();
+}
+function asmToggleHint() {
+  asm.hint = !asm.hint;
+  $('asmHintBtn').textContent = asm.hint ? '🙈 隱藏詞性顏色' : '💡 顯示詞性顏色';
+  if (!asm.checked) $('asmArea').classList.toggle('show-roles', asm.hint);
+}
+/* 拖曳：Pointer Events 同時支援滑鼠與觸控 */
+function zoneAt(x, y) {
+  var zs = [$('asmAnswer'), $('asmBank')];
+  for (var i = 0; i < zs.length; i++) {
+    var r = zs[i].getBoundingClientRect();
+    if (x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12) return zs[i];
+  }
+  return null;
+}
+function insertAt(zone, card, x, y) {
+  var kids = Array.prototype.filter.call(zone.children, function (c) { return c !== card; });
+  for (var i = 0; i < kids.length; i++) {
+    var r = kids[i].getBoundingClientRect();
+    if (y < r.top || (y <= r.bottom && x < r.left + r.width / 2)) { zone.insertBefore(card, kids[i]); return; }
+  }
+  zone.appendChild(card);
+}
+function onCardDown(e) {
+  if (asm.checked) return;
+  var card = e.currentTarget;
+  drag = { card: card, sx: e.clientX, sy: e.clientY, moved: false, ghost: null, pid: e.pointerId };
+  card.setPointerCapture(e.pointerId);
+  e.preventDefault();
+}
+function onCardMove(e) {
+  if (!drag || e.pointerId !== drag.pid) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) {
+    drag.moved = true;
+    var r = drag.card.getBoundingClientRect();
+    drag.ox = e.clientX - r.left; drag.oy = e.clientY - r.top;
+    var g = drag.card.cloneNode(true);
+    g.classList.add('ghost'); g.style.width = r.width + 'px';
+    document.body.appendChild(g);
+    drag.ghost = g;
+    drag.card.classList.add('placeholder');
+  }
+  if (drag.moved) {
+    drag.ghost.style.left = (e.clientX - drag.ox) + 'px';
+    drag.ghost.style.top = (e.clientY - drag.oy) + 'px';
+    var z = zoneAt(e.clientX, e.clientY);
+    $('asmAnswer').classList.toggle('over', z === $('asmAnswer'));
+    $('asmBank').classList.toggle('over', z === $('asmBank'));
+  }
+}
+function endDrag() {
+  if (!drag) return;
+  if (drag.ghost) drag.ghost.remove();
+  drag.card.classList.remove('placeholder');
+  $('asmAnswer').classList.remove('over');
+  $('asmBank').classList.remove('over');
+  drag = null;
+  asmPreview();
+}
+function onCardUp(e) {
+  if (!drag || e.pointerId !== drag.pid) return;
+  if (!drag.moved) {
+    var target = drag.card.parentNode === $('asmBank') ? $('asmAnswer') : $('asmBank');
+    target.appendChild(drag.card);
+  } else {
+    var z = zoneAt(e.clientX, e.clientY);
+    if (z) insertAt(z, drag.card, e.clientX, e.clientY);
+  }
+  endDrag();
+}
+function onCardCancel() { endDrag(); }
+
+/* --- 跟著講師學（語音＋字幕導學） --- */
+function tuPlain(chunks) {
+  return chunks.map(function (c) { return c[0] === 'en' ? ' ' + c[1] + ' ' : c[1]; }).join('')
+    .replace(/\s+/g, ' ').replace(/ ([，。、！？：；）」])/g, '$1').replace(/([（「]) /g, '$1').trim();
+}
+/* 中文長句依句號切成小段朗讀，避免部分瀏覽器長語音中斷，字幕也能逐段標示 */
+function tuPieces(chunks) {
+  var out = [];
+  chunks.forEach(function (c) {
+    if (c[0] === 'en') { out.push({ l: 'en', t: c[1] }); return; }
+    (c[1].match(/[^。！？]+[。！？]*/g) || [c[1]]).forEach(function (p) { out.push({ l: 'zh', t: p }); });
+  });
+  return out;
+}
+function tuPickVoices() {
+  if (!TTS) return;
+  var vs = speechSynthesis.getVoices() || [];
+  function find(test) { for (var i = 0; i < vs.length; i++) if (test(vs[i].lang.replace('_', '-'))) return vs[i]; return null; }
+  tutor.voices.zh = find(function (l) { return l === 'zh-TW'; }) || find(function (l) { return /^zh/i.test(l); });
+  tutor.voices.en = find(function (l) { return l === 'en-US'; }) || find(function (l) { return /^en/i.test(l); });
+  var note = $('tuVoiceNote');
+  if (vs.length && !tutor.voices.zh) { note.style.display = ''; note.textContent = '⚠️ 這台裝置沒有安裝中文語音，講解可能聽不清楚；可以改用「只看字幕」，或在系統設定加裝「中文（台灣）」語音。'; }
+  else note.style.display = 'none';
+}
+function tuEstimate(p) {
+  var ms = p.l === 'en' ? p.t.split(/\s+/).length * 430 + 400 : p.t.length * 210 + 300;
+  return ms / tutor.speed;
+}
+function tuAfter(ms, fn) {
+  var tok = tutor.token;
+  tutor.timer = setTimeout(function () { if (tok === tutor.token) fn(); }, ms);
+}
+function speakPiece(p, done) {
+  var tok = tutor.token, finished = false;
+  function end() {
+    if (finished || tok !== tutor.token) return;
+    finished = true; clearTimeout(tutor.safety); done();
+  }
+  if (!tutor.voice || !TTS || tutor.ttsBroken) { tuAfter(tuEstimate(p) * (tutor.voice ? 1 : 1.15), end); return; }
+  var u = new SpeechSynthesisUtterance(p.t);
+  u.lang = p.l === 'en' ? 'en-US' : 'zh-TW';
+  var v = tutor.voices[p.l];
+  if (v) u.voice = v;
+  u.rate = tutor.speed * (p.l === 'en' ? 0.9 : 1);
+  u.onend = end;
+  u.onerror = function (e) {
+    if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+    tutor.ttsBroken = true;
+    $('tuVoiceNote').style.display = ''; $('tuVoiceNote').textContent = '⚠️ 這個瀏覽器無法播放語音，已自動改成「只看字幕」模式。';
+    if (!finished && tok === tutor.token) tuAfter(tuEstimate(p), end);
+  };
+  tutor.utter = u;
+  clearTimeout(tutor.safety);
+  tutor.safety = setTimeout(end, tuEstimate(p) * 2.5 + 3000);
+  speechSynthesis.speak(u);
+}
+function speakSeq(chunks, onPiece, done) {
+  var ps = tuPieces(chunks), i = 0;
+  function next() {
+    if (i >= ps.length) { if (done) done(); return; }
+    if (onPiece) onPiece(ps, i);
+    speakPiece(ps[i], function () { i++; next(); });
+  }
+  next();
+}
+function stopSpeech() {
+  tutor.token++;
+  clearTimeout(tutor.timer); clearTimeout(tutor.safety);
+  if (TTS) { try { speechSynthesis.cancel(); } catch (e) {} }
+  $('tuSub').classList.remove('speaking');
+}
+function tuSay(chunks, done) {
+  stopSpeech();
+  $('tuSub').classList.add('speaking');
+  speakSeq(chunks, tuSubRender, function () { $('tuSub').classList.remove('speaking'); if (done) done(); });
+}
+function tuSubRender(ps, cur) {
+  $('tuSubText').innerHTML = ps.map(function (p, i) {
+    return (p.l === 'en' ? ' <span class="en' : '<span class="zh') + (i === cur ? ' on' : '') + '">' + esc(p.t) + '</span>' + (p.l === 'en' ? ' ' : '');
+  }).join('');
+}
+function tuSubMsg(html) { $('tuSubText').innerHTML = html; }
+function tuSetScene(s) { tutor.scene = s; tutor.sceneAt = performance.now(); }
+function tuStripTags(h) { return h.replace(/<[^>]+>/g, ''); }
+function tuBoardHtml(b) {
+  if (b[0] === 'F') return '<div class="b-item b-formula">📐 ' + b[1] + '</div>';
+  if (b[0] === 'N') return '<div class="b-item b-note">✏️ ' + b[1] + '</div>';
+  if (b[0] === 'W') return '<div class="b-item b-warn">⚠️ ' + b[1] + '</div>';
+  if (b[0] === 'S') return '<div class="b-item b-sig">' + sigHtml(b[1]) + '</div>';
+  var say = TTS ? '<button class="say" title="再聽一次" onclick="sayOne(this)" data-t="' + esc(tuStripTags(b[1])) + '">🔊</button>' : '';
+  return '<div class="b-item b-ex">' + say + '<span class="en">' + b[1] + '</span><span class="zh">' + b[2] + '</span></div>';
+}
+function tuBoardAdd(b) {
+  var olds = $('tuBoard').querySelectorAll('.b-item.new');
+  for (var i = 0; i < olds.length; i++) olds[i].classList.remove('new');
+  $('tuBoard').insertAdjacentHTML('beforeend', tuBoardHtml(b));
+  $('tuBoard').lastElementChild.classList.add('new');
+}
+function sayOne(btn) {
+  if (tutor.playing) tuPause();
+  tuSay([['en', btn.getAttribute('data-t')]]);
+}
+function tuUnlocked(i) { return i === 0 || !!tutor.passed[i - 1]; }
+function tuSave() {
+  try { localStorage.setItem(TUTOR_KEY, JSON.stringify({ passed: tutor.passed, seg: tutor.seg })); } catch (e) {}
+}
+function tuRender() {
+  var seg = LESSON[tutor.seg], n = tutor.passed.filter(Boolean).length;
+  $('tuTitle').textContent = '第 ' + (tutor.seg + 1) + ' 段：' + seg.title;
+  $('tuCount').textContent = '已完成 ' + n + ' / ' + LESSON.length + ' 段';
+  $('tuNav').innerHTML = '<span class="ctrl-label">進度</span>' + LESSON.map(function (s, i) {
+    return '<button class="seg-dot' + (tutor.passed[i] ? ' done' : '') + (i === tutor.seg ? ' on' : '') + '"' +
+      (tuUnlocked(i) ? '' : ' disabled') + ' title="' + esc(s.title) + '" onclick="tuJump(' + i + ')">' + (tutor.passed[i] && i !== tutor.seg ? '✓' : i + 1) + '</button>';
+  }).join('');
+  var st = tutor.state;
+  $('tuPlayBtn').textContent = tutor.playing ? '⏸ 暫停' : st === 'quiz' ? '🔊 再聽題目' : st === 'passed' ? '🔊 再聽解說'
+    : st === 'done' ? '🔁 從第 1 段重新開始' : tutor.line > 0 ? '▶ 繼續聽講' : '▶ 開始聽講';
+  $('tuPrevBtn').disabled = tutor.seg === 0;
+  var canNext = tutor.passed[tutor.seg] && tutor.seg < LESSON.length - 1;
+  $('tuNextBtn').disabled = !canNext;
+  $('tuNextBtn').textContent = tutor.seg >= LESSON.length - 1 ? '已是最後一段' : canNext ? '下一段 ⏭' : '🔒 答對才能下一段';
+  $('tuNextBtn').className = 'btn' + (canNext ? ' blue' : ' ghost');
+}
+function tuLoad(i, autoplay) {
+  stopSpeech();
+  tutor.seg = clamp(i, 0, LESSON.length - 1);
+  tutor.line = 0; tutor.boardUpTo = -1; tutor.wrong = 0; tutor.playing = false;
+  tutor.state = 'idle';
+  tuSetScene(LESSON[tutor.seg].scene);
+  $('tuBoard').innerHTML = ''; $('tuQuiz').innerHTML = '';
+  tuSubMsg('按下「▶ 開始聽講」，講師就會開始講解這一段。');
+  tuSave();
+  if (autoplay) tuPlay(); else tuRender();
+}
+function tuPlay() {
+  tutor.playing = true;
+  if (tutor.state === 'idle') tutor.state = 'talk';
+  tuRender();
+  tuPlayLine();
+}
+function tuPause() {
+  stopSpeech();
+  tutor.playing = false;
+  if (tutor.state === 'talk') tuSubMsg('⏸ 已暫停。按「▶ 繼續聽講」從這一句接著聽。');
+  tuRender();
+}
+function tuToggle() {
+  if (tutor.playing) { tuPause(); return; }
+  var q = LESSON[tutor.seg].quiz;
+  if (tutor.state === 'quiz') { tuSay(q.sayQ || [['zh', '小問題：' + q.q]]); return; }
+  if (tutor.state === 'passed') { tuSay([['zh', '答對了！']].concat(q.why)); return; }
+  if (tutor.state === 'done') { tutor.logged = {}; tutor.rec = null; tuLoad(0, true); return; }
+  tuPlay();
+}
+function tuReplay() { tuLoad(tutor.seg, true); }
+function tuGo(d) {
+  if (d > 0 && !tutor.passed[tutor.seg]) return;
+  tuLoad(tutor.seg + d, true);
+}
+function tuJump(i) { if (tuUnlocked(i)) tuLoad(i, true); }
+function tuPlayLine() {
+  var seg = LESSON[tutor.seg];
+  if (!tutor.playing) return;
+  if (tutor.line >= seg.lines.length) { tuShowQuiz(); return; }
+  var ln = seg.lines[tutor.line];
+  if (ln.cue) tuSetScene(ln.cue);
+  if (ln.board && tutor.line > tutor.boardUpTo) { tuBoardAdd(ln.board); tutor.boardUpTo = tutor.line; }
+  tuSay(ln.say, function () {
+    tutor.line++;
+    tuAfter(350 / tutor.speed, tuPlayLine);
+  });
+}
+function tuShowQuiz() {
+  var q = LESSON[tutor.seg].quiz;
+  tutor.state = 'quiz'; tutor.playing = false; tutor.wrong = 0;
+  $('tuQuiz').innerHTML = '<div class="tu-q">🙋 小問題：<span' + (q.en ? ' class="en"' : '') + '>' + esc(q.q) + '</span></div>' +
+    '<div class="opt-grid">' + q.opts.map(function (o, i) {
+      return '<button class="opt' + (q.en ? ' en' : '') + '" onclick="tuAnswer(' + i + ', this)">' + esc(o) + '</button>';
+    }).join('') + '</div><div class="feedback" id="tuFb"></div>';
+  tuRender();
+  tuSay(q.sayQ || [['zh', '小問題：' + q.q]]);
+  setTimeout(function () { $('tuQuiz').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+}
+function tuAnswer(i, btn) {
+  if (tutor.state !== 'quiz') return;
+  var q = LESSON[tutor.seg].quiz, ok = i === q.ans;
+  if (!tutor.logged[tutor.seg]) {
+    tutor.logged[tutor.seg] = true;
+    if (!tutor.rec) tutor.rec = newRec('tutor', LESSON.length, false);
+    logItem(tutor.rec, { key: 'tutor:' + tutor.seg, cat: 'tutor', q: '第 ' + (tutor.seg + 1) + ' 段：' + q.q, user: q.opts[i], correct: q.opts[q.ans], ok: ok, tip: tuPlain(q.why) });
+  }
+  if (ok) {
+    var all = $('tuQuiz').querySelectorAll('.opt');
+    for (var j = 0; j < all.length; j++) all[j].disabled = true;
+    btn.classList.add('right');
+    tutor.passed[tutor.seg] = true;
+    tuSave();
+    var last = tutor.seg === LESSON.length - 1;
+    tutor.state = last ? 'done' : 'passed';
+    $('tuFb').innerHTML = '<span class="ok">✅ 答對了！</span> ' + esc(tuPlain(q.why)) +
+      (last ? '' : '<div class="controls"><button class="btn blue" onclick="tuGo(1)">下一段：' + esc(LESSON[tutor.seg + 1].title) + ' ⏭</button></div>');
+    tuRender();
+    if (last) {
+      tuFinish(q);
+    } else {
+      tuSay([['zh', '答對了！']].concat(q.why, [['zh', '準備好了，就按「下一段」繼續。']]));
+    }
+    return;
+  }
+  btn.disabled = true; btn.classList.add('wrong');
+  tutor.wrong++;
+  if (tutor.wrong === 1) {
+    $('tuFb').innerHTML = '<span class="ng">🤔 不對喔，再想一想。</span>可以往上看看筆記區的重點。';
+    tuSay([['zh', '不對喔，再想一想。可以看看上面的重點整理。']]);
+  } else {
+    $('tuFb').innerHTML = '<span class="ng">💡 提示：</span>' + esc(tuPlain(q.why)) + '　再選一次吧！';
+    tuSay([['zh', '沒關係，我們一起來看。']].concat(q.why, [['zh', '再選一次吧！']]));
+  }
+}
+function tuFinish(q) {
+  tutor.state = 'done';
+  $('tuFb').innerHTML += '<div class="final">🎉 恭喜你聽完全部 ' + LESSON.length + ' 段講解，四大時態的重點都學到了！</div>' +
+    '<div class="controls">' +
+    '<button class="btn blue" onclick="switchTab(TAB.asm)">🧩 去「句子組裝闖關」實戰</button>' +
+    '<button class="btn ghost" onclick="switchTab(TAB.tf)">✨ 去「動詞變身」練拼字</button></div>' +
+    '<div class="hint">📊 每一段小問題的第一次作答，都記在「學習紀錄」裡，可以回看。</div>';
+  tuRender();
+  tuSay([['zh', '答對了！']].concat(q.why, [['zh', '恭喜你，四大時態全部學完了！接下來，可以到「句子組裝闖關」實際練習，把學到的用出來。']]));
+}
+function tuSetSpeed(v) {
+  tutor.speed = v;
+  tuControls();
+  if (tutor.playing) { stopSpeech(); tuPlayLine(); }
+}
+function tuSetVoice(v) {
+  tutor.voice = v;
+  tuControls();
+  if (tutor.playing) { stopSpeech(); tuPlayLine(); }
+}
+function tuControls() {
+  buildChips('tuSpeed', [{ k: 0.8, label: '🐢 慢一點' }, { k: 1, label: '正常' }, { k: 1.2, label: '🐇 快一點' }], tutor.speed, tuSetSpeed);
+  buildChips('tuSound', TTS
+    ? [{ k: true, label: '🔊 語音＋字幕' }, { k: false, label: '🔇 只看字幕' }]
+    : [{ k: false, label: '🔇 只看字幕（此瀏覽器不支援語音）' }], tutor.voice, tuSetVoice);
+}
+function tuInit() {
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(TUTOR_KEY) || 'null'); } catch (e) {}
+  if (saved && saved.passed) { tutor.passed = saved.passed; tutor.seg = clamp(saved.seg || 0, 0, LESSON.length - 1); }
+  if (!tuUnlocked(tutor.seg)) tutor.seg = 0;
+  if (TTS) { tuPickVoices(); speechSynthesis.onvoiceschanged = tuPickVoices; }
+  tuControls();
+  tuLoad(tutor.seg, false);
+  if (tutor.passed.filter(Boolean).length) {
+    tuSubMsg('👋 歡迎回來！上次學到第 ' + (tutor.seg + 1) + ' 段「' + esc(LESSON[tutor.seg].title) + '」，按「▶ 開始聽講」繼續。');
+  } else {
+    tuSubMsg('👋 嗨！我是你的英文講師。按下「▶ 開始聽講」，我會一邊講解、一邊播放動畫，帶你一步一步學會四大時態。');
+  }
+}
+
+/* --- 學習紀錄（localStorage） --- */
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function loadRecs() {
+  if (memStore) return memStore;
+  try { var s = localStorage.getItem(REC_KEY); memStore = s ? JSON.parse(s) : []; }
+  catch (e) { memStore = []; }
+  return memStore;
+}
+function saveRecs(list) {
+  memStore = list.slice(-200);
+  try { localStorage.setItem(REC_KEY, JSON.stringify(memStore)); }
+  catch (e) { $('recStoreNote').textContent = '⚠️ 這個瀏覽器不允許儲存資料，紀錄只會保留到關閉頁面為止。'; }
+}
+function newRec(type, total, retry) {
+  return { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: type, retry: retry, start: Date.now(), end: null, total: total, score: 0, items: [] };
+}
+function logItem(r, it) {
+  it.at = Date.now();
+  r.items.push(it);
+  r.score = r.items.filter(function (x) { return x.ok; }).length;
+  r.end = it.at;
+  var list = loadRecs().slice(), idx = -1;
+  for (var i = 0; i < list.length; i++) if (list[i].id === r.id) idx = i;
+  if (idx < 0) list.push(r); else list[idx] = r;
+  saveRecs(list);
+  if (activeTab === TAB.rec) recRender();
+}
+function wrongPool(list) {
+  var all = [], last = {}, p = { tq: [], asm: [] };
+  list.forEach(function (r) { r.items.forEach(function (it) { all.push(it); }); });
+  all.sort(function (a, b) { return a.at - b.at; });
+  all.forEach(function (it) { last[it.key] = it; });
+  Object.keys(last).forEach(function (key) {
+    var it = last[key];
+    if (it.ok) return;
+    if (key.indexOf('tq:') === 0) { if (VF[it.b]) p.tq.push({ b: it.b, kd: it.kd }); }
+    else if (ASM[it.id]) p.asm.push(ASM[it.id]);
+  });
+  return p;
+}
+function calcStats(list) {
+  var asmC = {}, tqC = {}, nItems = 0, nOk = 0;
+  TENSE_KEYS.forEach(function (tk) { asmC[tk] = { att: 0, ok: 0 }; });
+  list.forEach(function (r) {
+    r.items.forEach(function (it) {
+      nItems++; if (it.ok) nOk++;
+      var c = r.type === 'asm' ? asmC[it.tense] : (tqC[it.cat] = tqC[it.cat] || { att: 0, ok: 0 });
+      if (!c) return;
+      c.att++; if (it.ok) c.ok++;
+    });
+  });
+  return { asmC: asmC, tqC: tqC, nItems: nItems, nOk: nOk };
+}
+function fmtDate(ts) {
+  var d = new Date(ts);
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + '/' + p2(d.getMonth() + 1) + '/' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+}
+function statCard(num, label, col) { return '<div class="stat" style="--c:' + col + '"><div class="num">' + num + '</div><div class="lb">' + label + '</div></div>'; }
+function recRender() {
+  var list = loadRecs(), st = calcStats(list), pool = wrongPool(list);
+  recState.stats = st;
+  recState.changeAt = performance.now();
+  $('recCards').innerHTML =
+    statCard(list.length, '作答回合', C.secondary) +
+    statCard(st.nItems, '作答題數', C.purple) +
+    statCard(st.nItems ? Math.round(st.nOk / st.nItems * 100) + '%' : '—', '整體正確率', C.success) +
+    statCard(pool.tq.length + pool.asm.length, '待加強錯題', C.primary);
+  $('recRetryTq').textContent = '🔁 重練變身錯題（' + pool.tq.length + '）';
+  $('recRetryTq').disabled = !pool.tq.length;
+  $('recRetryAsm').textContent = '🔁 重練組裝錯題（' + pool.asm.length + '）';
+  $('recRetryAsm').disabled = !pool.asm.length;
+  recRenderList(list);
+}
+function recRenderList(list) {
+  list = list || loadRecs();
+  if (!list.length) {
+    $('recList').innerHTML = '<div class="empty">📭 還沒有任何紀錄。跟著講師回答小問題，或到「動詞變身」、「句子組裝闖關」做練習，成績就會出現在這裡。</div>';
+    return;
+  }
+  var wrongOnly = $('recWrongOnly').checked;
+  $('recList').innerHTML = list.slice().reverse().map(function (r) {
+    var open = recState.open[r.id], wrong = r.items.filter(function (x) { return !x.ok; }).length;
+    var pct = r.items.length ? Math.round(r.score / r.items.length * 100) : 0;
+    var head = '<div class="rec-head" onclick="recToggle(\'' + r.id + '\')">' +
+      (r.type === 'tq' ? '<span class="badge" style="--c:var(--success)">✨ 變身小測驗</span>'
+        : r.type === 'tutor' ? '<span class="badge" style="--c:var(--secondary)">🎧 講師小問題</span>'
+        : '<span class="badge" style="--c:var(--purple)">🧩 句子組裝</span>') +
+      (r.retry ? '<span class="badge" style="--c:var(--primary)">錯題重練</span>' : '') +
+      '<span>' + fmtDate(r.start) + '</span>' +
+      '<span class="rs">⭐ ' + r.score + ' / ' + r.items.length + '（' + pct + '%）</span>' +
+      '<span class="st">' + (r.items.length >= r.total ? '完成' : '未完成（' + r.items.length + '/' + r.total + ' 題）') + (wrong ? '・錯 ' + wrong + ' 題' : '・全對 🎉') + '</span>' +
+      '<span class="arrow">' + (open ? '▲ 收起' : '▼ 回看') + '</span></div>';
+    if (!open) return '<div class="rec-row">' + head + '</div>';
+    var items = r.items.filter(function (x) { return !wrongOnly || !x.ok; });
+    var body = items.length
+      ? '<table class="rt"><tr><th>結果</th><th>題目</th><th>你的答案</th><th>正確答案</th><th>說明</th></tr>' + items.map(function (x) {
+          return '<tr class="' + (x.ok ? '' : 'ng') + '"><td>' + (x.ok ? '✅' : '❌') + '</td><td>' + esc(x.q) + '</td>' +
+            '<td class="en' + (x.ok ? '' : ' ua-ng') + '">' + esc(x.user) + '</td><td class="en"><b>' + esc(x.correct) + '</b></td><td>' + esc(x.tip) + '</td></tr>';
+        }).join('') + '</table>'
+      : '<div class="empty">這一回合沒有錯題 🎉</div>';
+    if (wrong && r.type === 'tutor') body += '<div class="controls"><button class="btn blue" onclick="switchTab(TAB.tutor)">🎧 回到講師講解再聽一次</button></div>';
+    else if (wrong) body += '<div class="controls"><button class="btn blue" onclick="recRetryRec(\'' + r.id + '\')">🔁 重練這回合的錯題（' + wrong + ' 題）</button></div>';
+    return '<div class="rec-row">' + head + '<div class="rec-body">' + body + '</div></div>';
+  }).join('');
+}
+function recToggle(id) { recState.open[id] = !recState.open[id]; recRenderList(); }
+function startRetry(type, items) {
+  if (!items.length) return;
+  if (type === 'tq') {
+    switchTab(TAB.tf);
+    tqStartRound(items.slice(0, 10));
+    setTimeout(function () { $('tqCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  } else {
+    switchTab(TAB.asm);
+    asmStart(items);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+function recRetry(type) { var p = wrongPool(loadRecs()); startRetry(type, shuffle(p[type])); }
+function recRetryRec(id) {
+  var r = loadRecs().filter(function (x) { return x.id === id; })[0], seen = {};
+  if (!r) return;
+  var wrong = r.items.filter(function (x) { if (x.ok || seen[x.key]) return false; seen[x.key] = true; return true; });
+  if (r.type === 'tq') startRetry('tq', wrong.filter(function (x) { return VF[x.b]; }).map(function (x) { return { b: x.b, kd: x.kd }; }));
+  else startRetry('asm', wrong.map(function (x) { return ASM[x.id]; }).filter(Boolean));
+}
+function recClear() {
+  if (!confirm('確定要清除所有學習紀錄嗎？清除後無法復原。')) return;
+  memStore = [];
+  try { localStorage.removeItem(REC_KEY); } catch (e) {}
+  recState.open = {};
+  recRender();
+}
+function drawBars(ctx, x, y, w, h, title, rows, k, g) {
+  var tfs = Math.max(14, 22 * k);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  fitFont(ctx, title, tfs, w, true); ctx.fillStyle = C.text;
+  ctx.fillText(title, x, y + tfs * 0.7);
+  var top = y + tfs * 1.8, avail = h - tfs * 1.8;
+  var has = rows.filter(function (r) { return r.att > 0; }), weakest = null;
+  if (!has.length) {
+    ctx.textAlign = 'center'; ctx.font = font(Math.max(13, 18 * k)); ctx.fillStyle = C.muted;
+    ctx.fillText('還沒有作答紀錄，先去練習吧！', x + w / 2, top + avail * 0.35);
+    return;
+  }
+  has.forEach(function (r) { var a = r.ok / r.att; if (a < 1 && (!weakest || a < weakest.ok / weakest.att)) weakest = r; });
+  var rh = Math.min(avail / rows.length, 56 * Math.max(k, 0.6)), fs = Math.max(12, Math.min(18 * k, rh * 0.45));
+  var lw = w * 0.4, vw = w * 0.22, tx = x + lw, tw = w - lw - vw - 6;
+  rows.forEach(function (r, i) {
+    var cy = top + rh * i + rh / 2, acc = r.att ? r.ok / r.att : 0, weak = r === weakest, lab = (weak ? '⚠ ' : '') + r.label;
+    ctx.textAlign = 'left'; fitFont(ctx, lab, fs, lw - 8, weak);
+    ctx.fillStyle = weak ? C.primary : C.text; ctx.fillText(lab, x, cy);
+    var bh = Math.max(10, rh * 0.42);
+    rr(ctx, tx, cy - bh / 2, tw, bh, bh / 2); ctx.fillStyle = '#eef1f5'; ctx.fill();
+    if (r.att && acc > 0) { rr(ctx, tx, cy - bh / 2, Math.max(bh, tw * acc * g), bh, bh / 2); ctx.fillStyle = r.color; ctx.fill(); }
+    var val = r.att ? Math.round(acc * 100) + '%（' + r.ok + '/' + r.att + '）' : '尚無資料';
+    ctx.textAlign = 'right'; fitFont(ctx, val, fs, vw, true);
+    ctx.fillStyle = r.att ? C.text : C.muted; ctx.fillText(val, x + w, cy);
+  });
+}
+function drawRec(now) {
+  var c = fitCanvas('cvRec'); if (!c || !recState.stats) return;
+  var ctx = c.ctx, w = c.w, h = c.h, k = Math.min(w / 900, h / 460), st = recState.stats, pad = w * 0.04;
+  var g = easeOut(clamp((now - recState.changeAt) / 900, 0, 1));
+  var asmRows = TENSE_KEYS.map(function (tk) { return { label: TENSES[tk].name, att: st.asmC[tk].att, ok: st.asmC[tk].ok, color: TENSES[tk].color }; });
+  var tqRows = Object.keys(CAT_NAMES).filter(function (ck) { return st.tqC[ck]; }).map(function (ck) {
+    return { label: CAT_NAMES[ck], att: st.tqC[ck].att, ok: st.tqC[ck].ok, color: KIND[ck.split(':')[0]].color };
+  });
+  var t1 = '🧩 句子組裝：各時態正確率', t2 = '✨ 變身測驗：各拼字規則正確率';
+  if (w >= 600) {
+    drawBars(ctx, pad, h * 0.04, w / 2 - pad * 1.5, h * 0.92, t1, asmRows, k, g);
+    drawBars(ctx, w / 2 + pad * 0.5, h * 0.04, w / 2 - pad * 1.5, h * 0.92, t2, tqRows, k, g);
+  } else {
+    drawBars(ctx, pad, h * 0.02, w - pad * 2, h * 0.34, t1, asmRows, Math.max(k, 0.6), g);
+    drawBars(ctx, pad, h * 0.4, w - pad * 2, h * 0.58, t2, tqRows, Math.max(k, 0.6), g);
+  }
+}
+
+/* ===== 7. 初始化 ===== */
+function init() {
+  C = {
+    primary: cssVar('--primary'), secondary: cssVar('--secondary'), success: cssVar('--success'),
+    warning: cssVar('--warning'), purple: cssVar('--purple'), teal: cssVar('--teal'), pink: cssVar('--pink'),
+    text: cssVar('--text'), muted: cssVar('--text-muted'), border: cssVar('--border')
+  };
+  C.ps = C.success; C.pp = C.warning; C.past = C.secondary; C.fut = C.purple;
+  TENSES.ps.color = C.ps; TENSES.pp.color = C.pp; TENSES.past.color = C.past; TENSES.fut.color = C.fut;
+  KIND.s.color = C.ps; KIND.ing.color = C.pp; KIND.ed.color = C.past;
+
+  var nav = $('stepNav');
+  nav.innerHTML = '<div class="steps-fill" id="stepFill"></div>' + STEPS.map(function (s, i) {
+    return '<button class="sdot" onclick="stepJump(' + i + ')"><span class="n">' + (i + 1) + '</span><span class="lb">' + s.label + '</span></button>';
+  }).join('');
+  ASM.forEach(function (it, i) { it.id = i; });
+  stepRender();
+  tlRender();
+  tfRender();
+  tqStartRound(null);
+  asmStart();
+  tuInit();
+  recRender();
+  window.addEventListener('resize', function () { dpr = window.devicePixelRatio || 1; });
+  requestAnimationFrame(frame);
+}
+init();
+</script>
+</body>
+</html>

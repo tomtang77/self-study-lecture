@@ -1,0 +1,70 @@
+<style>
+#cvComb, #cvTf { aspect-ratio: 900 / 540; }
+#wcqOpts { grid-template-columns: repeat(4, 1fr); }
+#wtqOpts { grid-template-columns: 1fr; }
+#wtqOpts .opt { font-size: 18px; text-align: left; padding-left: 16px; }
+#cbSel .chip, #trSel .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvComb, #cvTf { aspect-ratio: 1 / 1.1; } #wcqOpts { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<div class="panel" id="tab-comb">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">連接詞</span><div class="chips en" id="cbSel"></div></div>
+    <canvas id="cvComb" class="cv"></canvas>
+    <div class="rule-note" id="cbNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="W01.cbReplay()">🔁 從頭播</button>
+      <button class="btn green" id="cbStepBtn" onclick="W01.cbStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 合併兩個句子分三步：① 找出兩句的關係（相反、因果、時間，或是同一個人、同一個東西）；② 換上連接詞，刪掉重複的字；③ 檢查逗號和句號。</div>
+  </div>
+  <div class="card" id="wcqCard">
+    <h3><span id="wcqTitle">🔗 挑戰</span><span class="score" id="wcqScore"></span></h3>
+    <div class="q" id="wcqQ"></div>
+    <div class="opt-grid" id="wcqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="wcqNextBtn" onclick="QZ.wcq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="wcqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 選連接詞看「關係」</b>
+    <div>① <span class="hl">相反 but、結果 so、二選一 or、再加上 and</span>。</div>
+    <div>② <span class="hlt">原因 because、時間 when／before／after、條件 if、讓步 although</span>。</div>
+    <div>③ <span class="hlg">同一個人 who、同一個東西 which／that：原本的 he、she、it 要刪掉</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-tf">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題型</span><div class="chips" id="trSel"></div></div>
+    <canvas id="cvTf" class="cv"></canvas>
+    <div class="rule-note" id="trNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="W01.trReplay()">🔁 從頭播</button>
+      <button class="btn green" id="trStepBtn" onclick="W01.trStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 看字卡怎麼搬家：被動句是受詞搬到最前面；間接問句是主詞和動詞換回直述句的順序。粉紅色劃掉的字要刪除，紅底的字是新加的。</div>
+  </div>
+  <div class="card" id="wtqCard">
+    <h3><span id="wtqTitle">🔄 挑戰</span><span class="score" id="wtqScore"></span></h3>
+    <div class="q" id="wtqQ"></div>
+    <div class="opt-grid" id="wtqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="wtqNextBtn" onclick="QZ.wtq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="wtqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 三種常考的句型轉換</b>
+    <div>① <span class="hl">被動：受詞 ＋ be ＋ p.p. ＋ by …；時態看原句</span>（cleaned → was cleaned）。</div>
+    <div>② <span class="hlt">間接問句：疑問詞 ＋ 主詞 ＋ 動詞；do／does／did 拿掉；Yes／No 問句加 if</span>。</div>
+    <div>③ <span class="hlg">同義句型：spend ↔ It takes、so … that ↔ too … to、比較級 ↔ 最高級</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-order">
+  <div class="card" id="worCard"></div>
+  <div class="info-box">
+    <b class="ttl">📌 重組句子的順序</b>
+    <div>① <span class="hl">先找主詞和動詞</span>：「誰」做了「什麼」。</div>
+    <div>② <span class="hlt">再接受詞、地點、時間</span>：英文的時間、地點通常放在句尾。</div>
+    <div>③ <span class="hlg">連接詞、關係代名詞</span>：who／that 緊跟在它說明的名詞後面；because、if 後面接一個完整的句子。</div>
+  </div>
+</div>

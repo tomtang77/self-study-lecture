@@ -1,0 +1,85 @@
+<style>
+#wdqOpts, #rfqOpts { grid-template-columns: 1fr 1fr; }
+#wdqOpts .opt, #rfqOpts .opt, #ifqOpts .opt { font-size: 16px; }
+#ifqOpts { grid-template-columns: 1fr; }
+#ifqOpts .opt { text-align: left; }
+@media (max-width: 640px) { #cvWord, #cvRef, #cvInfer { aspect-ratio: 1 / 1; } #wdqOpts, #rfqOpts { grid-template-columns: 1fr; } }
+</style>
+
+<div class="panel" id="tab-word">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">生字</span><select class="sel en" id="wdSel" onchange="T04.wdPick(this.value)"></select></div>
+    <canvas id="cvWord" class="cv"></canvas>
+    <div class="rule-note" id="wdNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T04.wdReplay()">🔁 從頭播</button>
+      <button class="btn green" id="wdStepBtn" onclick="T04.wdStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 會考考生難字，不是要你背過，而是要你從上下文猜：後面有沒有解釋？有沒有舉例？有沒有 but 說反話？它造成了什麼結果？</div>
+  </div>
+  <div class="card" id="wdqCard">
+    <h3><span id="wdqTitle">🧩 挑戰</span><span class="score" id="wdqScore"></span></h3>
+    <div class="q" id="wdqQ"></div>
+    <div class="opt-grid" id="wdqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="wdqNextBtn" onclick="QZ.wdq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="wdqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 四種線索</b>
+    <div>① <span class="hl">後面有解釋：冒號（:）、破折號（—）、下一句</span>，例如 at your disposal → are all for your own use。</div>
+    <div>② <span class="hlt">舉例說明：把幾個例子歸納起來</span>，例如 prevalence of English → 跟機器人、手機、電影都用英文。</div>
+    <div>③ <span class="hlg">前後相反、看結果反推：but、however 後面意思相反；so、because 連起因和結果</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-ref">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">代名詞</span><select class="sel en" id="rfSel" onchange="T04.rfPick(this.value)"></select></div>
+    <canvas id="cvRef" class="cv"></canvas>
+    <div class="rule-note" id="rfNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T04.rfReplay()">🔁 從頭播</button>
+      <button class="btn green" id="rfStepBtn" onclick="T04.rfStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 指代題三步驟：① 往前一兩句找可能的答案；② 把它代回去讀，意思通的才對；③ 選項常換個說法，例如 work 34 hours without sleep → long working hours。</div>
+  </div>
+  <div class="card" id="rfqCard">
+    <h3><span id="rfqTitle">👉 挑戰</span><span class="score" id="rfqScore"></span></h3>
+    <div class="q" id="rfqQ"></div>
+    <div class="opt-grid" id="rfqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="rfqNextBtn" onclick="QZ.rfq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="rfqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 指代的兩種情形</b>
+    <div>① <span class="hl">it、them、he、she 多半指前面的人或東西</span>：週末不開門的 It → 店。</div>
+    <div>② <span class="hlt">this、that、do that、this problem 常指前面的「一整件事」</span>：要把那件事完整說出來。</div>
+    <div>③ <span class="hlg">範圍要剛好</span>：this trick 是「依天氣下大小不同的蛋」，只說「下大蛋」就太小了。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-infer">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel en" id="ifSel" onchange="T04.ifPick(this.value)"></select></div>
+    <canvas id="cvInfer" class="cv"></canvas>
+    <div class="rule-note" id="ifNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T04.ifReplay()">🔁 從頭播</button>
+      <button class="btn green" id="ifStepBtn" onclick="T04.ifStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 推論題常有 most likely、What can we learn。答案不會一字不差寫在文章裡，要把幾個線索加起來，選「有證據支持、最合理」的那一個。</div>
+  </div>
+  <div class="card" id="ifqCard">
+    <h3><span id="ifqTitle">🔮 挑戰</span><span class="score" id="ifqScore"></span></h3>
+    <div class="q" id="ifqQ"></div>
+    <div class="opt-grid" id="ifqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="ifqNextBtn" onclick="QZ.ifq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="ifqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 推論的三個重點</b>
+    <div>① <span class="hl">線索要找齊</span>：一句話不夠，常要兩三句加起來。</div>
+    <div>② <span class="hlt">心情看動作和表情</span>：Dad’s face falls、looked at us angrily。</div>
+    <div>③ <span class="hlg">不能憑自己的想像</span>：選項聽起來合理，但文章沒有線索，就不能選。</div>
+  </div>
+</div>

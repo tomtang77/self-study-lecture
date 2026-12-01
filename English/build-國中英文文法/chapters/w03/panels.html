@@ -1,0 +1,90 @@
+<style>
+#cvPlan { aspect-ratio: 900 / 600; }
+#cvBone { aspect-ratio: 900 / 600; }
+#cvPic { aspect-ratio: 900 / 560; }
+#wbqOpts { grid-template-columns: 1fr 1fr; }
+#wbqOpts .opt, #wpqOpts .opt { font-size: 18px; }
+#wpqOpts { grid-template-columns: 1fr; }
+#wpqOpts .opt { text-align: left; padding-left: 16px; }
+#plSel .chip, #bgSel .chip, #pcSel .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvPlan, #cvBone, #cvPic { aspect-ratio: 1 / 1.15; } #wbqOpts { grid-template-columns: 1fr; } .wsheet { grid-template-columns: 1fr; } }
+</style>
+
+<div class="panel" id="tab-plan">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><div class="chips en" id="plSel"></div></div>
+    <canvas id="cvPlan" class="cv"></canvas>
+    <div class="rule-note" id="plNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="W03.plReplay()">🔁 從頭播</button>
+      <button class="btn green" id="plStepBtn" onclick="W03.plStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 看導圖怎麼長大：① 中間寫題目；② 長出 Who／What／When／Where／Why／How 六個問題；③ 每個問題寫一個短答案；④ 答案長成句子；⑤ 加上連接詞，組成一段。</div>
+  </div>
+  <div class="card">
+    <h3><span>✍️ 換你寫：<span class="en" id="wsTopic"></span></span></h3>
+    <div class="hint" style="margin-top:0">每一格照灰色的句型提示寫一句英文（可以只寫幾格）。寫好後按「組成段落」，系統會幫你排成一段，並檢查大寫、標點和連接詞。</div>
+    <div class="wsheet" id="wsGrid"></div>
+    <div class="controls"><button class="btn green" onclick="W03.wsBuild()">🧩 組成段落</button></div>
+    <div class="wdraft" id="wsOut"></div>
+    <div class="wcheck" id="wsChk"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 6W 導圖怎麼用</b>
+    <div>① <span class="hl">先不要急著寫英文</span>：中間寫題目，六個問題先用短短幾個字回答。</div>
+    <div>② <span class="hlt">一個答案長成一個句子</span>：誰是主角、做了什麼、什麼時候、在哪裡、為什麼、感覺如何。</div>
+    <div>③ <span class="hlg">排順序、加連接詞</span>：通常先寫人物和時間，最後寫感覺當結尾。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-bone">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">段落</span><div class="chips" id="bgSel"></div></div>
+    <canvas id="cvBone" class="cv"></canvas>
+    <div class="rule-note" id="bgNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="W03.bgReplay()">🔁 從頭播</button>
+      <button class="btn green" id="bgStepBtn" onclick="W03.bgStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 一段好的短文像漢堡：上面的麵包是主題句（整段要講什麼），中間的餡料是支持句（理由、步驟、例子），下面的麵包是結尾句（總結、感想）。</div>
+  </div>
+  <div class="card" id="wbqCard">
+    <h3><span id="wbqTitle">🍔 挑戰</span><span class="score" id="wbqScore"></span></h3>
+    <div class="q" id="wbqQ"></div>
+    <div class="opt-grid" id="wbqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="wbqNextBtn" onclick="QZ.wbq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="wbqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 常用連接詞</b>
+    <div>① <span class="hl">順序</span>：First、Second、Next、Then、Finally、In the end。</div>
+    <div>② <span class="hlt">補充、舉例</span>：Also、In addition、For example。</div>
+    <div>③ <span class="hlg">轉折、結論</span>：However、As a result、In short、That is why。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-pic">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">故事</span><div class="chips" id="pcSel"></div></div>
+    <canvas id="cvPic" class="cv"></canvas>
+    <div class="rule-note" id="pcNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="W03.pcReplay()">🔁 從頭播</button>
+      <button class="btn green" id="pcStepBtn" onclick="W03.pcStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 看圖寫作三步驟：① 每一格先看「誰、在做什麼」；② 一格寫一句，故事用過去式；③ 加上 One day、Then、However、In the end 這些連接詞，串成一段。</div>
+  </div>
+  <div class="card" id="wpqCard">
+    <h3><span id="wpqTitle">🖼️ 挑戰</span><span class="score" id="wpqScore"></span></h3>
+    <div class="q" id="wpqQ"></div>
+    <div class="opt-grid" id="wpqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="wpqNextBtn" onclick="QZ.wpq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="wpqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 看圖寫作的小訣竅</b>
+    <div>① <span class="hl">開頭交代時間</span>：One day、Last Saturday、One rainy morning。</div>
+    <div>② <span class="hlt">中間用連接詞推進</span>：Then、However、Luckily、The next day。</div>
+    <div>③ <span class="hlg">結尾寫結果或感想</span>：In the end …、He felt very happy.</div>
+  </div>
+</div>

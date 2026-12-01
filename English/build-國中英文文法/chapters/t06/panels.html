@@ -1,0 +1,101 @@
+<style>
+#pcqOpts, #ltqOpts, #baqOpts { grid-template-columns: 1fr; }
+#pcqOpts { grid-template-columns: repeat(3, 1fr); }
+#baqOpts .opt, #ltqOpts .opt { font-size: 17px; text-align: left; }
+.btn.lis { font-size: 17px; margin: 6px 0 4px; }
+.btn.lis.playing { background: var(--teal); box-shadow: 0 0 0 3px rgba(0,0,0,0.08) inset; }
+.lpics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0; max-width: 620px; }
+.lpics figure { margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; text-align: center; }
+.lpics img { display: block; width: 100%; height: auto; }
+.lpics figcaption { font-weight: bold; padding: 2px 0 4px; }
+.lhead { margin: 4px 0 6px; }
+.lscr { margin: 6px 0; padding: 8px 10px; border-radius: 10px; background: #fbfaf6; border: 1px solid var(--border); font-size: 16px; line-height: 1.55; }
+.lscr .ln { padding: 2px 4px; border-radius: 6px; }
+.lscr .ln.key { background: rgba(196, 140, 52, 0.18); box-shadow: inset 3px 0 0 var(--warning); }
+.lscr .ln.qn { color: var(--purple); font-weight: bold; margin-top: 4px; }
+.lscr .who { display: inline-block; width: 1.7em; }
+.lscript { margin: 8px 0; }
+#cvPic { aspect-ratio: 900 / 540; } #cvResp { aspect-ratio: 900 / 470; } #cvTalk { aspect-ratio: 900 / 620; }
+@media (max-width: 640px) { #cvTalk { aspect-ratio: 3 / 4; } #cvPic, #cvResp { aspect-ratio: 1 / 1; } }
+</style>
+
+<div class="panel" id="tab-pic">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel" id="pcSel" onchange="T06.pcPick(this.value)"></select></div>
+    <canvas id="cvPic" class="cv"></canvas>
+    <div class="rule-note" id="pcNote"></div>
+    <div class="controls">
+      <button class="btn blue lis" onclick="T06.pcListen(this)">▶ 聽題目</button>
+      <button class="btn green" id="pcStepBtn" onclick="T06.pcStep()">下一步 ➡</button>
+      <button class="btn ghost" onclick="T06.pcReplay()">🔁 從頭</button>
+    </div>
+    <div class="hint">💡 第一部分只有 3 題，但每一題的三張圖都長得很像。播放前先看圖：三張圖哪裡不一樣（動作？位置？穿著？），聽的時候就專心聽那幾個字。</div>
+  </div>
+  <div class="card" id="pcqCard">
+    <h3><span id="pcqTitle">🖼️ 挑戰</span><span class="score" id="pcqScore"></span></h3>
+    <div class="q" id="pcqQ"></div>
+    <div class="opt-grid" id="pcqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="pcqNextBtn" onclick="QZ.pcq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="pcqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 辨識句意三步驟</b>
+    <div>① <span class="hl">先看圖找不同</span>：飛盤在嘴裡還是空中？站著還是坐著？</div>
+    <div>② <span class="hlt">聽關鍵字</span>：running、in its mouth、under a coat、on its mother’s back。</div>
+    <div>③ <span class="hlg">條件全部都要對</span>：只對一半的圖就是陷阱。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-resp">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel" id="baSel" onchange="T06.baPick(this.value)"></select></div>
+    <canvas id="cvResp" class="cv"></canvas>
+    <div class="rule-note" id="baNote"></div>
+    <div class="controls">
+      <button class="btn blue lis" onclick="T06.baListen(this)">▶ 聽題目</button>
+      <button class="btn green" id="baStepBtn" onclick="T06.baStep()">下一步 ➡</button>
+      <button class="btn ghost" onclick="T06.baReplay()">🔁 從頭</button>
+    </div>
+    <div class="hint">💡 基本問答只播一句話，題本只印三個回應。最重要的是第一個字：Where、Why、Whose 是問內容；Do、Is、Did 是 Yes/No 問句；Can I…、Let me… 是請求或提議。</div>
+  </div>
+  <div class="card" id="baqCard">
+    <h3><span id="baqTitle">💬 挑戰</span><span class="score" id="baqScore"></span></h3>
+    <div class="q" id="baqQ"></div>
+    <div class="opt-grid" id="baqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="baqNextBtn" onclick="QZ.baq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="baqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 基本問答怎麼刪</b>
+    <div>① <span class="hl">答非所問</span>：問地點卻答時間、問「誰的毛衣」卻說沙發。</div>
+    <div>② <span class="hlt">時態不對</span>：問昨晚（Did you…?）不能答 I will。</div>
+    <div>③ <span class="hlg">重複聽到的字</span>：選項出現題目裡的字（TV、show、seat）常常是陷阱。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-talk">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel" id="ltSel" onchange="T06.ltPick(this.value)"></select></div>
+    <canvas id="cvTalk" class="cv"></canvas>
+    <div class="rule-note" id="ltNote"></div>
+    <div class="controls">
+      <button class="btn blue lis" onclick="T06.ltListen(this)">▶ 聽題目</button>
+      <button class="btn green" id="ltStepBtn" onclick="T06.ltStep()">下一步 ➡</button>
+      <button class="btn ghost" onclick="T06.ltReplay()">🔁 從頭</button>
+    </div>
+    <div class="hint">💡 言談理解的問題（Question）在最後才播。所以播放前先讀選項：選項都是職業就是問身分，都是地點就是問在哪裡，都是時間就要聽最後的決定。</div>
+  </div>
+  <div class="card" id="ltqCard">
+    <h3><span id="ltqTitle">🗣️ 挑戰</span><span class="score" id="ltqScore"></span></h3>
+    <div class="q" id="ltqQ"></div>
+    <div class="opt-grid" id="ltqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="ltqNextBtn" onclick="QZ.ltq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="ltqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 言談理解三招</b>
+    <div>① <span class="hl">先看選項猜題目</span>：播放前就知道要聽人、地點、時間還是想法。</div>
+    <div>② <span class="hlt">聽轉折和最後的決定</span>：but、then、actually、Next time 後面常常就是答案。</div>
+    <div>③ <span class="hlg">言外之意</span>：missed the boat（錯過機會）、didn’t speak to me（看不懂、沒感覺）。</div>
+  </div>
+</div>

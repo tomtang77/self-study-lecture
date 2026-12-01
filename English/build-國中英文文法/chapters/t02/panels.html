@@ -1,0 +1,83 @@
+<style>
+#czqOpts { grid-template-columns: repeat(3, 1fr); }
+#czqOpts .opt, #cmqOpts .opt { font-size: 17px; }
+#cnqOpts { grid-template-columns: 1fr 1fr; }
+#cmqOpts { grid-template-columns: 1fr 1fr; }
+#cnSel .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvSide, #cvConn, #cvElim2 { aspect-ratio: 1 / 1; } #czqOpts, #cnqOpts, #cmqOpts { grid-template-columns: 1fr; } }
+</style>
+
+<div class="panel" id="tab-side">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel en" id="czSel" onchange="T02.czPick(this.value)"></select></div>
+    <canvas id="cvSide" class="cv"></canvas>
+    <div class="rule-note" id="czNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T02.czReplay()">🔁 從頭播</button>
+      <button class="btn green" id="czStepBtn" onclick="T02.czStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 克漏字的線索不一定在空格那一句：最常在後一句（解釋、舉例），有時在前一句，有時要往後讀好幾句才找得到。</div>
+  </div>
+  <div class="card" id="czqCard">
+    <h3><span id="czqTitle">🔍 挑戰</span><span class="score" id="czqScore"></span></h3>
+    <div class="q" id="czqQ"></div>
+    <div class="opt-grid" id="czqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="czqNextBtn" onclick="QZ.czq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="czqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 線索在哪裡？</b>
+    <div>① <span class="hl">後一句在解釋：The weather has ___ these days. Like today, it was sunny in the morning, but rained heavily at noon.</span></div>
+    <div>② <span class="hlt">前一句和 However 對比：If it rains … However, if we’re ___ and it is fine …</span></div>
+    <div>③ <span class="hlg">線索隔了好幾句：先讀完整篇，才不會漏掉</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-conn">
+  <div class="card">
+    <h3>🔗 兩句之間是什麼關係？</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">例句</span><div class="chips" id="cnSel"></div></div>
+    <canvas id="cvConn" class="cv"></canvas>
+    <div class="rule-note" id="cnOut"></div>
+    <div class="hint">💡 先判斷兩句的關係，再選連接詞：相反 → But / However；結果 → So；原因 → because；舉例 → For example；補充 → also / That’s not all；時間順序 → Then。</div>
+  </div>
+  <div class="card" id="cnqCard">
+    <h3><span id="cnqTitle">🔗 挑戰</span><span class="score" id="cnqScore"></span></h3>
+    <div class="q" id="cnqQ"></div>
+    <div class="opt-grid" id="cnqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="cnqNextBtn" onclick="QZ.cnq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="cnqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 連接詞怎麼選？</b>
+    <div>① <span class="hl">However、But 後面的意思和前面相反</span>：一開始做得好，後來卻太早停止。</div>
+    <div>② <span class="hlt">For example 後面一定是具體的例子</span>，常常一次列好幾個。</div>
+    <div>③ <span class="hlg">But that’s not all（還不只這樣）＝再補充一點</span>（109 年會考）。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-cmp">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">題目</span><select class="sel en" id="cmSel" onchange="T02.elPick(this.value)"></select></div>
+    <canvas id="cvElim2" class="cv"></canvas>
+    <div class="rule-note" id="cmNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="T02.elReplay()">🔁 從頭播</button>
+      <button class="btn green" id="cmStepBtn" onclick="T02.elStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 整句選項通常每個文法都對，要比的是「意思」：和前後文矛盾的刪掉、和文章主題無關的刪掉、文章沒提到的細節刪掉。</div>
+  </div>
+  <div class="card" id="cmqCard">
+    <h3><span id="cmqTitle">✂️ 挑戰</span><span class="score" id="cmqScore"></span></h3>
+    <div class="q" id="cmqQ"></div>
+    <div class="opt-grid" id="cmqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="cmqNextBtn" onclick="QZ.cmq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="cmqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 整句選項的陷阱</b>
+    <div>① <span class="hl">選項裡出現文章的字，不一定是對的</span>：要看意思合不合。</div>
+    <div>② <span class="hlt">「文章沒說」也是刪掉的理由</span>：不要自己腦補。</div>
+    <div>③ <span class="hlg">填回去，連同前後兩句一起讀</span>，通順才算對。</div>
+  </div>
+</div>

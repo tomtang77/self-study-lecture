@@ -1,0 +1,98 @@
+<style>
+#aqOpts .opt, #wqOpts .opt, #cjOpts .opt { font-size: 19px; }
+#aqOpts, #wqOpts { grid-template-columns: repeat(4, 1fr); }
+#cjOpts { grid-template-columns: repeat(3, 1fr); }
+#aoItems .chip { font-size: 14px; }
+@media (max-width: 640px) { #cvAoi, #cvWhere, #cvWq, #cvConj, #cvPair { aspect-ratio: 1 / 1; } #aqOpts, #wqOpts { grid-template-columns: 1fr 1fr; } #cjOpts { grid-template-columns: 1fr 1fr 1fr; } }
+</style>
+<div class="panel" id="tab-aoi">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">看</span><div class="chips" id="aoMode"></div></div>
+    <div class="chip-row"><span class="ctrl-label">片語</span><div class="chips en" id="aoItems"></div></div>
+    <canvas id="cvAoi" class="cv"></canvas>
+    <div class="rule-note" id="aoNote"></div>
+    <div class="controls"><button class="btn blue" onclick="G05.aoReplay()">🔁 再播一次</button></div>
+    <div class="hint">💡 倒金字塔：最上面的 in 範圍最大（年、月、國家），中間的 on 是某一天或表面，最下面的 at 範圍最小（時刻、一個點）。有 last、next、this、every 的時間不加介詞。</div>
+  </div>
+  <div class="card" id="aqCard">
+    <h3><span id="aqTitle">🎯 分類挑戰</span><span class="score" id="aqScore"></span></h3>
+    <div class="q" id="aqQ"></div>
+    <div class="opt-grid" id="aqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="aqNextBtn" onclick="G05.aqNext()">下一題 ➡</button></div>
+    <div class="feedback" id="aqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📝 at、on、in 用法總表（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="aoiTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 at、on、in 重點</b>
+    <div>① <span class="hl">時間：in 年月季節、上午下午；on 某一天（on Saturday morning）；at 鐘點、時刻、at night</span>。</div>
+    <div>② <span class="hlt">地點：in 國家城市、裡面；on 表面、樓層、路名；at 一個點、at home、at school</span>。</div>
+    <div>③ <span class="hlg">有 last、next、this、every 不加介詞；go home、go there 也不加</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-where">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">介系詞</span><select class="sel en" id="whSel" onchange="G05.whPick(this.value)"></select></div>
+    <canvas id="cvWhere" class="cv"></canvas>
+    <div class="rule-note" id="whNote"></div>
+    <div class="controls">
+      <button class="btn ghost" onclick="G05.whStep(-1)">⬅ 上一個</button>
+      <button class="btn blue" onclick="G05.whReplay()">🔁 再播一次</button>
+      <button class="btn green" onclick="G05.whStep(1)">下一個 ➡</button>
+    </div>
+    <div class="hint">💡 會動的介系詞（across、along、through、into、out of、around）會重複播放路線，紫色虛線就是走的路。</div>
+  </div>
+  <div class="card" id="wqCard">
+    <h3><span id="wqTitle">🐱 看圖選介系詞</span><span class="score" id="wqScore"></span></h3>
+    <canvas id="cvWq" class="cv"></canvas>
+    <div class="q" id="wqQ"></div>
+    <div class="opt-grid" id="wqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="wqNextBtn" onclick="G05.wqNext()">下一題 ➡</button></div>
+    <div class="feedback" id="wqFb"></div>
+  </div>
+  <div class="card">
+    <h3>📝 容易混的介系詞、固定搭配（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="mixTable"></table></div>
+    <div class="tbl-wrap" style="margin-top:14px"><table class="sum" id="collocTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 位置、方向與搭配</b>
+    <div>① <span class="hl">through 從裡面穿過（門、隧道、森林）；across 從表面橫越（馬路、河）</span>。</div>
+    <div>② <span class="hlt">between 兩者之間（between meals、between A and B）；among 三者以上之中</span>。</div>
+    <div>③ <span class="hlg">固定搭配一起背：be proud of、be careful about、be good at；介系詞後面接 V-ing</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-conj">
+  <div class="card" id="cjCard">
+    <h3><span id="cjTitle">🔗 挑戰：兩句之間用哪個連接詞？</span><span class="score" id="cjScore"></span></h3>
+    <canvas id="cvConj" class="cv"></canvas>
+    <div class="q" id="cjQ"></div>
+    <div class="opt-grid" id="cjOpts"></div>
+    <div class="controls"><button class="btn ghost" id="cjNextBtn" onclick="G05.cqNext()">下一題 ➡</button></div>
+    <div class="feedback" id="cjFb"></div>
+    <div class="hint">💡 藍框是第一個子句、橘框是第二個子句。先想兩句意思的關係：順著說、相反、因果，還是「否則」。</div>
+  </div>
+  <div class="card">
+    <h3>👫 成對連接詞：動詞要跟誰一致？</h3>
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">連接詞</span><div class="chips en" id="pairP"></div></div>
+    <div class="chip-row"><span class="ctrl-label">A</span><div class="chips en" id="pairA"></div></div>
+    <div class="chip-row"><span class="ctrl-label">B</span><div class="chips en" id="pairB"></div></div>
+    <canvas id="cvPair" class="cv"></canvas>
+    <div class="rule-note" id="pairOut"></div>
+    <div class="controls"><button class="btn blue" onclick="G05.pairReplay()">🔁 再播一次</button></div>
+  </div>
+  <div class="card">
+    <h3>📝 連接詞總表（例句點 🔊 聽）</h3>
+    <div class="tbl-wrap"><table class="sum" id="conjTable"></table></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 連接詞重點</b>
+    <div>① <span class="hl">and 順接、but 相反、or 選擇、so 結果；祈使句 + and「就會」、祈使句 + or「否則」</span>。</div>
+    <div>② <span class="hlt">中文說「因為…所以」「雖然…但是」，英文只留一個：because 和 so、although 和 but 不能一起用</span>。</div>
+    <div>③ <span class="hlg">both A and B 動詞用複數；either／neither／not only … but also 動詞跟最近的主詞</span>。</div>
+  </div>
+</div>

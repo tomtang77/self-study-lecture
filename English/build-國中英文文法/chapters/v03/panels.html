@@ -1,0 +1,83 @@
+<style>
+#pvqOpts, #prqOpts, #fxqOpts { grid-template-columns: repeat(4, 1fr); }
+#pvqOpts .opt, #prqOpts .opt, #fxqOpts .opt { font-size: 17px; }
+@media (max-width: 640px) { #cvPv, #cvPrep, #cvFx { aspect-ratio: 1 / 1; } #pvqOpts, #prqOpts, #fxqOpts { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<div class="panel" id="tab-pv">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">片語</span><select class="sel en" id="pvSel" onchange="V03.pvPick(this.value)"></select></div>
+    <canvas id="cvPv" class="cv"></canvas>
+    <div class="rule-note" id="pvNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V03.pvReplay()">🔁 從頭播</button>
+      <button class="btn green" id="pvStepBtn" onclick="V03.pvStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 動詞後面加上 up、out、back、off 這些小字，意思會整個改變：turn 是「轉」，turn back 是「掉頭」。要整組記。</div>
+  </div>
+  <div class="card" id="pvqCard">
+    <h3><span id="pvqTitle">🧩 挑戰</span><span class="score" id="pvqScore"></span></h3>
+    <div class="q" id="pvqQ"></div>
+    <div class="opt-grid" id="pvqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="pvqNextBtn" onclick="QZ.pvq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="pvqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 小副詞的方向感</b>
+    <div>① <span class="hl">up 向上、做到底：get up、wake up、give up</span>。</div>
+    <div>② <span class="hlt">out 出來、找出：find out、come out、take out、pick out</span>。</div>
+    <div>③ <span class="hlg">back 回來：turn back、give back；away 離開：go away；on／off 開、關：turn off、try on</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-prep">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">搭配</span><select class="sel en" id="prSel" onchange="V03.prPick(this.value)"></select></div>
+    <canvas id="cvPrep" class="cv"></canvas>
+    <div class="rule-note" id="prNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V03.prReplay()">🔁 從頭播</button>
+      <button class="btn green" id="prStepBtn" onclick="V03.prStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 有些形容詞和動詞後面固定接某個介系詞，像磁鐵一樣吸在一起：proud of、interested in、wait for。背單字時連介系詞一起背。</div>
+  </div>
+  <div class="card" id="prqCard">
+    <h3><span id="prqTitle">🧲 挑戰</span><span class="score" id="prqScore"></span></h3>
+    <div class="q" id="prqQ"></div>
+    <div class="opt-grid" id="prqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="prqNextBtn" onclick="QZ.prq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="prqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 依介系詞分組記</b>
+    <div>① <span class="hl">of：proud of、afraid of、tired of</span>；<span class="hl">in：interested in</span>。</div>
+    <div>② <span class="hlt">for：good for、famous for、ready for、wait for、look for</span>。</div>
+    <div>③ <span class="hlg">with：popular with、covered with、filled with；to：listen to、bow to</span>。</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-fx">
+  <div class="card">
+    <div class="chip-row" style="margin-top:0"><span class="ctrl-label">句型</span><select class="sel" id="fxSel" onchange="V03.fxPick(this.value)"></select></div>
+    <canvas id="cvFx" class="cv"></canvas>
+    <div class="rule-note" id="fxNote"></div>
+    <div class="controls">
+      <button class="btn blue" onclick="V03.fxReplay()">🔁 從頭播</button>
+      <button class="btn green" id="fxStepBtn" onclick="V03.fxStep()">下一步 ➡</button>
+    </div>
+    <div class="hint">💡 實心方塊是固定要寫的字，虛線方塊是自己換的部分。會考常把固定的字挖空，看到 It took me…、too… 就想到整個句型。</div>
+  </div>
+  <div class="card" id="fxqCard">
+    <h3><span id="fxqTitle">📐 挑戰</span><span class="score" id="fxqScore"></span></h3>
+    <div class="q" id="fxqQ"></div>
+    <div class="opt-grid" id="fxqOpts"></div>
+    <div class="controls"><button class="btn ghost" id="fxqNextBtn" onclick="QZ.fxq.next()">下一題 ➡</button></div>
+    <div class="feedback" id="fxqFb"></div>
+  </div>
+  <div class="info-box">
+    <b class="ttl">📌 會考常考句型</b>
+    <div>① <span class="hl">It takes 人 時間 to V；人 spend 時間 V-ing</span>。</div>
+    <div>② <span class="hlt">too ＋ 形容詞 ＋ to V；so ＋ 形容詞 ＋ that ＋ 句子</span>。</div>
+    <div>③ <span class="hlg">used to V 以前常；have to V 必須；enjoy V-ing 喜歡做</span>。</div>
+  </div>
+</div>
