@@ -78,6 +78,27 @@ function check(cond, msg) { if (!cond) throw new Error('FAIL: ' + msg); console.
   const denied = await page.evaluate(async () => { try { await LPStore.create(LP_CONFIG).getAttempts('s2'); return false; } catch (e) { return e.message; } });
   check(denied && denied.includes('沒有權限'), '學生讀取別人資料被拒絕');
 
+  // 間隔複習：示範資料裡有到期的錯題
+  await page.goto(BASE + 'index.html#/review');
+  await page.waitForSelector('#content .card');
+  const before = await page.$$eval('[data-show]', (b) => b.length);
+  check(before > 0, '今日複習有到期題目：' + before + ' 題');
+  await page.click('[data-show="0"]');
+  check(await page.isVisible('.rv-ans:not(.hidden)'), '按「看答案」顯示正解');
+  await page.click('[data-ok="0"]');
+  await page.waitForTimeout(400);
+  const after = await page.$$eval('[data-show]', (b) => b.length);
+  check(after === before - 1, '自評「我會了」後到期題目少一題（' + before + ' → ' + after + '）');
+  await page.screenshot({ path: path.join(SHOTS, 'review.png'), fullPage: false });
+  // 物理：課程頁有三份教材
+  await page.goto(BASE + 'index.html#/courses');
+  await page.waitForSelector('.course');
+  const txt = await page.textContent('#content');
+  check(['八年級物理（上）', '八年級物理（下）', '九年級物理（上）'].every((t) => txt.includes(t)), '課程頁有三份物理教材');
+  await page.selectOption('#subjectSel', 'physics');
+  await page.goto(BASE + 'index.html#/overview');
+  await page.waitForSelector('.banner');
+  await page.selectOption('#subjectSel', 'english');
   check(!(await page.isVisible('[data-nav="ai"]')), '學生看不到 AI 補強作業選單');
   await page.goto(BASE + 'index.html#/ai');
   await page.waitForTimeout(300);

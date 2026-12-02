@@ -1,0 +1,10 @@
+{
+ "subject": "physics",
+ "courses": {
+  "p8a": { "title": "八年級物理（上）", "file": "Physics/八年級物理上.html", "icon": "🔊", "desc": "聲音、光等（互動立體書）" },
+  "p8b": { "title": "八年級物理（下）", "file": "Physics/八年級物理下.html", "icon": "⚛️", "desc": "分子、靜電、宇宙、密度等（互動立體書）" },
+  "p9a": { "title": "九年級物理（上）", "file": "Physics/九年級物理上.html", "icon": "⚙️", "desc": "槓桿、滑輪、功與功率、機械能等（互動立體書）" }
+ },
+ "chapters": {},
+ "types": {}
+}

@@ -178,3 +178,33 @@ test('buildReport：成績摘要含整體成績、弱點代碼與最近錯題', 
   assert.match(txt, /表現穩定.*\n過去簡單式/);
   assert.match(txt, /學生答：live／正解：have lived/);
 });
+
+test('reviewQueue：答錯隔 1 天到期，到期答對升級，太早答對不算', () => {
+  const w = A('q1', false, 10);
+  let q = ST.reviewQueue([w], NOW);
+  assert.equal(q.length, 1);
+  assert.equal(q[0].stage, 0);
+  assert.equal(q[0].due, true);
+  // 同一天又答對（還沒到期）→ 不升級
+  q = ST.reviewQueue([w, { ...A('q1', true, 10), at: w.at + 3600000 }], NOW);
+  assert.equal(q[0].stage, 0);
+  // 隔天答對 → 第 1 級，下次 3 天後；10-1=9 天前答對，3 天後到期 → 已到期
+  q = ST.reviewQueue([w, A('q1', true, 9)], NOW);
+  assert.equal(q[0].stage, 1);
+  assert.equal(q[0].due, true);
+  // 昨天才答錯 → 今天到期；今天答錯 → 明天才到期
+  assert.equal(ST.reviewQueue([A('q2', false, 1)], NOW)[0].due, true);
+  assert.equal(ST.reviewQueue([A('q3', false, 0)], NOW)[0].due, false);
+  // 再答錯 → 回到第 0 級
+  q = ST.reviewQueue([w, A('q1', true, 9), A('q1', false, 2)], NOW);
+  assert.equal(q[0].stage, 0);
+  assert.equal(q[0].wrongs, 2);
+  // 從沒答錯的題目不在排程裡
+  assert.equal(ST.reviewQueue([A('q4', true, 3)], NOW).length, 0);
+});
+
+test('reviewQueue：依 1、3、7、14、30 天連續答對 5 次就畢業', () => {
+  const list = [A('q1', false, 60), A('q1', true, 59), A('q1', true, 56), A('q1', true, 49), A('q1', true, 35)];
+  assert.equal(ST.reviewQueue(list, NOW)[0].stage, 4);
+  assert.equal(ST.reviewQueue(list.concat([A('q1', true, 5)]), NOW).length, 0);
+});

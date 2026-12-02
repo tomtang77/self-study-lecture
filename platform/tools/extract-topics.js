@@ -46,7 +46,7 @@ const areaOf = (h) => h.replace(/^[^一-鿿]+/, '').replace(/[（(].*$/, '').tri
 // 各章共用的練習類型名稱（core/50-rec.js 的 REC_TYPES）
 const out = {
   subject: 'english', courses: {}, chapters: {},
-  types: { tutor: '講師小問題', mc: '會考選擇題', fill: '填空', cloze: '短文填空', set: '題組', ai: '補強作業' },
+  types: { tutor: '講師小問題', mc: '會考選擇題', fill: '填空', cloze: '短文填空', set: '題組', ai: '補強作業', review: '間隔複習' },
 };
 for (const [courseId, book] of Object.entries(books)) {
   out.courses[courseId] = { title: book.title, recKey: book.keys.rec, file: 'English/' + book.out };

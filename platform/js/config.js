@@ -26,6 +26,13 @@ window.LP_CONFIG = {
       icon: '🔤',
       color: '#5b6ef5',
       meta: 'platform/data/english-topics.json'   // 章節、知識點、課件檔案的對照表
+    },
+    {
+      id: 'physics',
+      name: '物理',
+      icon: '🔭',
+      color: '#14a3b8',
+      meta: 'platform/data/physics-topics.json'   // 目前只有教材連結，還沒有作答紀錄與出題
     }
     // 之後新增科目，例如：
     // { id: 'math', name: '數學', icon: '📐', color: '#22a06b', meta: 'platform/data/math-topics.json' }

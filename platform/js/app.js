@@ -151,6 +151,7 @@
       var m = S.meta[s.id];
       if (!m) return;
       Object.keys(m.courses).forEach(function (cid) {
+        if (!m.courses[cid].recKey) return;   // 這份教材還沒有作答紀錄可同步（例如物理）
         var recs = readJSON(m.courses[cid].recKey, []);
         LPConvert.recordsToAttempts(recs, s.id, cid).forEach(function (a) {
           if (!claimed[a.id] || claimed[a.id] === S.me.id) mine.push(a);
@@ -171,6 +172,7 @@
   var NAV = [
     { h: '學習' },
     { id: 'overview', ic: '📊', label: '學習概覽' },
+    { id: 'review', ic: '🔁', label: '今日複習', badge: function () { return ST.reviewQueue(S.attempts).filter(function (r) { return r.due; }).length; } },
     { id: 'wrong', ic: '📕', label: '錯題本', badge: function () { return ST.summary(S.attempts).notMastered; } },
     { id: 'courses', ic: '📚', label: '課程' },
     { h: '提升' },
@@ -259,12 +261,12 @@
     title: '學習概覽',
     render: function (c) {
       var A = S.attempts, sm = ST.summary(A), d30 = ST.daily(A, 14), today = ST.daily(A, 1)[0];
-      var todo = sm.notMastered;
+      var todo = ST.reviewQueue(A).filter(function (r) { return r.due; }).length;
       c.innerHTML =
-        '<div class="banner"><div><div class="big">待複習 ' + todo + ' 題 · 今天已作答 ' + today.total + ' 題</div>' +
+        '<div class="banner"><div><div class="big">今日待複習 ' + todo + ' 題 · 今天已作答 ' + today.total + ' 題</div>' +
           '<div class="bar"><i style="width:' + Math.min(100, today.total / 20 * 100) + '%"></i></div><div class="small" style="opacity:.85;margin-top:6px">每日目標 20 題</div></div>' +
           '<div class="streak"><div class="small">連續學習</div><div class="n">' + sm.streak + ' 天 🔥</div></div>' +
-          '<a class="btn white" href="#/wrong">▶ 開始複習</a></div>' +
+          '<a class="btn white" href="#/review">▶ 開始複習</a></div>' +
         '<div class="kpis">' +
           kpi('c-blue', '📝', '作答總數', sm.total, '題', '本週 +' + sm.weekTotal, 'k1') +
           kpi('c-green', '✅', '已掌握錯題', sm.mastered, '題', '錯過後又答對', 'k2') +
@@ -390,6 +392,55 @@
       (a.tip ? '<div class="tip">💡 ' + esc(a.tip) + '</div>' : '') + '</div>';
   }
 
+  // ---------- 今日複習（間隔複習） ----------
+  PAGES.review = {
+    title: '今日複習',
+    render: function (c) {
+      var m = meta(), q = ST.reviewQueue(S.attempts), due = q.filter(function (r) { return r.due; }), later = q.filter(function (r) { return !r.due; });
+      var canDo = viewingSelf();
+      function chLabel(a) { var ch = m.chapters[a.chapter]; return ch ? ch.no + ' ' + (ch.topics[a.topic] || ch.title) : (a.chapter || ''); }
+      function dayStr(ms) { var d = Math.round((ms - Date.now()) / ST.DAY); return d <= 1 ? '明天' : d + ' 天後'; }
+      c.innerHTML =
+        '<div class="note">錯題會依照「隔 ' + ST.INTERVALS.join('、') + ' 天」的節奏再出現：到期時答對就延長間隔，答錯就從隔 1 天重新開始；連續答對 ' + ST.INTERVALS.length + ' 次就完成。' +
+          (canDo ? '先自己想答案，再按「看答案」對照，誠實選「我會了」或「還不會」。' : '這裡顯示學生的複習排程；複習要由學生本人登入進行。') + '</div>' +
+        '<div class="card"><h2>🔁 今天要複習 <span class="tag ' + (due.length ? 'orange' : 'green') + '">' + due.length + ' 題</span></h2>' +
+          (due.length > 20 ? '<div class="note" style="margin-bottom:10px">到期的題目比較多，今天先複習最早到期的 20 題，其餘會留到明天。</div>' : '') +
+          (due.length ? '<div class="qlist">' + due.slice(0, 20).map(function (r, i) {
+            var a = r.item;
+            return '<div class="qcard" id="rv' + i + '"><div class="small muted">' + esc(chLabel(a)) + '・第 ' + (r.stage + 1) + ' 輪・答錯過 ' + r.wrongs + ' 次</div>' +
+              '<div class="q">' + esc(a.q) + '</div>' +
+              '<div class="rv-ans hidden"><div class="ans">當時的答案：<span class="no">' + esc(a.user || '（空白）') + '</span>　正確答案：<span class="yes">' + esc(a.correct) + '</span></div>' +
+              (a.tip ? '<div class="tip">💡 ' + esc(a.tip) + '</div>' : '') + '</div>' +
+              (canDo ? '<div class="row" style="margin-top:6px"><button class="btn sm ghost" data-show="' + i + '">👀 看答案</button>' +
+                '<button class="btn sm hidden" data-ok="' + i + '">✅ 我會了</button><button class="btn sm danger hidden" data-ng="' + i + '">❌ 還不會</button></div>' : '') + '</div>';
+          }).join('') + '</div>' : '<div class="empty">🎉 今天沒有要複習的題目。</div>') + '</div>' +
+        '<div class="card"><h2>📅 之後的複習排程 <span class="tag">' + later.length + ' 題</span></h2>' +
+          (later.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>題目</th><th>知識點</th><th>輪次</th><th>下次複習</th></tr></thead><tbody>' +
+            later.slice(0, 50).map(function (r) {
+              return '<tr><td>' + esc(r.item.q) + '</td><td class="small">' + esc(chLabel(r.item)) + '</td><td>' + (r.stage + 1) + ' / ' + ST.INTERVALS.length + '</td><td>' + dayStr(r.dueAt) + '</td></tr>';
+            }).join('') + '</tbody></table></div>' : '<div class="empty">目前沒有排程中的題目。</div>') + '</div>';
+      if (!canDo) return;
+      c.querySelectorAll('[data-show]').forEach(function (b) {
+        b.onclick = function () {
+          var i = b.dataset.show, card = $('rv' + i);
+          card.querySelector('.rv-ans').classList.remove('hidden'); b.classList.add('hidden');
+          card.querySelector('[data-ok]').classList.remove('hidden'); card.querySelector('[data-ng]').classList.remove('hidden');
+        };
+      });
+      async function grade(i, ok) {
+        var a = due[i].item, now = Date.now();
+        await S.store.addAttempts(S.view.id, [{
+          id: 'rv:' + a.key + ':' + now, key: a.key, subject: a.subject, course: a.course, chapter: a.chapter, topic: a.topic,
+          type: 'review', ok: ok, q: a.q, user: ok ? '（複習自評：會了）' : '（複習自評：還不會）', correct: a.correct, tip: a.tip, at: now, source: 'review'
+        }]);
+        await reload(); shell(); route();
+        toast(ok ? '很好！這題下次會隔更久再出現' : '沒關係，明天再複習一次');
+      }
+      c.querySelectorAll('[data-ok]').forEach(function (b) { b.onclick = function () { grade(+b.dataset.ok, true); }; });
+      c.querySelectorAll('[data-ng]').forEach(function (b) { b.onclick = function () { grade(+b.dataset.ng, false); }; });
+    }
+  };
+
   // ---------- 錯題本 ----------
   PAGES.wrong = {
     title: '錯題本',
@@ -418,8 +469,8 @@
           Object.keys(m.courses).map(function (cid) {
             var co = m.courses[cid], chs = Object.keys(m.chapters).filter(function (k) { return m.chapters[k].course === cid; });
             var n = S.allAttempts.filter(function (a) { return a.subject === s.id && a.course === cid; }).length;
-            return '<div class="qcard course"><div class="ic">' + (cid === 'grammar' ? '📘' : '🧭') + '</div><div><div class="q">' + esc(co.title) + '</div>' +
-              '<div class="small muted">' + chs.length + ' 章：' + chs.map(function (k) { return m.chapters[k].no; }).join('、') + '・已同步 ' + n + ' 筆作答</div></div>' +
+            return '<div class="qcard course"><div class="ic">' + (co.icon || (cid === 'grammar' ? '📘' : '🧭')) + '</div><div><div class="q">' + esc(co.title) + '</div>' +
+              '<div class="small muted">' + (chs.length ? chs.length + ' 章：' + chs.map(function (k) { return m.chapters[k].no; }).join('、') + '・已同步 ' + n + ' 筆作答' : esc(co.desc || '')) + '</div></div>' +
               '<a class="btn" target="_blank" rel="noopener" href="' + esc(co.file) + '">開始上課</a></div>';
           }).join('') + '</div></div>';
       }).join('') +

@@ -187,8 +187,40 @@
       .sort(function (a, b) { return b.at - a.at; });
   }
 
+  /* 間隔複習（spaced repetition）
+   * 規則：一題答錯後進入複習排程。之後每「連續答對」一次就升一級，下一次複習間隔拉長；
+   *       任何時候再答錯，就回到第 0 級（隔 1 天再複習）。連續答對 INTERVALS.length 次就「畢業」。
+   *   第 0 級 → 1 天後複習，第 1 級 → 3 天，第 2 級 → 7 天，第 3 級 → 14 天，第 4 級 → 30 天
+   * 類比：像 BGP 的 dampening 反過來用，表現越穩定，被「檢查」的間隔就越長。 */
+  var INTERVALS = [1, 3, 7, 14, 30];
+
+  function reviewQueue(attempts, now, intervals) {
+    now = now || Date.now(); intervals = intervals || INTERVALS;
+    var map = {};
+    function dueOf(s) { return startOfDay(s.lastAt) + intervals[s.stage] * DAY; }
+    byTime(attempts).forEach(function (a) {
+      var k = a.key || a.id, s = map[k];
+      if (!a.ok) {
+        // 答錯：（重新）進入排程，從第 0 級開始；記下這次答錯的題目內容給複習卡片用
+        s = map[k] = { key: k, stage: 0, wrongs: (s ? s.wrongs : 0) + 1, item: a, lastAt: a.at };
+        return;
+      }
+      if (!s || s.stage >= intervals.length) return;   // 從沒錯過、或已畢業的題目不用管
+      // 到期後答對才升級；還沒到期就答對（例如同一天在課件裡重做）不算，避免一天內連按幾次就畢業
+      if (a.at >= dueOf(s)) { s.stage++; s.lastAt = a.at; }
+    });
+    return Object.keys(map).map(function (k) {
+      var s = map[k];
+      s.done = s.stage >= intervals.length;
+      s.dueAt = s.done ? null : dueOf(s);
+      s.due = !s.done && now >= s.dueAt;
+      return s;
+    }).filter(function (s) { return !s.done; })
+      .sort(function (a, b) { return a.dueAt - b.dueAt; });
+  }
+
   return {
-    DAY: DAY, dayKey: dayKey, itemStates: itemStates, streak: streak, summary: summary, daily: daily,
+    DAY: DAY, INTERVALS: INTERVALS, reviewQueue: reviewQueue, dayKey: dayKey, itemStates: itemStates, streak: streak, summary: summary, daily: daily,
     byTopic: byTopic, weakTopics: weakTopics, byArea: byArea, typeLabel: typeLabel, wrongByType: wrongByType, wrongBook: wrongBook
   };
 });
