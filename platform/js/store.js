@@ -97,6 +97,13 @@
     db.attempts[userId] = (db.attempts[userId] || []).filter(function (a) { return a.source !== 'demo'; });
     this._save();
   };
+  // 平台設定（例如下次段考日期）：所有登入的人都能讀，只有管理者能改
+  LocalStore.prototype.getSettings = async function () { return Object.assign({}, this._load().settings || {}); };
+  LocalStore.prototype.setSetting = async function (key, value) {
+    var me = this._me();
+    if (!me || me.role !== 'admin') throw new Error('只有管理者可以修改設定');
+    var db = this._load(); db.settings = db.settings || {}; db.settings[key] = value; this._save();
+  };
   LocalStore.prototype.getHomework = async function (userId) {
     this._can(userId);
     return (this._load().homework[userId] || []).slice().sort(function (a, b) { return b.createdAt - a.createdAt; });
@@ -179,6 +186,15 @@
       added += data ? data.length : 0;
     }
     return added;
+  };
+  // settings 資料表：key／value(jsonb)，見 schema.sql；舊專案還沒建表時回傳空設定，不讓整個平台壞掉
+  SupabaseStore.prototype.getSettings = async function () {
+    var res = await this.sb.from('settings').select('key, value');
+    if (res.error) return {};
+    var out = {}; res.data.forEach(function (r) { out[r.key] = r.value; }); return out;
+  };
+  SupabaseStore.prototype.setSetting = async function (key, value) {
+    check(await this.sb.from('settings').upsert({ key: key, value: value }, { onConflict: 'key' }));
   };
   SupabaseStore.prototype.getHomework = async function (userId) {
     var rows = check(await this.sb.from('homework').select('*').eq('user_id', userId).order('created_at', { ascending: false }));

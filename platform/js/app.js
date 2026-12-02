@@ -19,11 +19,12 @@
     me: null,            // 登入的人 { id, name, role }
     students: [],        // 管理者才有
     view: null,          // 目前檢視的學生 { id, name }
-    subject: CFG.subjects[0].id,
+    subject: 'all',      // 'all'＝全部科目，或某一科的 id（記住上次的選擇，見 boot）
     meta: {},            // 各科目的章節／知識點對照表
     attempts: [],        // 目前檢視學生、目前科目的作答紀錄
     allAttempts: [],
     homework: [],
+    settings: {},        // 平台設定（下次段考名稱與日期）
     range: 30,
     charts: []
   };
@@ -34,8 +35,23 @@
   }
   function readJSON(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
   function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function subj() { return CFG.subjects.filter(function (s) { return s.id === S.subject; })[0]; }
-  function meta() { return S.meta[S.subject]; }
+  var ALL = { id: 'all', name: '全部科目', icon: '📚' };
+  function subj() { return CFG.subjects.filter(function (s) { return s.id === S.subject; })[0] || ALL; }
+  // 「全部科目」時，把各科的章節、教材、練習類型對照表合併成一份
+  function meta() {
+    if (S.subject !== 'all') return S.meta[S.subject];
+    if (!S.meta.all) {
+      var m = { subject: 'all', courses: {}, chapters: {}, types: {} };
+      CFG.subjects.forEach(function (x) { var y = S.meta[x.id]; if (!y) return; ['courses', 'chapters', 'types'].forEach(function (k) { Object.assign(m[k], y[k] || {}); }); });
+      S.meta.all = m;
+    }
+    return S.meta.all;
+  }
+  // 這一科有沒有作答紀錄可以統計（物理目前只有教材）
+  function tracked(id) { var m = S.meta[id]; return !!(m && Object.keys(m.chapters || {}).length); }
+  // 依章節代碼找出它屬於哪一科（AI 作業的題目會帶章節代碼）
+  function subjectOfChapter(ch) { var hit = CFG.subjects.filter(function (x) { return S.meta[x.id] && S.meta[x.id].chapters[ch]; })[0]; return hit ? hit.id : null; }
+  function subjName() { return S.subject === 'all' ? null : subj().name; }
   function fmtDate(ms) { var d = new Date(ms); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
   function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
   function isAdmin() { return S.me && S.me.role === 'admin'; }
@@ -68,6 +84,8 @@
     S.store = LPStore.create(CFG);
     await S.store.init();
     await Promise.all(CFG.subjects.map(loadMeta));
+    var sv = readJSON('lp-subject', 'all');
+    S.subject = sv === 'all' || CFG.subjects.some(function (x) { return x.id === sv; }) ? sv : 'all';
     try { S.me = await S.store.session(); } catch (e) { S.me = null; }
     if (S.me) await enter(); else showLogin();
   }
@@ -112,6 +130,7 @@
 
   async function enter() {
     $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+    try { S.settings = await S.store.getSettings(); } catch (e) { S.settings = {}; }
     if (isAdmin()) {
       S.students = await S.store.listStudents();
       var last = readJSON('lp-admin-view', null);
@@ -136,7 +155,7 @@
   async function reload() {
     if (!S.view) { S.allAttempts = []; S.attempts = []; S.homework = []; return; }
     S.allAttempts = await S.store.getAttempts(S.view.id);
-    S.attempts = S.allAttempts.filter(function (a) { return a.subject === S.subject; });
+    S.attempts = S.subject === 'all' ? S.allAttempts.slice() : S.allAttempts.filter(function (a) { return a.subject === S.subject; });
     S.homework = await S.store.getHomework(S.view.id);
   }
 
@@ -171,10 +190,10 @@
   /* ================= 4. 外框與路由 ================= */
   var NAV = [
     { h: '學習' },
+    { id: 'courses', ic: '📚', label: '課程' },
     { id: 'overview', ic: '📊', label: '學習概覽' },
     { id: 'review', ic: '🔁', label: '今日複習', badge: function () { return ST.reviewQueue(S.attempts).filter(function (r) { return r.due; }).length; } },
     { id: 'wrong', ic: '📕', label: '錯題本', badge: function () { return ST.summary(S.attempts).notMastered; } },
-    { id: 'courses', ic: '📚', label: '課程' },
     { h: '提升' },
     { id: 'weak', ic: '🎯', label: '弱點分析' },
     { id: 'homework', ic: '📝', label: '我的作業', student: true, badge: function () { return S.homework.filter(function (h) { return !h.doneAt; }).length; } },
@@ -192,7 +211,13 @@
       return '<a href="#/' + n.id + '" data-nav="' + n.id + '"><span>' + n.ic + '</span>' + n.label + (b ? '<span class="badge">' + b + '</span>' : '') + '</a>';
     }).join('');
     // 上方列：科目切換、（管理者）學生切換、使用者
-    $('subjectSel').innerHTML = CFG.subjects.map(function (x) { return '<option value="' + x.id + '"' + (x.id === S.subject ? ' selected' : '') + '>' + x.icon + ' ' + esc(x.name) + '</option>'; }).join('');
+    // 科目頁籤：全部／英文／物理…，切換後目前這一頁立刻只顯示該科
+    $('subjectSeg').innerHTML = [ALL].concat(CFG.subjects).map(function (x) {
+      return '<button data-sub="' + x.id + '" class="' + (x.id === S.subject ? 'on' : '') + '">' + x.icon + ' ' + esc(x.id === 'all' ? '全部' : x.name) + '</button>';
+    }).join('');
+    $('subjectSeg').querySelectorAll('button').forEach(function (b) {
+      b.onclick = async function () { S.subject = b.dataset.sub; writeJSON('lp-subject', S.subject); await reload(); shell(); route(); };
+    });
     $('studentSeg').classList.toggle('hidden', !isAdmin() || !S.students.length);
     $('studentSeg').innerHTML = S.students.map(function (st) {
       return '<button data-sid="' + esc(st.id) + '" class="' + (S.view && S.view.id === st.id ? 'on' : '') + '">' + esc(st.name) + '</button>';
@@ -213,7 +238,15 @@
     var now = new Date(), exam = new Date(CFG.examDate + 'T00:00:00');
     $('todayBox').innerHTML = '<div class="k">今天</div><div class="v" style="font-size:20px">' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日</div><div class="k">星期' + '日一二三四五六'[now.getDay()] + '</div>';
     var left = Math.ceil((exam - now) / 86400000);
-    $('examBox').innerHTML = left >= 0 ? '<div class="k">距離會考還有</div><div class="v">' + left + '</div><div class="k">天</div>' : '';
+    // 段考倒數（管理者在「學生管理」設定）＋會考倒數
+    var ne = S.view && S.settings['nextExam:' + S.view.id], box = '';
+    if (ne && ne.date) {
+      var dl = Math.ceil((new Date(ne.date + 'T00:00:00') - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+      if (dl >= 0) box += '<div class="k">距離' + esc(ne.name || '段考') + '</div><div class="v" style="color:var(--orange)">' + (dl === 0 ? '今天' : dl) + '</div><div class="k">' + (dl === 0 ? '加油！' : '天（' + ne.date.slice(5).replace('-', '/') + '）') + '</div>';
+    }
+    if (left >= 0) box += (box ? '<div style="height:10px"></div>' : '') + '<div class="k">距離會考還有</div><div class="v">' + left + '</div><div class="k">天</div>';
+    $('examBox').innerHTML = box;
+    $('examBox').classList.toggle('hidden', !box);
   }
 
   var PAGES = {};
@@ -260,6 +293,10 @@
   PAGES.overview = {
     title: '學習概覽',
     render: function (c) {
+      if (S.subject !== 'all' && !tracked(S.subject)) {
+        c.innerHTML = '<div class="card empty">' + subj().icon + ' ' + esc(subj().name) + '目前只有教材，還沒有作答紀錄與統計。<div class="row" style="justify-content:center;margin-top:12px"><a class="btn" href="#/courses">去看' + esc(subj().name) + '教材</a></div></div>';
+        return;
+      }
       var A = S.attempts, sm = ST.summary(A), d30 = ST.daily(A, 14), today = ST.daily(A, 1)[0];
       var todo = ST.reviewQueue(A).filter(function (r) { return r.due; }).length;
       c.innerHTML =
@@ -267,6 +304,7 @@
           '<div class="bar"><i style="width:' + Math.min(100, today.total / 20 * 100) + '%"></i></div><div class="small" style="opacity:.85;margin-top:6px">每日目標 20 題</div></div>' +
           '<div class="streak"><div class="small">連續學習</div><div class="n">' + sm.streak + ' 天 🔥</div></div>' +
           '<a class="btn white" href="#/review">▶ 開始複習</a></div>' +
+        (S.subject === 'all' ? subjectCards() : '') +
         '<div class="kpis">' +
           kpi('c-blue', '📝', '作答總數', sm.total, '題', '本週 +' + sm.weekTotal, 'k1') +
           kpi('c-green', '✅', '已掌握錯題', sm.mastered, '題', '錯過後又答對', 'k2') +
@@ -278,7 +316,7 @@
           kpi('c-orange', '🔥', '連續學習', sm.streak, '天', sm.lastAt ? '最近 ' + fmtDate(sm.lastAt) : '還沒有紀錄', 'k8') +
         '</div>' +
         (A.length ? '' : '<div class="note">' + (isAdmin() ? '這位學生還沒有作答紀錄。' + (S.store.mode === 'local' ? '可以到「學生管理」載入示範資料先預覽。' : '') : '還沒有作答紀錄。到「課程」開始練習，回來平台就會自動同步。') + '</div>') +
-        '<div class="grid-2">' +
+        (S.subject === 'all' ? '<div class="note">知識點弱點、能力雷達等分析請點上面的科目卡片查看（不同科目混在一起比較沒有意義）。</div>' : '<div class="grid-2">' +
           '<div class="card"><h2>📈 錯題新增 vs 掌握趨勢<span class="seg" id="rangeSeg">' + [7, 30, 90].map(function (n) { return '<button data-n="' + n + '" class="' + (S.range === n ? 'on' : '') + '">近 ' + n + ' 天</button>'; }).join('') + '</span></h2><div class="chart-box"><canvas id="trend"></canvas></div></div>' +
           '<div class="card"><h2>🍩 答錯分布（依類別）</h2><div class="chart-box"><canvas id="areaDonut"></canvas></div></div>' +
         '</div>' +
@@ -286,7 +324,7 @@
           '<div class="card"><h2>🧩 錯因分析（依練習類型）</h2><div class="chart-box sm"><canvas id="typePie"></canvas></div></div>' +
           '<div class="card"><h2>📊 知識點掌握度（最弱 8 項）</h2><div class="chart-box sm"><canvas id="topicBar"></canvas></div></div>' +
           '<div class="card"><h2>🕸️ 能力雷達（各類別正確率）</h2><div class="chart-box sm"><canvas id="radar"></canvas></div></div>' +
-        '</div>';
+        '</div>');
 
       // 卡片右下角的小折線：最近 14 天
       var cum = 0;
@@ -299,6 +337,7 @@
       spark($('k7'), d30.map(function (d) { return d.total; }), '#14a3b8');
       spark($('k8'), d30.map(function (d) { return d.total ? 1 : 0; }), '#f29a2e');
 
+      if (S.subject === 'all') return;   // 全部科目只顯示跨科摘要，不畫分析圖
       $('rangeSeg').querySelectorAll('button').forEach(function (b) { b.onclick = function () { S.range = +b.dataset.n; route(); }; });
 
       var days = ST.daily(A, S.range);
@@ -361,6 +400,21 @@
       });
     }
   };
+  // 「全部科目」概覽最上面的各科摘要卡：點一下就切到那一科
+  function subjectCards() {
+    return '<div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">' + CFG.subjects.map(function (x) {
+      var A = S.allAttempts.filter(function (a) { return a.subject === x.id; }), sm = ST.summary(A), due = ST.reviewQueue(A).filter(function (r) { return r.due; }).length;
+      var body = tracked(x.id)
+        ? '<div class="row small"><span class="tag">作答 ' + sm.total + '</span><span class="tag green">正確率 ' + sm.accuracy + '%</span><span class="tag orange">待複習 ' + due + '</span></div>'
+        : '<div class="small muted">目前只有教材（' + Object.keys(S.meta[x.id].courses).length + ' 冊）</div>';
+      return '<div class="card" style="cursor:pointer" data-gosub="' + x.id + '"><h2>' + x.icon + ' ' + esc(x.name) + '<span class="small muted" style="margin-left:auto;font-weight:400">查看 ›</span></h2>' + body + '</div>';
+    }).join('') + '</div>';
+  }
+  document.addEventListener('click', async function (e) {
+    var el = e.target.closest && e.target.closest('[data-gosub]');
+    if (!el) return;
+    S.subject = el.dataset.gosub; writeJSON('lp-subject', S.subject); await reload(); shell(); route();
+  });
   function kpi(cls, ic, k, v, unit, d, id) {
     return '<div class="card kpi ' + cls + '"><div class="ic">' + ic + '</div><div><div class="k">' + k + '</div><div class="v">' + v + '<small>' + unit + '</small></div><div class="d muted">' + d + '</div></div><canvas id="' + id + '" width="76" height="34"></canvas></div>';
   }
@@ -463,7 +517,7 @@
   PAGES.courses = {
     title: '課程',
     render: function (c) {
-      c.innerHTML = CFG.subjects.map(function (s) {
+      c.innerHTML = CFG.subjects.filter(function (s) { return S.subject === 'all' || s.id === S.subject; }).map(function (s) {
         var m = S.meta[s.id];
         return '<div class="card"><h2>' + s.icon + ' ' + esc(s.name) + '</h2><div class="qlist">' +
           Object.keys(m.courses).map(function (cid) {
@@ -474,8 +528,8 @@
               '<a class="btn" target="_blank" rel="noopener" href="' + esc(co.file) + '">開始上課</a></div>';
           }).join('') + '</div></div>';
       }).join('') +
-      '<div class="card"><h2>🔄 作答紀錄同步</h2><div class="note">課件會把作答紀錄存在這台裝置。每次打開平台、或從課件切回平台時會自動同步；也可以按右上角的「同步」。' +
-      (isAdmin() ? '管理者帳號不會同步課件紀錄，請用學生帳號登入作答。' : '') + '</div></div>';
+      (S.subject !== 'all' && !tracked(S.subject) ? '' : '<div class="card"><h2>🔄 作答紀錄同步</h2><div class="note">課件會把作答紀錄存在這台裝置。每次打開平台、或從課件切回平台時會自動同步；也可以按右上角的「同步」。' +
+      (isAdmin() ? '管理者帳號不會同步課件紀錄，請用學生帳號登入作答。' : '') + '</div></div>');
     }
   };
 
@@ -515,7 +569,7 @@
       if (weak.length) $('mkPrompt').onclick = function () {
         var sel = []; c.querySelectorAll('.wk').forEach(function (cb) { if (cb.checked) sel.push(weak[+cb.dataset.i]); });
         if (!sel.length) { toast('至少選一個知識點'); return; }
-        $('promptTxt').value = AI.buildPrompt(sel, { count: +$('hwN').value, grade: $('hwG').value, subjectName: subj().name });
+        $('promptTxt').value = AI.buildPrompt(sel, { count: +$('hwN').value, grade: $('hwG').value, subjectName: subjName() });
         $('promptCard').classList.remove('hidden');
         $('promptCard').scrollIntoView({ behavior: 'smooth' });
       };
@@ -599,7 +653,7 @@
       if ($('repMore')) $('repMore').onclick = function () { S.repAll = true; route(); };
       $('repSeg').querySelectorAll('button').forEach(function (b) { b.onclick = function () { S.reportDays = +b.dataset.d; route(); }; });
       $('copyRep').onclick = function () {
-        var txt = AI.buildReport(sm, rows, wrongs, { studentName: S.view.name, subjectName: subj().name, periodLabel: R.label });
+        var txt = AI.buildReport(sm, rows, wrongs, { studentName: S.view.name, subjectName: subjName(), periodLabel: R.label });
         (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('已複製成績摘要'); }, function () {
           var t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); toast('已複製成績摘要');
         });
@@ -650,7 +704,7 @@
           if (ok) score++;
           answers[i] = { v: v == null ? null : v, ok: ok };
           attempts.push({
-            id: 'ai:' + h.id + ':' + i, key: 'ai:' + h.id + ':' + i, subject: h.subject || S.subject, course: 'ai', chapter: it.chapter, topic: it.topic,
+            id: 'ai:' + h.id + ':' + i, key: 'ai:' + h.id + ':' + i, subject: subjectOfChapter(it.chapter) || (h.subject !== 'all' && h.subject) || CFG.subjects[0].id, course: 'ai', chapter: it.chapter, topic: it.topic,
             type: 'ai', ok: ok, q: it.q, user: it.type === 'mc' ? (v == null ? '' : it.options[v]) : v,
             correct: it.type === 'mc' ? it.options[it.answer] : it.answer, tip: it.why, at: now, source: 'ai'
           });
@@ -671,7 +725,7 @@
     render: async function (c) {
       c.innerHTML = '<div class="empty">讀取中…</div>';
       var cards = await Promise.all(S.students.map(async function (st) {
-        var A = (await S.store.getAttempts(st.id)).filter(function (a) { return a.subject === S.subject; }), sm = ST.summary(A), wk = ST.weakTopics(A, meta(), 3);
+        var A = (await S.store.getAttempts(st.id)).filter(function (a) { return S.subject === 'all' || a.subject === S.subject; }), sm = ST.summary(A), wk = ST.weakTopics(A, meta(), 3);
         return '<div class="card"><h2><span class="avatar">' + esc(st.name.slice(-1)) + '</span>' + esc(st.name) + '</h2>' +
           '<div class="row small"><span class="tag">作答 ' + sm.total + '</span><span class="tag green">正確率 ' + sm.accuracy + '%</span><span class="tag red">未掌握 ' + sm.notMastered + '</span><span class="tag orange">連續 ' + sm.streak + ' 天</span></div>' +
           '<div class="small muted" style="margin:8px 0">最近作答：' + (sm.lastAt ? fmtDate(sm.lastAt) : '—') + '</div>' +
@@ -680,7 +734,15 @@
           (S.store.mode === 'local' ? '<button class="btn sm ghost" data-demo="' + esc(st.id) + '">載入示範資料</button><button class="btn sm ghost" data-undemo="' + esc(st.id) + '">清除示範資料</button>' : '') + '</div></div>';
       }));
       var local = S.store.mode === 'local';
-      c.innerHTML = '<div class="note">學生登入後只看得到自己的資料；管理者可以在上方切換要查看的學生。' + (local ? '目前是本機示範模式，隱私保護要接上 Supabase 才有效（見 platform/README.md）。' : '') + '</div>' +
+      // 下次段考：每位學生各自設定（不同學校、年級的段考日期不同）
+      var examCard = '<div class="card"><h2>📅 下次段考</h2><div class="qlist">' + S.students.map(function (st) {
+        var ne = S.settings['nextExam:' + st.id] || {};
+        return '<div class="row"><b style="min-width:80px">' + esc(st.name) + '</b>' +
+          '<input class="input" data-nen="' + esc(st.id) + '" style="width:200px" placeholder="名稱，例如 第二次段考" value="' + esc(ne.name || '') + '">' +
+          '<input class="input" data-ned="' + esc(st.id) + '" type="date" style="width:180px" value="' + esc(ne.date || '') + '">' +
+          '<button class="btn sm" data-nes="' + esc(st.id) + '">儲存</button>' + (ne.date ? '<button class="btn sm ghost" data-nec="' + esc(st.id) + '">清除</button>' : '') + '</div>';
+      }).join('') + '</div><div class="small muted" style="margin-top:8px">儲存後，學生的側邊欄會顯示自己的段考倒數；管理者切換學生時也會看到該學生的倒數。</div></div>';
+      c.innerHTML = examCard + '<div class="note">學生登入後只看得到自己的資料；管理者可以在上方切換要查看的學生。' + (local ? '目前是本機示範模式，隱私保護要接上 Supabase 才有效（見 platform/README.md）。' : '') + '</div>' +
         '<div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">' + cards.join('') + '</div>' +
         (local ? '<div class="card"><h2>🔐 帳號設定（本機模式）</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>角色</th><th>顯示名稱</th><th>新 PIN（4～8 位數字，留空不改）</th><th></th></tr></thead><tbody>' +
           (await S.store.loginChoices()).map(function (u) {
@@ -688,13 +750,25 @@
               '<td><input class="input" data-pin="' + esc(u.id) + '" inputmode="numeric" placeholder="••••"></td><td><button class="btn sm" data-save="' + esc(u.id) + '">儲存</button></td></tr>';
           }).join('') + '</tbody></table></div></div>' : '');
 
+      async function saveExam(id, v) {
+        try { await S.store.setSetting('nextExam:' + id, v); S.settings['nextExam:' + id] = v; toast(v ? '已儲存段考日期' : '已清除段考日期'); shell(); route(); }
+        catch (e) { toast('儲存失敗：' + e.message + '（雲端模式請先執行 schema.sql 的 settings 段落）'); }
+      }
+      c.querySelectorAll('[data-nes]').forEach(function (b) {
+        b.onclick = function () {
+          var id = b.dataset.nes, d = c.querySelector('[data-ned="' + id + '"]').value;
+          if (!d) { toast('請選擇日期'); return; }
+          saveExam(id, { name: c.querySelector('[data-nen="' + id + '"]').value.trim() || '段考', date: d });
+        };
+      });
+      c.querySelectorAll('[data-nec]').forEach(function (b) { b.onclick = function () { saveExam(b.dataset.nec, null); }; });
       c.querySelectorAll('[data-view]').forEach(function (b) {
         b.onclick = async function () { S.view = S.students.filter(function (x) { return x.id === b.dataset.view; })[0]; writeJSON('lp-admin-view', S.view.id); await reload(); shell(); location.hash = '#/overview'; };
       });
       c.querySelectorAll('[data-demo]').forEach(function (b) {
         b.onclick = async function () {
           var idx = S.students.map(function (x) { return x.id; }).indexOf(b.dataset.demo);
-          var n = await S.store.addAttempts(b.dataset.demo, LPDemo.generate(meta(), { seed: 11 + idx * 31, weak: idx ? 0.45 : 0.28 }));
+          var n = await S.store.addAttempts(b.dataset.demo, LPDemo.generate(S.meta[CFG.subjects[0].id], { seed: 11 + idx * 31, weak: idx ? 0.45 : 0.28 }));
           toast('已載入 ' + n + ' 筆示範資料'); await reload(); shell(); route();
         };
       });
@@ -727,7 +801,6 @@
     $('logoutBtn').onclick = logout;
     $('menuBtn').onclick = function () { $('side').classList.toggle('open'); };
     $('syncBtn').onclick = async function () { await syncCourses(false); await reload(); shell(); route(); };
-    $('subjectSel').onchange = async function () { S.subject = this.value; await reload(); shell(); route(); };
     boot().catch(function (e) { document.body.innerHTML = '<div class="login-wrap"><div class="card note err">啟動失敗：' + esc(e.message) + '</div></div>'; });
   });
 })();

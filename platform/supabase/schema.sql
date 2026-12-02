@@ -43,6 +43,12 @@ create table if not exists public.homework (
   created_at timestamptz not null default now()
 );
 
+-- 4. 平台設定（例如下次段考日期）：key／value
+create table if not exists public.settings (
+  key text primary key,
+  value jsonb
+);
+
 -- 判斷「目前登入的人是不是管理者」
 -- security definer：用建立者權限執行，避免 profiles 的權限規則查自己時無限遞迴
 create or replace function public.is_admin() returns boolean
@@ -62,6 +68,16 @@ grant select, update on public.profiles to authenticated;
 grant select, insert on public.attempts to authenticated;
 grant select, insert, update, delete on public.homework to authenticated;
 grant execute on function public.is_admin() to authenticated;
+grant select, insert, update on public.settings to authenticated;
+
+alter table public.settings enable row level security;
+-- settings：登入的人都能讀；只有管理者能新增、修改
+drop policy if exists settings_select on public.settings;
+create policy settings_select on public.settings for select using (auth.uid() is not null);
+drop policy if exists settings_insert on public.settings;
+create policy settings_insert on public.settings for insert with check (public.is_admin());
+drop policy if exists settings_update on public.settings;
+create policy settings_update on public.settings for update using (public.is_admin());
 
 -- profiles：自己看得到自己；管理者看得到、改得到所有人（學生不能改自己的角色）
 drop policy if exists profiles_select on public.profiles;

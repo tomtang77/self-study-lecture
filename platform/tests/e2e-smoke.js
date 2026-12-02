@@ -53,7 +53,15 @@ function check(cond, msg) { if (!cond) throw new Error('FAIL: ' + msg); console.
   await page.goto(BASE + 'index.html#/admin');
   await page.waitForSelector('[data-demo]');
   for (const id of ['s1', 's2']) { await page.click(`[data-demo="${id}"]`); await page.waitForTimeout(300); }
+  // 段考日期：替學生 A 設定 10 天後的段考
+  const d10 = new Date(Date.now() + 10 * 86400000), iso = d10.getFullYear() + '-' + String(d10.getMonth() + 1).padStart(2, '0') + '-' + String(d10.getDate()).padStart(2, '0');
+  await page.fill('[data-nen="s1"]', '第二次段考');
+  await page.fill('[data-ned="s1"]', iso);
+  await page.click('[data-nes="s1"]');
+  await page.waitForTimeout(300);
+  check((await page.textContent('#examBox')).includes('第二次段考'), '設定段考日期後側邊欄顯示倒數');
   await page.goto(BASE + 'index.html#/overview');
+  await page.click('[data-sub="english"]');
   await page.waitForSelector('#trend');
   await page.waitForTimeout(800);
   const total = await page.textContent('.kpi .v');
@@ -72,6 +80,7 @@ function check(cond, msg) { if (!cond) throw new Error('FAIL: ' + msg); console.
   await login('s1', '1111');
   check(!(await page.isVisible('#studentSeg')), '學生看不到學生切換列');
   check(!(await page.isVisible('[data-nav="admin"]')), '學生看不到學生管理選單');
+  check((await page.textContent('#examBox')).includes('第二次段考'), '學生 A 看到自己的段考倒數');
   await page.goto(BASE + 'index.html#/wrong');
   await page.waitForSelector('.qcard');
   check((await page.textContent('#content')).includes('I ___ here since 2020.'), '課件的錯題同步進錯題本');
@@ -81,24 +90,37 @@ function check(cond, msg) { if (!cond) throw new Error('FAIL: ' + msg); console.
   // 間隔複習：示範資料裡有到期的錯題
   await page.goto(BASE + 'index.html#/review');
   await page.waitForSelector('#content .card');
-  const before = await page.$$eval('[data-show]', (b) => b.length);
+  const dueCount = async () => parseInt(await page.textContent('#content .card h2 .tag'), 10);
+  const before = await dueCount();
   check(before > 0, '今日複習有到期題目：' + before + ' 題');
   await page.click('[data-show="0"]');
   check(await page.isVisible('.rv-ans:not(.hidden)'), '按「看答案」顯示正解');
   await page.click('[data-ok="0"]');
   await page.waitForTimeout(400);
-  const after = await page.$$eval('[data-show]', (b) => b.length);
+  const after = await dueCount();
   check(after === before - 1, '自評「我會了」後到期題目少一題（' + before + ' → ' + after + '）');
   await page.screenshot({ path: path.join(SHOTS, 'review.png'), fullPage: false });
   // 物理：課程頁有三份教材
   await page.goto(BASE + 'index.html#/courses');
+  await page.click('[data-sub="all"]');
   await page.waitForSelector('.course');
   const txt = await page.textContent('#content');
   check(['八年級物理（上）', '八年級物理（下）', '九年級物理（上）'].every((t) => txt.includes(t)), '課程頁有三份物理教材');
-  await page.selectOption('#subjectSel', 'physics');
+  // 科目頁籤：切到物理，課程頁只剩物理、概覽顯示「目前只有教材」
+  await page.click('[data-sub="physics"]');
+  await page.waitForTimeout(300);
+  const physTxt = await page.textContent('#content');
+  check(physTxt.includes('九年級物理') && !physTxt.includes('國中英文文法'), '切到物理後課程頁只顯示物理');
   await page.goto(BASE + 'index.html#/overview');
-  await page.waitForSelector('.banner');
-  await page.selectOption('#subjectSel', 'english');
+  await page.waitForTimeout(300);
+  check((await page.textContent('#content')).includes('目前只有教材'), '物理概覽顯示「目前只有教材」');
+  await page.click('[data-sub="all"]');
+  await page.waitForSelector('[data-gosub="english"]');
+  check(true, '全部科目概覽有各科摘要卡');
+  await page.screenshot({ path: path.join(SHOTS, 'overview-all.png') });
+  await page.click('[data-gosub="english"]');
+  await page.waitForSelector('#subjectSeg button.on[data-sub="english"]');
+  check(true, '點英文摘要卡切到英文');
   check(!(await page.isVisible('[data-nav="ai"]')), '學生看不到 AI 補強作業選單');
   await page.goto(BASE + 'index.html#/ai');
   await page.waitForTimeout(300);
