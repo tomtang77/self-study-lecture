@@ -54,6 +54,15 @@ alter table public.profiles enable row level security;
 alter table public.attempts enable row level security;
 alter table public.homework enable row level security;
 
+-- 資料表存取權（GRANT）：新版 Supabase 專案不會自動開放 SQL 建立的資料表給網頁使用，
+-- 沒有這段會出現「permission denied for table ...」。
+-- 類比：GRANT 決定「這個角色能不能碰這張表」，下面的 RLS policy 再決定「能碰到哪幾列」。
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert on public.attempts to authenticated;
+grant select, insert, update, delete on public.homework to authenticated;
+grant execute on function public.is_admin() to authenticated;
+
 -- profiles：自己看得到自己；管理者看得到、改得到所有人（學生不能改自己的角色）
 drop policy if exists profiles_select on public.profiles;
 create policy profiles_select on public.profiles for select using (id = auth.uid() or public.is_admin());
