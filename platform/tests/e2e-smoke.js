@@ -70,6 +70,23 @@ function check(cond, msg) { if (!cond) throw new Error('FAIL: ' + msg); console.
   await page.goto(BASE + 'index.html#/weak');
   await page.waitForSelector('.tbl');
   await page.screenshot({ path: path.join(SHOTS, 'weak.png') });
+  // 測試帳號：把學生 B 標成測試帳號，管理者畫面預設藏起來，學生管理頁底部可以打開
+  await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('lp-platform-v1')); d.users.find((u) => u.id === 's2').isTest = true; localStorage.setItem('lp-platform-v1', JSON.stringify(d)); });
+  await page.goto(BASE + 'index.html#/admin');
+  await page.reload();
+  await page.waitForSelector('#showTest');
+  check(await page.locator('#studentSeg button').count() === 1, '測試帳號不出現在上方切換列');
+  check(await page.locator('[data-nen="s2"]').count() === 0 && await page.locator('[data-view="s2"]').count() === 0, '學生管理頁預設不顯示測試帳號');
+  await page.check('#showTest');
+  await page.waitForSelector('[data-view="s2"]');
+  check(await page.locator('#studentSeg button.test').count() === 1, '勾選「顯示測試帳號」後切換列出現（灰色）');
+  await page.click('#studentSeg button.test');
+  await page.waitForTimeout(300);
+  await page.goto(BASE + 'index.html#/admin');
+  await page.waitForSelector('#showTest');
+  await page.uncheck('#showTest');
+  await page.waitForTimeout(300);
+  check(await page.getAttribute('#studentSeg button.on', 'data-sid') === 's1' && await page.locator('#studentSeg button').count() === 1, '取消勾選後若正在看測試帳號，自動切回一般學生');
   await logout();
 
   console.log('2. 學生 A 登入：同步課件紀錄、看不到別人');

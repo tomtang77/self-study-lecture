@@ -41,7 +41,7 @@
   LocalStore.prototype._save = function () {
     try { this.storage.setItem(LOCAL_KEY, JSON.stringify(this.mem)); } catch (e) {}
   };
-  LocalStore.prototype._pub = function (u) { return u && { id: u.id, name: u.name, role: u.role }; };
+  LocalStore.prototype._pub = function (u) { return u && { id: u.id, name: u.name, role: u.role, isTest: !!u.isTest }; };
   LocalStore.prototype._user = function (id) { return this._load().users.filter(function (u) { return u.id === id; })[0]; };
   LocalStore.prototype._me = function () { var s = this._load().session; return s ? this._user(s) : null; };
   // 權限檢查：學生只能動自己的資料，管理者可以動所有人
@@ -160,8 +160,11 @@
   };
   SupabaseStore.prototype.signOut = async function () { await this.sb.auth.signOut(); this.me = null; };
   SupabaseStore.prototype.listStudents = async function () {
-    var rows = check(await this.sb.from('profiles').select('id, display_name, role').eq('role', 'student').order('display_name'));
-    return rows.map(function (p) { return { id: p.id, name: p.display_name, role: p.role }; });
+    // is_test：測試帳號（schema.sql 新增的欄位）。還沒加欄位的資料庫會查詢失敗，就退回舊的查法
+    var q = function (cols) { return this.sb.from('profiles').select(cols).eq('role', 'student').order('display_name'); }.bind(this);
+    var res = await q('id, display_name, role, is_test');
+    if (res.error) res = await q('id, display_name, role');
+    return check(res).map(function (p) { return { id: p.id, name: p.display_name, role: p.role, isTest: !!p.is_test }; });
   };
   SupabaseStore.prototype.updateUser = async function (id, patch) {
     var row = check(await this.sb.from('profiles').update({ display_name: patch.name }).eq('id', id).select().single());

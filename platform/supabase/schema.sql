@@ -13,6 +13,8 @@ create table if not exists public.profiles (
   display_name text not null,
   role text not null default 'student' check (role in ('student', 'admin'))
 );
+-- 測試帳號：設成 true 的學生，管理者畫面預設不顯示（學生管理頁底部可以打開）
+alter table public.profiles add column if not exists is_test boolean not null default false;
 
 -- 2. 作答紀錄：一題一筆
 create table if not exists public.attempts (

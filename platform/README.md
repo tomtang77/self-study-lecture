@@ -39,6 +39,17 @@
    `anon` key 本來就設計成公開的；**不要**填 `service_role` key。
 6. 建議到 **Authentication → Sign In / Providers** 關閉 *Allow new users to sign up*，只讓你建立的帳號登入。
 
+### 測試帳號
+
+管理者想實際操作課件、又不想弄髒學生紀錄時，可以建一個學生帳號專門測試，並標記成測試帳號：
+
+```sql
+update public.profiles set is_test = true
+  where id = (select id from auth.users where email = '<帳號>@learn.local');
+```
+
+標記後，上方學生切換列、下次段考、學生卡片都不會顯示它；到「學生管理」頁底部勾選「顯示測試帳號」就會出現。
+
 ## 成績怎麼來
 
 - 學生在課件（`English/*.html`）作答時，課件會把每一題存在瀏覽器裡。

@@ -17,7 +17,8 @@
   var S = {
     store: null,
     me: null,            // 登入的人 { id, name, role }
-    students: [],        // 管理者才有
+    students: [],        // 管理者才有（含測試帳號）
+    showTest: false,     // 管理者是否顯示測試帳號（學生管理頁底部的開關）
     view: null,          // 目前檢視的學生 { id, name }
     subject: 'all',      // 'all'＝全部科目，或某一科的 id（記住上次的選擇，見 boot）
     meta: {},            // 各科目的章節／知識點對照表
@@ -30,6 +31,13 @@
   };
 
   function $(id) { return document.getElementById(id); }
+  // 畫面上要列出的學生：測試帳號（profiles.is_test）預設藏起來
+  function shownStudents() { return S.students.filter(function (st) { return S.showTest || !st.isTest; }); }
+  // 目前檢視的學生被藏起來時，改看第一位顯示中的學生
+  function pickView(preferId) {
+    var list = shownStudents();
+    S.view = list.filter(function (s) { return preferId && s.id === preferId; })[0] || list[0] || null;
+  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   }
@@ -139,8 +147,8 @@
     try { S.settings = await S.store.getSettings(); } catch (e) { S.settings = {}; }
     if (isAdmin()) {
       S.students = await S.store.listStudents();
-      var last = readJSON('lp-admin-view', null);
-      S.view = S.students.filter(function (s) { return last && s.id === last; })[0] || S.students[0] || null;
+      S.showTest = !!readJSON('lp-show-test', false);
+      pickView(readJSON('lp-admin-view', null));
     } else {
       S.view = { id: S.me.id, name: S.me.name };
       await syncCourses(true);
@@ -224,9 +232,9 @@
     $('subjectSeg').querySelectorAll('button').forEach(function (b) {
       b.onclick = async function () { S.subject = b.dataset.sub; writeJSON('lp-subject', S.subject); await reload(); shell(); route(); };
     });
-    $('studentSeg').classList.toggle('hidden', !isAdmin() || !S.students.length);
-    $('studentSeg').innerHTML = S.students.map(function (st) {
-      return '<button data-sid="' + esc(st.id) + '" class="' + (S.view && S.view.id === st.id ? 'on' : '') + '">' + esc(st.name) + '</button>';
+    $('studentSeg').classList.toggle('hidden', !isAdmin() || !shownStudents().length);
+    $('studentSeg').innerHTML = shownStudents().map(function (st) {
+      return '<button data-sid="' + esc(st.id) + '" class="' + (S.view && S.view.id === st.id ? 'on' : '') + (st.isTest ? ' test' : '') + '"' + (st.isTest ? ' title="測試帳號"' : '') + '>' + esc(st.name) + '</button>';
     }).join('');
     $('studentSeg').querySelectorAll('button').forEach(function (b) {
       b.onclick = async function () {
@@ -730,9 +738,10 @@
     title: '學生管理', group: '管理', admin: true,
     render: async function (c) {
       c.innerHTML = '<div class="empty">讀取中…</div>';
-      var cards = await Promise.all(S.students.map(async function (st) {
+      var list = shownStudents(), testCount = S.students.length - S.students.filter(function (st) { return !st.isTest; }).length;
+      var cards = await Promise.all(list.map(async function (st) {
         var A = (await S.store.getAttempts(st.id)).filter(function (a) { return S.subject === 'all' || a.subject === S.subject; }), sm = ST.summary(A), wk = ST.weakTopics(A, meta(), 3);
-        return '<div class="card"><h2><span class="avatar">' + esc(st.name.slice(-1)) + '</span>' + esc(st.name) + '</h2>' +
+        return '<div class="card"><h2><span class="avatar">' + esc(st.name.slice(-1)) + '</span>' + esc(st.name) + (st.isTest ? '<span class="tag">測試帳號</span>' : '') + '</h2>' +
           '<div class="row small"><span class="tag">作答 ' + sm.total + '</span><span class="tag green">正確率 ' + sm.accuracy + '%</span><span class="tag red">未掌握 ' + sm.notMastered + '</span><span class="tag orange">連續 ' + sm.streak + ' 天</span></div>' +
           '<div class="small muted" style="margin:8px 0">最近作答：' + (sm.lastAt ? fmtDate(sm.lastAt) : '—') + '</div>' +
           '<div class="small"><b>前三大弱點：</b>' + (wk.length ? wk.map(function (w) { return esc(w.label) + '（' + w.errRate + '%）'; }).join('、') : '—') + '</div>' +
@@ -741,7 +750,7 @@
       }));
       var local = S.store.mode === 'local';
       // 下次段考：每位學生各自設定（不同學校、年級的段考日期不同）
-      var examCard = '<div class="card"><h2>📅 下次段考</h2><div class="qlist">' + S.students.map(function (st) {
+      var examCard = '<div class="card"><h2>📅 下次段考</h2><div class="qlist">' + list.map(function (st) {
         var ne = S.settings['nextExam:' + st.id] || {};
         return '<div class="row"><b style="min-width:80px">' + esc(st.name) + '</b>' +
           '<input class="input" data-nen="' + esc(st.id) + '" style="width:200px" placeholder="名稱，例如 第二次段考" value="' + esc(ne.name || '') + '">' +
@@ -754,7 +763,8 @@
           (await S.store.loginChoices()).map(function (u) {
             return '<tr><td>' + (u.role === 'admin' ? '管理者' : '學生') + '</td><td><input class="input" data-name="' + esc(u.id) + '" value="' + esc(u.name) + '"></td>' +
               '<td><input class="input" data-pin="' + esc(u.id) + '" inputmode="numeric" placeholder="••••"></td><td><button class="btn sm" data-save="' + esc(u.id) + '">儲存</button></td></tr>';
-          }).join('') + '</tbody></table></div></div>' : '');
+          }).join('') + '</tbody></table></div></div>' : '') +
+        (testCount ? '<label class="small muted row" style="gap:6px;cursor:pointer"><input type="checkbox" id="showTest"' + (S.showTest ? ' checked' : '') + '>顯示測試帳號（' + testCount + ' 個；勾選後上方切換列、段考與學生卡片都會出現）</label>' : '');
 
       async function saveExam(id, v) {
         try { await S.store.setSetting('nextExam:' + id, v); S.settings['nextExam:' + id] = v; toast(v ? '已儲存段考日期' : '已清除段考日期'); shell(); route(); }
@@ -767,6 +777,12 @@
           saveExam(id, { name: c.querySelector('[data-nen="' + id + '"]').value.trim() || '段考', date: d });
         };
       });
+      if ($('showTest')) $('showTest').onchange = async function () {
+        S.showTest = this.checked; writeJSON('lp-show-test', S.showTest);
+        var before = S.view && S.view.id; pickView(before);
+        if ((S.view && S.view.id) !== before) { if (S.view) writeJSON('lp-admin-view', S.view.id); await reload(); }
+        shell(); route();
+      };
       c.querySelectorAll('[data-nec]').forEach(function (b) { b.onclick = function () { saveExam(b.dataset.nec, null); }; });
       c.querySelectorAll('[data-view]').forEach(function (b) {
         b.onclick = async function () { S.view = S.students.filter(function (x) { return x.id === b.dataset.view; })[0]; writeJSON('lp-admin-view', S.view.id); await reload(); shell(); location.hash = '#/overview'; };
