@@ -1,0 +1,517 @@
+{
+ "subject": "english",
+ "courses": {
+  "grammar": {
+   "title": "國中英文文法・會考自學課",
+   "recKey": "k12-grammar-records-v1",
+   "file": "English/國中英文文法・會考自學課.html"
+  },
+  "skills": {
+   "title": "國中英文題型・寫作・單字　會考自學課",
+   "recKey": "k12-skills-records-v1",
+   "file": "English/國中英文題型寫作與單字・會考自學課.html"
+  }
+ },
+ "chapters": {
+  "g01": {
+   "no": "G1",
+   "title": "句子成分與句型",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "parts": "句子成分與主幹",
+    "link": "連綴動詞＋形容詞",
+    "svoo": "授與動詞 to／for",
+    "svoc": "受詞補語",
+    "there": "There is／are",
+    "q": "問句與附加問句",
+    "imp": "祈使句",
+    "exc": "感嘆句 What／How",
+    "pos": "看位置填詞性"
+   },
+   "types": {
+    "core": "找主幹自測"
+   }
+  },
+  "g02": {
+   "no": "G2",
+   "title": "名詞、冠詞、數詞",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "plural": "名詞複數",
+    "count": "可數／不可數",
+    "quant": "數量詞 many／much",
+    "poss": "所有格",
+    "aan": "a／an",
+    "the": "the 與不用冠詞",
+    "num": "基數與序數",
+    "hyph": "數字的陷阱"
+   },
+   "types": {
+    "pl": "複數與序數自測",
+    "cnt": "可數分類遊戲",
+    "art": "a／an 快問快答"
+   }
+  },
+  "g03": {
+   "no": "G3",
+   "title": "代名詞",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "case": "主格與受格",
+    "poss": "所有格與所有格代名詞",
+    "refl": "反身代名詞",
+    "oneit": "one／it／that",
+    "it": "it 的用法",
+    "some": "some／any",
+    "two": "兩者與三者以上",
+    "each": "each／every",
+    "cpd": "複合不定代名詞",
+    "other": "other 家族"
+   },
+   "types": {
+    "case": "看位置選格自測",
+    "other": "other 家族挑戰",
+    "ref": "指代偵探"
+   }
+  },
+  "g04": {
+   "no": "G4",
+   "title": "形容詞與副詞",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "pos": "形容詞或副詞",
+    "edIng": "-ed／-ing 形容詞",
+    "freq": "頻率副詞",
+    "form": "比較級變化",
+    "irr": "不規則變化",
+    "asas": "as … as",
+    "than": "比較級 + than",
+    "most": "最高級",
+    "much": "修飾比較級",
+    "enough": "too／enough"
+   },
+   "types": {
+    "form": "比較級自測",
+    "pos": "形容詞或副詞挑戰"
+   }
+  },
+  "g05": {
+   "no": "G5",
+   "title": "介系詞與連接詞",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "time": "時間介系詞",
+    "place": "地點介系詞",
+    "pos": "位置與方向",
+    "mix": "易混介系詞",
+    "colloc": "固定搭配",
+    "andbut": "and／but",
+    "cause": "so／because",
+    "although": "although",
+    "imp": "祈使句 + and／or",
+    "pair": "成對連接詞"
+   },
+   "types": {
+    "aoi": "at／on／in 分類",
+    "where": "看圖選介系詞",
+    "conj": "連接詞挑戰"
+   }
+  },
+  "g06": {
+   "no": "G6",
+   "title": "動詞的時態",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "ps": "現在簡單式",
+    "past": "過去簡單式",
+    "fut": "未來式",
+    "pp": "現在進行式",
+    "pastp": "過去進行式",
+    "perf": "現在完成式"
+   },
+   "types": {
+    "vf": "五種形式自測"
+   }
+  },
+  "g07": {
+   "no": "G7",
+   "title": "被動語態",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "when": "主動還是被動",
+    "flip": "主動變被動",
+    "pres": "現在式被動",
+    "past": "過去式被動",
+    "fut": "未來式被動",
+    "perf": "進行式與完成式被動",
+    "modal": "助動詞被動",
+    "nonfin": "to be／being + p.p.",
+    "intrans": "不及物動詞",
+    "special": "特殊說法"
+   },
+   "types": {
+    "flip": "主動改被動",
+    "judge": "主動還是被動挑戰"
+   }
+  },
+  "g08": {
+   "no": "G8",
+   "title": "不定詞、動名詞與助動詞",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "verb": "一句只有一個主要動詞",
+    "tov": "動詞 + to V",
+    "ving": "動詞 + V-ing",
+    "diff": "stop／remember／try",
+    "prep": "介系詞 + V-ing",
+    "struct": "to V 常見句型",
+    "ask": "ask／tell + 人 + to V",
+    "make": "make／let／have + 原形",
+    "sense": "感官動詞",
+    "modal": "助動詞"
+   },
+   "types": {
+    "verb": "to V 還是 V-ing",
+    "obj": "受詞後面接什麼",
+    "modal": "助動詞挑戰"
+   }
+  },
+  "g09": {
+   "no": "G9",
+   "title": "名詞子句",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "that": "that 子句",
+    "if": "if／whether（是否）",
+    "wh": "疑問詞子句",
+    "order": "直述句語序",
+    "tense": "時態一致",
+    "write": "寫作句型"
+   },
+   "types": {
+    "order": "名詞子句語序",
+    "lead": "引導詞挑戰"
+   }
+  },
+  "g10": {
+   "no": "G10",
+   "title": "副詞子句",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "fut": "主將從現",
+    "time": "時間連接詞",
+    "cond": "條件 if／unless",
+    "cause": "原因 because／since",
+    "though": "讓步 although／though",
+    "purp": "目的 so that",
+    "so": "so／such…that、too…to"
+   },
+   "types": {
+    "fut": "主將從現",
+    "rel": "連接詞挑戰",
+    "so": "句型挑戰"
+   }
+  },
+  "g11": {
+   "no": "G11",
+   "title": "關係子句",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "who": "人：who",
+    "which": "事物：which／that",
+    "whose": "所有格 whose",
+    "only": "只能用 that",
+    "adv": "關係副詞 where／when",
+    "omit": "省略關係代名詞",
+    "verb": "子句裡的動詞",
+    "combine": "合併句子"
+   },
+   "types": {
+    "combine": "合併句子",
+    "pick": "關係詞挑戰",
+    "verb": "子句動詞挑戰"
+   }
+  },
+  "g12": {
+   "no": "G12",
+   "title": "主詞動詞一致與長句拆解",
+   "course": "grammar",
+   "area": "文法",
+   "topics": {
+    "ving": "動名詞／不定詞當主詞",
+    "and": "A and B",
+    "pron": "each、every、不定代名詞",
+    "mean": "意義一致",
+    "near": "就近原則",
+    "there": "There be",
+    "long": "找真正的主詞",
+    "parallel": "平行結構",
+    "split": "長句拆解"
+   },
+   "types": {
+    "agree": "單數複數挑戰",
+    "subj": "找主詞挑戰",
+    "split": "主要動詞挑戰"
+   }
+  },
+  "t01": {
+   "no": "T1",
+   "title": "單題：字彙與文法",
+   "course": "skills",
+   "area": "會考題型",
+   "topics": {
+    "pic": "看圖題",
+    "vocab": "字彙：看線索選字義",
+    "coll": "字彙：片語與搭配",
+    "tense": "文法：時態",
+    "form": "文法：詞類與句型",
+    "conj": "連接詞與轉折"
+   },
+   "types": {
+    "kind": "判斷題型",
+    "clue": "找線索",
+    "elim": "刪去法"
+   }
+  },
+  "t02": {
+   "no": "T2",
+   "title": "克漏字題組",
+   "course": "skills",
+   "area": "會考題型",
+   "topics": {
+    "pre": "線索在前面",
+    "post": "線索在後面",
+    "conn": "轉折與連接詞",
+    "tense": "動詞時態",
+    "whole": "全文大意"
+   },
+   "types": {
+    "side": "線索在哪",
+    "conn": "轉折與連接",
+    "cmp": "選項比一比"
+   }
+  },
+  "t03": {
+   "no": "T3",
+   "title": "閱讀理解：主旨與細節",
+   "course": "skills",
+   "area": "會考題型",
+   "topics": {
+    "main": "主旨與標題",
+    "detail": "細節題",
+    "tf": "是非題（TRUE／NOT）",
+    "purpose": "作者目的與看法",
+    "word": "字義猜測"
+   },
+   "types": {
+    "qtype": "判斷題型",
+    "evid": "找證據",
+    "main": "主旨題"
+   }
+  },
+  "t04": {
+   "no": "T4",
+   "title": "閱讀理解：推論、指代與字義猜測",
+   "course": "skills",
+   "area": "會考題型",
+   "topics": {
+    "word": "字義猜測",
+    "ref": "指代（it、this、that）",
+    "infer": "推論（most likely）",
+    "main": "主旨與寫作目的",
+    "detail": "細節與是非"
+   },
+   "types": {
+    "word": "猜字義",
+    "ref": "指代",
+    "infer": "推論"
+   }
+  },
+  "t05": {
+   "no": "T5",
+   "title": "圖表與生活文本",
+   "course": "skills",
+   "area": "會考題型",
+   "topics": {
+    "calc": "計算（價錢、時間）",
+    "cond": "對條件（規則、時段）",
+    "chart": "讀圖表",
+    "map": "讀地圖、路線",
+    "detail": "文章細節與主旨"
+   },
+   "types": {
+    "doc": "生活文本",
+    "chart": "圖表",
+    "map": "地圖與路線"
+   }
+  },
+  "t06": {
+   "no": "T6",
+   "title": "聽力",
+   "course": "skills",
+   "area": "聽力",
+   "topics": {
+    "pic": "辨識句意",
+    "resp": "基本問答",
+    "who": "身分、地點",
+    "detail": "細節（數字、時間、順序）",
+    "infer": "推論、言外之意"
+   },
+   "types": {
+    "pic": "辨識句意",
+    "resp": "基本問答",
+    "talk": "言談理解"
+   }
+  },
+  "v01": {
+   "no": "V1",
+   "title": "主題單字",
+   "course": "skills",
+   "area": "常考單字",
+   "topics": {
+    "school": "🏫 學校與學習",
+    "people": "👥 人物與職業",
+    "food": "🍽️ 食物與廚房",
+    "town": "🏙️ 交通與城市",
+    "body": "🩺 身體與健康",
+    "nature": "🌦️ 天氣與自然",
+    "feel": "😊 個性與心情",
+    "act": "🏃 常考動作"
+   },
+   "types": {
+    "card": "看圖選字",
+    "odd": "找出不同類",
+    "ctx": "看情境猜主題"
+   }
+  },
+  "v02": {
+   "no": "V2",
+   "title": "詞性變化與字首字尾",
+   "course": "skills",
+   "area": "常考單字",
+   "topics": {
+    "n": "名詞字尾：-tion、-ment、-ness、-er",
+    "adj": "形容詞字尾：-ful、-ous、-y、-ed／-ing",
+    "adv": "副詞：形容詞＋ly",
+    "v": "動詞",
+    "pre": "字首：un-、dis-、im-、in-、re-"
+   },
+   "types": {
+    "form": "判斷詞性",
+    "slot": "看位置選字",
+    "pre": "字首"
+   }
+  },
+  "v03": {
+   "no": "V3",
+   "title": "常考片語與動詞搭配",
+   "course": "skills",
+   "area": "常考單字",
+   "topics": {
+    "pv": "動詞片語（動詞＋小副詞）",
+    "prep": "形容詞／動詞＋介系詞",
+    "fx": "固定句型",
+    "pp": "介系詞片語"
+   },
+   "types": {
+    "pv": "動詞片語",
+    "prep": "介系詞搭配",
+    "fx": "固定句型"
+   }
+  },
+  "v04": {
+   "no": "V4",
+   "title": "易混淆字",
+   "course": "skills",
+   "area": "常考單字",
+   "topics": {
+    "cost": "花錢、花時間：spend／cost／take／pay",
+    "sense": "看、聽、說",
+    "verb": "易混動詞：借、丟、舉起",
+    "func": "小字：yet／still、another／the other、few",
+    "spell": "拼字雙胞胎",
+    "multi": "一字多義"
+   },
+   "types": {
+    "use": "用法比一比",
+    "twin": "拼字雙胞胎",
+    "multi": "一字多義"
+   }
+  },
+  "w01": {
+   "no": "W1",
+   "title": "句子改寫與合併",
+   "course": "skills",
+   "area": "寫作",
+   "topics": {
+    "conj": "對等連接詞 and／but／so／or",
+    "adv": "從屬連接詞 because／when／if",
+    "rel": "關係代名詞 who／which／that",
+    "pass": "主動變被動",
+    "iq": "間接問句",
+    "pat": "句型合併與互換"
+   },
+   "types": {
+    "comb": "兩句合一句",
+    "trans": "句型轉換",
+    "order": "句子重組"
+   }
+  },
+  "w02": {
+   "no": "W2",
+   "title": "中翻英",
+   "course": "skills",
+   "area": "寫作",
+   "topics": {
+    "order": "英文語序（時間地點放句尾）",
+    "verb": "補上 be 動詞與助動詞",
+    "tense": "看時間詞選時態",
+    "pat": "中英句型對照",
+    "word": "用字搭配（中式英文）",
+    "noun": "名詞單複數"
+   },
+   "types": {
+    "step": "語序與句型",
+    "trap": "找中式英文",
+    "tile": "語塊翻譯"
+   }
+  },
+  "w03": {
+   "no": "W3",
+   "title": "短文寫作",
+   "course": "skills",
+   "area": "寫作",
+   "topics": {
+    "plan": "6W 導圖構思",
+    "topic": "主題句與結尾句",
+    "conn": "連接詞串句子",
+    "unity": "段落一致（不離題）",
+    "tense": "時態一致",
+    "pic": "看圖寫作"
+   },
+   "types": {
+    "bone": "段落骨架",
+    "pic": "看圖寫作"
+   }
+  }
+ },
+ "types": {
+  "tutor": "講師小問題",
+  "mc": "會考選擇題",
+  "fill": "填空",
+  "cloze": "短文填空",
+  "set": "題組",
+  "ai": "AI 補強作業"
+ }
+}
