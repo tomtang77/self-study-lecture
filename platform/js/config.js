@@ -16,6 +16,9 @@ window.LP_CONFIG = {
     anonKey: 'sb_publishable_BuAYwxoFhXgPzffqpvH99g_iVPJ18bc'   // Publishable key：設計給網頁公開使用
   },
 
+  // 登入時只輸入帳號，平台自動補上這個網域（wilson → wilson@learn.local）
+  loginDomain: 'learn.local',
+
   // 會考日期：側邊欄倒數用。請依教育部公告調整（日期未確認）
   examDate: '2027-05-15',
 

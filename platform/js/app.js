@@ -113,19 +113,25 @@
       });
     } else {
       box.innerHTML =
-        '<input class="input" id="email" type="email" placeholder="Email" autocomplete="username">' +
+        '<input class="input" id="email" type="text" placeholder="帳號（例如 wilson）" autocomplete="username" autocapitalize="off" spellcheck="false">' +
         '<input class="input" id="pin" type="password" placeholder="密碼" autocomplete="current-password">' +
         '<button class="btn" id="loginBtn">登入</button>';
     }
     var go = async function () {
       $('loginErr').classList.add('hidden');
       try {
-        S.me = await S.store.signIn(choices ? picked : $('email').value, $('pin').value);
+        S.me = await S.store.signIn(choices ? picked : toEmail($('email').value), $('pin').value);
         await enter();
       } catch (e) { $('loginErr').textContent = e.message; $('loginErr').classList.remove('hidden'); }
     };
     $('loginBtn').onclick = go;
     $('pin').onkeydown = function (e) { if (e.key === 'Enter') go(); };
+  }
+
+  // 只輸入帳號（例如 wilson）時，自動補上 @learn.local；輸入完整 email 也可以
+  function toEmail(v) {
+    v = String(v || '').trim().toLowerCase();
+    return !v || v.indexOf('@') >= 0 ? v : v + '@' + (CFG.loginDomain || 'learn.local');
   }
 
   async function enter() {
