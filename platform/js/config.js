@@ -12,8 +12,8 @@ window.LP_CONFIG = {
   appName: '個人學習平台',
 
   supabase: {
-    url: '',       // 例如 'https://abcdefgh.supabase.co'
-    anonKey: ''    // 很長的一串 eyJ... 開頭的字
+    url: 'https://cfqjmykgiznpamdjmplu.supabase.co',
+    anonKey: 'sb_publishable_BuAYwxoFhXgPzffqpvH99g_iVPJ18bc'   // Publishable key：設計給網頁公開使用
   },
 
   // 會考日期：側邊欄倒數用。請依教育部公告調整（日期未確認）
