@@ -1,0 +1,111 @@
+/*
+ * 瀏覽器實測（不需要架網站）：用 Playwright 開平台，從硬碟直接供應檔案，
+ * 走一遍「管理者載入示範資料 → 學生同步課件紀錄 → AI 作業交卷 → 權限檢查 → 手機版面」。
+ *
+ * 執行：node platform/tests/e2e-smoke.js
+ *   - 需要 Playwright（npm i -D playwright 後 npx playwright install chromium）
+ *   - 環境沒網路時，可用 CHARTJS_FILE=/path/to/chart.umd.js 指定本機的 Chart.js
+ *   - 截圖存到 SHOT_DIR（預設目前資料夾）
+ */
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '../..');
+const BASE = 'http://lp.test/';
+const SHOTS = process.env.SHOT_DIR || '.';
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+
+function check(cond, msg) { if (!cond) throw new Error('FAIL: ' + msg); console.log('  ✔ ' + msg); }
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 } });
+  // 平台檔案直接從硬碟讀
+  await ctx.route(BASE + '**', (route) => {
+    const rel = decodeURIComponent(new URL(route.request().url()).pathname).replace(/^\//, '') || 'index.html';
+    const f = path.join(ROOT, rel);
+    if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return route.fulfill({ status: 404, body: 'not found' });
+    // 課件 HTML 很大（60MB），測試只需要確認連結存在，回一個小頁面就好
+    if (rel.startsWith('English/')) return route.fulfill({ contentType: 'text/html', body: '<title>course</title>' });
+    route.fulfill({ contentType: TYPES[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });
+  });
+  if (process.env.CHARTJS_FILE) {
+    await ctx.route('https://cdnjs.cloudflare.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(process.env.CHARTJS_FILE) }));
+  }
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('dialog', (d) => d.accept());
+
+  async function login(id, pin) {
+    await page.goto(BASE + 'index.html');
+    await page.click(`.who button[data-id="${id}"]`);
+    await page.fill('#pin', pin);
+    await page.click('#loginBtn');
+    await page.waitForSelector('#app:not(.hidden)');
+  }
+  async function logout() { await page.click('#logoutBtn'); await page.waitForSelector('#login:not(.hidden)'); }
+
+  console.log('1. 管理者登入、載入示範資料');
+  await login('admin', '0000');
+  check(await page.isVisible('#studentSeg'), '管理者看得到學生切換列');
+  await page.goto(BASE + 'index.html#/admin');
+  await page.waitForSelector('[data-demo]');
+  for (const id of ['s1', 's2']) { await page.click(`[data-demo="${id}"]`); await page.waitForTimeout(300); }
+  await page.goto(BASE + 'index.html#/overview');
+  await page.waitForSelector('#trend');
+  await page.waitForTimeout(800);
+  const total = await page.textContent('.kpi .v');
+  check(parseInt(total, 10) > 50, '學生 A 概覽有示範資料：' + total);
+  await page.screenshot({ path: path.join(SHOTS, 'overview-desktop.png'), fullPage: true });
+  await page.goto(BASE + 'index.html#/weak');
+  await page.waitForSelector('.tbl');
+  await page.screenshot({ path: path.join(SHOTS, 'weak.png') });
+  await logout();
+
+  console.log('2. 學生 A 登入：同步課件紀錄、看不到別人');
+  await page.evaluate(() => localStorage.setItem('k12-grammar-records-v1', JSON.stringify([
+    { id: 'rec1', ch: 'g06', type: 'mc', start: Date.now() - 5000, end: Date.now(), items: [
+      { key: 'g06:mc:1', t: 'perf', q: 'I ___ here since 2020.', user: 'live', correct: 'have lived', ok: false, tip: 'since → 完成式', at: Date.now() - 4000 },
+      { key: 'g06:mc:2', t: 'past', q: 'He ___ to school yesterday.', user: 'went', correct: 'went', ok: true, at: Date.now() - 3000 }] }])));
+  await login('s1', '1111');
+  check(!(await page.isVisible('#studentSeg')), '學生看不到學生切換列');
+  check(!(await page.isVisible('[data-nav="admin"]')), '學生看不到學生管理選單');
+  await page.goto(BASE + 'index.html#/wrong');
+  await page.waitForSelector('.qcard');
+  check((await page.textContent('#content')).includes('I ___ here since 2020.'), '課件的錯題同步進錯題本');
+  const denied = await page.evaluate(async () => { try { await LPStore.create(LP_CONFIG).getAttempts('s2'); return false; } catch (e) { return e.message; } });
+  check(denied && denied.includes('沒有權限'), '學生讀取別人資料被拒絕');
+
+  console.log('3. AI 補強作業：產生指令、貼回 JSON、交卷');
+  await page.goto(BASE + 'index.html#/ai');
+  await page.click('#mkPrompt');
+  check((await page.inputValue('#promptTxt')).includes('知識點代碼'), '產生出題指令');
+  await page.fill('#hwJson', '```json\n' + JSON.stringify({ title: '完成式補強', items: [
+    { type: 'mc', topic: 'g06:perf', q: 'She ___ in Taipei for ten years.', options: ['lives', 'has lived', 'lived', 'is living'], answer: 1, why: 'for ten years → 完成式' },
+    { type: 'fill', topic: 'g06:past', q: 'We ___ (see) a movie last night.', answer: 'saw', why: 'last night → 過去式' }] }) + '\n```');
+  await page.click('#mkHw');
+  await page.waitForSelector('a[href^="#/hw/"]');
+  await page.click('a[href^="#/hw/"]');
+  await page.waitForSelector('#submitHw');
+  await page.click('.opt[data-q="0"][data-j="1"]');
+  await page.fill('[data-fill="1"]', 'Saw');
+  await page.click('#submitHw');
+  await page.waitForSelector('.tag.green');
+  check((await page.textContent('.card h2')).includes('得分 2 / 2'), 'AI 作業交卷得 2 / 2');
+  await page.screenshot({ path: path.join(SHOTS, 'homework.png'), fullPage: true });
+
+  console.log('4. 手機版面');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(BASE + 'index.html#/overview');
+  await page.waitForSelector('#trend');
+  await page.waitForTimeout(600);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check(overflow <= 0, '手機寬度沒有橫向捲動（多出 ' + overflow + 'px）');
+  await page.screenshot({ path: path.join(SHOTS, 'overview-mobile.png'), fullPage: false });
+
+  check(errors.length === 0, '沒有 JavaScript 錯誤' + (errors.length ? '：' + errors.join(' | ') : ''));
+  await browser.close();
+  console.log('全部通過');
+})().catch((e) => { console.error(e.message); process.exit(1); });
