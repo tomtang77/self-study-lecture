@@ -175,14 +175,16 @@
     { id: 'courses', ic: '📚', label: '課程' },
     { h: '提升' },
     { id: 'weak', ic: '🎯', label: '弱點分析' },
-    { id: 'ai', ic: '🤖', label: 'AI 補強作業', badge: function () { return S.homework.filter(function (h) { return !h.doneAt; }).length; } },
+    { id: 'homework', ic: '📝', label: '我的作業', student: true, badge: function () { return S.homework.filter(function (h) { return !h.doneAt; }).length; } },
     { h: '管理', admin: true },
+    { id: 'report', ic: '📋', label: '成績報表', admin: true },
+    { id: 'ai', ic: '🤖', label: 'AI 補強作業', admin: true, badge: function () { return S.homework.filter(function (h) { return !h.doneAt; }).length; } },
     { id: 'admin', ic: '👥', label: '學生管理', admin: true }
   ];
 
   function shell() {
     var s = subj();
-    $('navBox').innerHTML = NAV.filter(function (n) { return !n.admin || isAdmin(); }).map(function (n) {
+    $('navBox').innerHTML = NAV.filter(function (n) { return n.admin ? isAdmin() : n.student ? !isAdmin() : true; }).map(function (n) {
       if (n.h) return '<div class="nav-h">' + n.h + '</div>';
       var b = n.badge ? n.badge() : 0;
       return '<a href="#/' + n.id + '" data-nav="' + n.id + '"><span>' + n.ic + '</span>' + n.label + (b ? '<span class="badge">' + b + '</span>' : '') + '</a>';
@@ -216,8 +218,9 @@
   function route() {
     S.charts.forEach(function (c) { c.destroy(); }); S.charts = [];
     var h = (location.hash || '#/overview').slice(2).split('/'), id = h[0] || 'overview';
-    if (!PAGES[id] || (id === 'admin' && !isAdmin())) id = 'overview';
-    document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === id || (id === 'hw' && a.dataset.nav === 'ai')); });
+    // 管理者專用頁面：學生直接輸入網址也進不去（資料本身另有資料庫權限保護）
+    if (!PAGES[id] || (PAGES[id].admin && !isAdmin())) id = 'overview';
+    document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === id || (id === 'hw' && a.dataset.nav === (isAdmin() ? 'ai' : 'homework'))); });
     $('side').classList.remove('open');
     var p = PAGES[id];
     $('crumb').textContent = '首頁 › ' + (p.group || '學習') + ' › ' + p.title;
@@ -375,7 +378,7 @@
             '<td>' + r.att + '</td><td>' + r.wrong + '</td><td><div class="row" style="flex-wrap:nowrap"><div class="meter" style="flex:1"><i style="width:' + r.errRate + '%"></i></div><span class="tag ' + tag + '">' + r.errRate + '%</span></div></td></tr>' +
             '<tr class="hidden" id="wk' + i + '"><td></td><td colspan="6"><div class="qlist">' + (r.wrongs.length ? r.wrongs.map(qcard).join('') : '<span class="muted">沒有答錯的題目 👍</span>') + '</div></td></tr>';
         }).join('') + '</tbody></table></div>' +
-        '<div class="row" style="margin-top:14px"><a class="btn" href="#/ai">🤖 針對前幾名弱點產生 AI 補強作業</a></div></div>';
+        (isAdmin() ? '<div class="row" style="margin-top:14px"><a class="btn" href="#/ai">🤖 針對前幾名弱點產生 AI 補強作業</a><a class="btn ghost" href="#/report">📋 成績報表</a></div>' : '') + '</div>';
       c.querySelectorAll('tr.click').forEach(function (tr) { tr.onclick = function () { $('wk' + tr.dataset.i).classList.toggle('hidden'); }; });
     }
   };
@@ -427,7 +430,7 @@
 
   // ---------- AI 補強作業 ----------
   PAGES.ai = {
-    title: 'AI 補強作業', group: '提升',
+    title: 'AI 補強作業', group: '管理', admin: true,
     render: function (c) {
       var weak = ST.weakTopics(S.attempts, meta(), 10);
       var hw = S.homework;
@@ -489,12 +492,76 @@
     }
   };
 
-  // ---------- 寫 AI 作業 ----------
+  function hwBack() { return isAdmin() ? '#/ai' : '#/homework'; }
+
+  // ---------- 我的作業（學生） ----------
+  PAGES.homework = {
+    title: '我的作業',
+    render: function (c) {
+      var hw = S.homework;
+      c.innerHTML = '<div class="card"><h2>📝 我的作業</h2>' +
+        (hw.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>作業</th><th>派發時間</th><th>題數</th><th>狀態</th><th></th></tr></thead><tbody>' +
+          hw.map(function (h) {
+            return '<tr><td><b>' + esc(h.title) + '</b></td><td class="small">' + fmtDate(h.createdAt) + '</td><td>' + h.items.length + '</td>' +
+              '<td>' + (h.doneAt ? '<span class="tag green">得分 ' + h.score + ' / ' + h.items.length + '</span>' : '<span class="tag orange">待完成</span>') + '</td>' +
+              '<td><a class="btn sm" href="#/hw/' + esc(h.id) + '">' + (h.doneAt ? '檢視' : '作答') + '</a></td></tr>';
+          }).join('') + '</tbody></table></div>' : '<div class="empty">目前沒有作業 🎉</div>') + '</div>';
+    }
+  };
+
+  // ---------- 成績報表（管理者） ----------
+  var REPORT_RANGES = [{ d: 7, label: '近 7 天' }, { d: 30, label: '近 30 天' }, { d: 90, label: '近 90 天' }, { d: 0, label: '全部' }];
+  PAGES.report = {
+    title: '成績報表', group: '管理', admin: true,
+    render: function (c) {
+      var R = REPORT_RANGES.filter(function (r) { return r.d === (S.reportDays == null ? 30 : S.reportDays); })[0];
+      var since = R.d ? Date.now() - R.d * ST.DAY : 0;
+      var A = S.attempts.filter(function (a) { return a.at >= since; }), m = meta();
+      var sm = ST.summary(A), rows = ST.byTopic(A, m);
+      // 每一次練習：同一天、同一章、同一種練習合併成一列
+      var sess = {};
+      A.forEach(function (a) {
+        var k = ST.dayKey(a.at) + '|' + a.chapter + '|' + a.type, r = sess[k];
+        if (!r) r = sess[k] = { day: ST.dayKey(a.at), chapter: a.chapter, type: ST.typeLabel(a, m), att: 0, ok: 0, last: 0 };
+        r.att++; if (a.ok) r.ok++; r.last = Math.max(r.last, a.at);
+      });
+      var sl = Object.keys(sess).map(function (k) { return sess[k]; }).sort(function (a, b) { return b.last - a.last; });
+      var wrongs = A.filter(function (a) { return !a.ok; }).sort(function (a, b) { return b.at - a.at; }).map(function (a) {
+        var ch = m.chapters[a.chapter];
+        return Object.assign({ label: ch ? ch.no + ' ' + (ch.topics[a.topic] || ch.title) : '' }, a);
+      });
+      c.innerHTML =
+        '<div class="card"><h2>📋 ' + esc(S.view.name) + ' 的成績<span class="seg" id="repSeg">' + REPORT_RANGES.map(function (r) {
+          return '<button data-d="' + r.d + '" class="' + (r === R ? 'on' : '') + '">' + r.label + '</button>'; }).join('') + '</span></h2>' +
+          '<div class="row small"><span class="tag">作答 ' + sm.total + ' 題</span><span class="tag green">正確率 ' + sm.accuracy + '%</span>' +
+          '<span class="tag orange">答錯過 ' + sm.wrongEver + ' 題</span><span class="tag red">未掌握 ' + sm.notMastered + ' 題</span><span class="tag">連續 ' + sm.streak + ' 天</span></div>' +
+          '<div class="row" style="margin-top:12px"><button class="btn" id="copyRep">📋 複製成績摘要給 AI</button>' +
+          '<a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">開啟 Claude ↗</a><a class="btn ghost" href="#/ai">建立補強作業</a></div>' +
+          '<div class="note" style="margin-top:10px">摘要包含整體成績、弱點知識點（含代碼）、表現穩定的知識點、最近答錯的題目。貼給 AI 後可以請它出新的測驗題；若要匯入平台讓學生線上作答，請用「AI 補強作業」頁的出題指令，AI 才會回傳平台讀得懂的格式。</div></div>' +
+        '<div class="card"><h2>🗓️ 練習紀錄</h2>' + (sl.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>日期</th><th>章節</th><th>練習</th><th>題數</th><th>答對</th><th>正確率</th></tr></thead><tbody>' +
+          sl.slice(0, S.repAll ? sl.length : 50).map(function (r) {
+            var ch = m.chapters[r.chapter], acc = Math.round(r.ok / r.att * 100), tag = acc >= 80 ? 'green' : acc >= 60 ? 'orange' : 'red';
+            return '<tr><td class="small">' + r.day.slice(5).replace('-', '/') + '</td><td>' + esc(ch ? ch.no + ' ' + ch.title : (r.chapter || 'AI 作業')) + '</td><td class="small">' + esc(r.type) + '</td>' +
+              '<td>' + r.att + '</td><td>' + r.ok + '</td><td><span class="tag ' + tag + '">' + acc + '%</span></td></tr>';
+          }).join('') + '</tbody></table></div>' + (sl.length > 50 && !S.repAll ? '<div class="row" style="margin-top:10px"><button class="btn ghost sm" id="repMore">顯示全部 ' + sl.length + ' 筆</button></div>' : '')
+          : '<div class="empty">這段期間沒有作答紀錄。</div>') + '</div>';
+      if ($('repMore')) $('repMore').onclick = function () { S.repAll = true; route(); };
+      $('repSeg').querySelectorAll('button').forEach(function (b) { b.onclick = function () { S.reportDays = +b.dataset.d; route(); }; });
+      $('copyRep').onclick = function () {
+        var txt = AI.buildReport(sm, rows, wrongs, { studentName: S.view.name, subjectName: subj().name, periodLabel: R.label });
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('已複製成績摘要'); }, function () {
+          var t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); toast('已複製成績摘要');
+        });
+      };
+    }
+  };
+
+  // ---------- 寫作業 ----------
   PAGES.hw = {
-    title: 'AI 補強作業', group: '提升',
+    title: '作業', group: '學習',
     render: function (c, args) {
       var h = S.homework.filter(function (x) { return x.id === args[0]; })[0];
-      if (!h) { c.innerHTML = '<div class="card empty">找不到這份作業。<a href="#/ai">回作業清單</a></div>'; return; }
+      if (!h) { c.innerHTML = '<div class="card empty">找不到這份作業。<a href="' + hwBack() + '">回作業清單</a></div>'; return; }
       var canAnswer = !h.doneAt && viewingSelf(), picks = {};
       var done = !!h.doneAt, ans = h.answers || {};
       function lbl(it) { var ch = meta().chapters[it.chapter]; return ch ? (ch.topics[it.topic] || it.topic) : ''; }
@@ -514,7 +581,7 @@
           return '<div class="hw-q"><div class="small muted">第 ' + (i + 1) + ' 題・' + (AI.TYPE_LABEL[it.type] || '') + (lbl(it) ? '・' + esc(lbl(it)) : '') + '</div>' +
             '<div class="q"><b>' + esc(it.q) + '</b></div>' + body + (done && it.why ? '<div class="tip small muted">💡 ' + esc(it.why) + '</div>' : '') + '</div>';
         }).join('') + '</div>' +
-        '<div class="row" style="margin-top:14px">' + (canAnswer ? '<button class="btn" id="submitHw">交卷</button>' : '') + '<a class="btn ghost" href="#/ai">回作業清單</a></div></div>';
+        '<div class="row" style="margin-top:14px">' + (canAnswer ? '<button class="btn" id="submitHw">交卷</button>' : '') + '<a class="btn ghost" href="' + hwBack() + '">回作業清單</a></div></div>';
 
       if (!canAnswer) return;
       c.querySelectorAll('.opt').forEach(function (b) {
@@ -549,7 +616,7 @@
 
   // ---------- 學生管理（管理者） ----------
   PAGES.admin = {
-    title: '學生管理', group: '管理',
+    title: '學生管理', group: '管理', admin: true,
     render: async function (c) {
       c.innerHTML = '<div class="empty">讀取中…</div>';
       var cards = await Promise.all(S.students.map(async function (st) {

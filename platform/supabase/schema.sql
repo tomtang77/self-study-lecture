@@ -75,11 +75,11 @@ create policy attempts_select on public.attempts for select using (user_id = aut
 drop policy if exists attempts_insert on public.attempts;
 create policy attempts_insert on public.attempts for insert with check (user_id = auth.uid() or public.is_admin());
 
--- homework：學生讀、更新（交作業）自己的；管理者全部權限
+-- homework：只有管理者能派作業；學生只能讀、交（更新）自己的作業
 drop policy if exists homework_select on public.homework;
 create policy homework_select on public.homework for select using (user_id = auth.uid() or public.is_admin());
 drop policy if exists homework_insert on public.homework;
-create policy homework_insert on public.homework for insert with check (user_id = auth.uid() or public.is_admin());
+create policy homework_insert on public.homework for insert with check (public.is_admin());
 drop policy if exists homework_update on public.homework;
 create policy homework_update on public.homework for update using (user_id = auth.uid() or public.is_admin());
 drop policy if exists homework_delete on public.homework;

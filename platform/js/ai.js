@@ -56,6 +56,38 @@
     return lines.join('\n');
   }
 
+  /* 成績摘要：管理者複製這段文字貼給 AI，讓 AI 了解學生狀況、出新的測驗題。
+   * sm：stats.summary()；rows：stats.byTopic()；wrongs：最近答錯的作答紀錄（新的在前）
+   * opts：{ studentName, subjectName, periodLabel } */
+  function buildReport(sm, rows, wrongs, opts) {
+    opts = opts || {};
+    var L = [];
+    L.push('# ' + (opts.studentName || '學生') + ' 的' + (opts.subjectName || '英文') + '學習成績（' + (opts.periodLabel || '全部') + '）');
+    L.push('');
+    L.push('- 作答 ' + sm.total + ' 題，正確率 ' + sm.accuracy + '%');
+    L.push('- 答錯過的題目 ' + sm.wrongEver + ' 題：已重新答對 ' + sm.mastered + ' 題，仍未掌握 ' + sm.notMastered + ' 題');
+    L.push('- 連續學習 ' + sm.streak + ' 天');
+    L.push('');
+    var weak = rows.filter(function (r) { return r.wrong > 0; }).slice(0, 15);
+    L.push('## 弱點知識點（依弱點程度排序）');
+    if (!weak.length) L.push('（這段期間沒有答錯）');
+    else {
+      L.push('| 知識點 | 章節 | 知識點代碼 | 作答 | 答錯 | 錯誤率 |');
+      L.push('|---|---|---|---|---|---|');
+      weak.forEach(function (r) { L.push('| ' + r.label + ' | ' + r.chapterLabel + ' | ' + r.chapter + ':' + r.topic + ' | ' + r.att + ' | ' + r.wrong + ' | ' + r.errRate + '% |'); });
+    }
+    var strong = rows.filter(function (r) { return r.att >= 3 && r.wrong === 0; }).map(function (r) { return r.label; });
+    if (strong.length) { L.push(''); L.push('## 表現穩定（答 3 題以上全對）'); L.push(strong.slice(0, 15).join('、')); }
+    L.push('');
+    L.push('## 最近答錯的題目');
+    if (!wrongs.length) L.push('（無）');
+    wrongs.slice(0, 15).forEach(function (a) {
+      L.push('- ' + (a.label ? '【' + a.label + '】' : '') + a.q);
+      L.push('  學生答：' + (a.user || '（空白）') + '／正解：' + a.correct);
+    });
+    return L.join('\n');
+  }
+
   // 從 AI 回覆中取出 JSON（AI 常常會包在 ```json ... ``` 裡，或前後多講幾句話）
   function extractJson(text) {
     var s = String(text || '').trim();
@@ -100,5 +132,5 @@
     return item.accept.some(function (a) { return normalize(a) === v; });
   }
 
-  return { TYPE_LABEL: TYPE_LABEL, buildPrompt: buildPrompt, extractJson: extractJson, parseHomework: parseHomework, checkFill: checkFill, normalize: normalize };
+  return { TYPE_LABEL: TYPE_LABEL, buildPrompt: buildPrompt, buildReport: buildReport, extractJson: extractJson, parseHomework: parseHomework, checkFill: checkFill, normalize: normalize };
 });

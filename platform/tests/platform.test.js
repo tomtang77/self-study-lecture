@@ -167,3 +167,14 @@ test('知識點對照表涵蓋 25 章', () => {
   assert.equal(META.chapters.t06.area, '聽力');
   assert.ok(META.courses.grammar.file.endsWith('.html'));
 });
+
+test('buildReport：成績摘要含整體成績、弱點代碼與最近錯題', () => {
+  const list = [A('q1', false, 1), A('q2', false, 1), A('q3', true, 1), A('q4', true, 1, { topic: 'past' }), A('q5', true, 1, { topic: 'past' }), A('q6', true, 1, { topic: 'past' })];
+  const wrongs = list.filter((a) => !a.ok).map((a) => ({ ...a, label: 'G6 現在完成式', user: 'live', correct: 'have lived' }));
+  const txt = AI.buildReport(ST.summary(list, NOW), ST.byTopic(list, META), wrongs, { studentName: '奕諠', periodLabel: '近 7 天' });
+  assert.match(txt, /奕諠 的英文學習成績（近 7 天）/);
+  assert.match(txt, /作答 6 題，正確率 66.7%/);
+  assert.match(txt, /\| 現在完成式 \| G6 動詞的時態 \| g06:perf \| 3 \| 2 \| 66.7% \|/);
+  assert.match(txt, /表現穩定.*\n過去簡單式/);
+  assert.match(txt, /學生答：live／正解：have lived/);
+});

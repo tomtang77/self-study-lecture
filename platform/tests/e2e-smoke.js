@@ -78,7 +78,20 @@ function check(cond, msg) { if (!cond) throw new Error('FAIL: ' + msg); console.
   const denied = await page.evaluate(async () => { try { await LPStore.create(LP_CONFIG).getAttempts('s2'); return false; } catch (e) { return e.message; } });
   check(denied && denied.includes('沒有權限'), '學生讀取別人資料被拒絕');
 
-  console.log('3. AI 補強作業：產生指令、貼回 JSON、交卷');
+  check(!(await page.isVisible('[data-nav="ai"]')), '學生看不到 AI 補強作業選單');
+  await page.goto(BASE + 'index.html#/ai');
+  await page.waitForTimeout(300);
+  check((await page.textContent('#pageTitle')) === '學習概覽', '學生直接輸入 AI 頁網址會被導回概覽');
+  await logout();
+
+  console.log('3. 管理者：成績報表、建立補強作業');
+  await login('admin', '0000');
+  await page.goto(BASE + 'index.html#/report');
+  await page.waitForSelector('#copyRep');
+  check((await page.textContent('#content')).includes('練習紀錄'), '成績報表顯示練習紀錄');
+  const rep = await page.evaluate(() => { const ST = LPStats, A = ST.summary([]); return LPAI.buildReport(A, [], [], { studentName: 'X' }); });
+  check(rep.includes('X 的英文學習成績'), '成績摘要可產生');
+  await page.screenshot({ path: path.join(SHOTS, 'report.png'), fullPage: true });
   await page.goto(BASE + 'index.html#/ai');
   await page.click('#mkPrompt');
   check((await page.inputValue('#promptTxt')).includes('知識點代碼'), '產生出題指令');
@@ -87,16 +100,22 @@ function check(cond, msg) { if (!cond) throw new Error('FAIL: ' + msg); console.
     { type: 'fill', topic: 'g06:past', q: 'We ___ (see) a movie last night.', answer: 'saw', why: 'last night → 過去式' }] }) + '\n```');
   await page.click('#mkHw');
   await page.waitForSelector('a[href^="#/hw/"]');
+  await logout();
+
+  console.log('4. 學生在「我的作業」作答');
+  await login('s1', '1111');
+  await page.goto(BASE + 'index.html#/homework');
+  await page.waitForSelector('a[href^="#/hw/"]');
   await page.click('a[href^="#/hw/"]');
   await page.waitForSelector('#submitHw');
   await page.click('.opt[data-q="0"][data-j="1"]');
   await page.fill('[data-fill="1"]', 'Saw');
   await page.click('#submitHw');
   await page.waitForSelector('.tag.green');
-  check((await page.textContent('.card h2')).includes('得分 2 / 2'), 'AI 作業交卷得 2 / 2');
+  check((await page.textContent('.card h2')).includes('得分 2 / 2'), '作業交卷得 2 / 2');
   await page.screenshot({ path: path.join(SHOTS, 'homework.png'), fullPage: true });
 
-  console.log('4. 手機版面');
+  console.log('5. 手機版面');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(BASE + 'index.html#/overview');
   await page.waitForSelector('#trend');
